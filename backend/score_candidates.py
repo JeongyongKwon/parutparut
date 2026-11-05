@@ -74,8 +74,20 @@ def score_candidates(candidates, weather_by_grid, *, current, destination, limit
         if risk["status"] == "flood_data_unavailable" or risk["grade"] == "very_dangerous":
             reject(place_id, "flood_data_unavailable" if risk["status"] == "flood_data_unavailable" else "very_dangerous", risk)
             continue
-        eligible.append(dict(parking_id=parking["parking_id"], kakao_id=place_id, name=parking["name"],
+        eligible.append(dict(parking_id=parking["parking_id"], kakao_id=place_id, kakao_ids=parking['kakao_ids'], name=parking["name"],
                              **values, risk=risk, warning=risk["message"] if risk["grade"] != "neutral" else None))
+    # 한 시설의 서로 다른 입구 경로는 섞지 않는다. 통과한 실제 입력 경로 쌍 중
+    # 점수가 높은 한 쌍만 선택한다. 완전 동률은 카카오 ID 문자열 순이다.
+    grouped = {}
+    for row in eligible:
+        row['score'] = calculate_score(row['fee_per_hour'], row['walking_distance_m'], row['driving_time_min'])
+        grouped.setdefault(row['parking_id'], []).append(row)
+    eligible = []
+    for variants in grouped.values():
+        variants.sort(key=lambda row: (*ranking_key(row), row['kakao_id']))
+        eligible.append(variants[0])
+        for duplicate in variants[1:]:
+            reject(duplicate['kakao_id'], 'same_parking_alias')
     # 모든 적격 후보를 보고 중립 수를 결정한다. 상위 5개를 먼저 고르면 정책이 달라진다.
     neutral_count = sum(row["risk"]["grade"] == "neutral" for row in eligible)
     ranked = []

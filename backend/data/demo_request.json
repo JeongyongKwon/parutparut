@@ -12,155 +12,137 @@
     {
       "kakao_id": "demo-kakao-001",
       "driving_time_min": 10,
-      "walking_distance_m": 100
+      "walking_distance_m": 35
     },
     {
       "kakao_id": "demo-kakao-002",
       "driving_time_min": 10,
-      "walking_distance_m": 100
+      "walking_distance_m": 70
     },
     {
       "kakao_id": "demo-kakao-003",
       "driving_time_min": 10,
-      "walking_distance_m": 100
+      "walking_distance_m": 105
     },
     {
       "kakao_id": "demo-kakao-004",
-      "driving_time_min": 2.0,
+      "driving_time_min": 10,
       "walking_distance_m": 140
     },
     {
       "kakao_id": "demo-kakao-005",
-      "driving_time_min": 2.5,
+      "driving_time_min": 10,
       "walking_distance_m": 175
     },
     {
       "kakao_id": "demo-kakao-006",
-      "driving_time_min": 3.0,
+      "driving_time_min": 10,
       "walking_distance_m": 210
     },
     {
       "kakao_id": "demo-kakao-007",
-      "driving_time_min": 3.5,
+      "driving_time_min": 10,
       "walking_distance_m": 245
     },
     {
       "kakao_id": "demo-kakao-008",
-      "driving_time_min": 4.0,
+      "driving_time_min": 10,
       "walking_distance_m": 280
     },
     {
       "kakao_id": "demo-kakao-009",
-      "driving_time_min": 4.5,
+      "driving_time_min": 10,
       "walking_distance_m": 315
     },
     {
       "kakao_id": "demo-kakao-010",
-      "driving_time_min": 5.0,
+      "driving_time_min": 10,
       "walking_distance_m": 350
     },
     {
       "kakao_id": "demo-kakao-011",
-      "driving_time_min": 5.5,
+      "driving_time_min": 10,
       "walking_distance_m": 385
     },
     {
       "kakao_id": "demo-kakao-012",
-      "driving_time_min": 6.0,
+      "driving_time_min": 10,
       "walking_distance_m": 420
     },
     {
       "kakao_id": "demo-kakao-013",
-      "driving_time_min": 6.5,
+      "driving_time_min": 10,
       "walking_distance_m": 455
     },
     {
       "kakao_id": "demo-kakao-014",
-      "driving_time_min": 7.0,
+      "driving_time_min": 10,
       "walking_distance_m": 490
     },
     {
       "kakao_id": "demo-kakao-015",
-      "driving_time_min": 7.5,
+      "driving_time_min": 10,
       "walking_distance_m": 525
     },
     {
       "kakao_id": "demo-kakao-016",
-      "driving_time_min": 8.0,
+      "driving_time_min": 10,
       "walking_distance_m": 560
     },
     {
       "kakao_id": "demo-kakao-017",
-      "driving_time_min": 8.5,
+      "driving_time_min": 10,
       "walking_distance_m": 595
     },
     {
       "kakao_id": "demo-kakao-018",
-      "driving_time_min": 9.0,
+      "driving_time_min": 10,
       "walking_distance_m": 630
     },
     {
       "kakao_id": "demo-kakao-019",
-      "driving_time_min": 9.5,
+      "driving_time_min": 10,
       "walking_distance_m": 665
     },
     {
       "kakao_id": "demo-kakao-020",
-      "driving_time_min": 10.0,
+      "driving_time_min": 10,
       "walking_distance_m": 700
     },
     {
       "kakao_id": "demo-kakao-021",
-      "driving_time_min": 10.5,
+      "driving_time_min": 10,
       "walking_distance_m": 735
     },
     {
       "kakao_id": "demo-kakao-022",
-      "driving_time_min": 11.0,
+      "driving_time_min": 10,
       "walking_distance_m": 770
     },
     {
-      "kakao_id": "demo-kakao-023",
-      "driving_time_min": 11.5,
-      "walking_distance_m": 805
-    },
-    {
-      "kakao_id": "demo-kakao-024",
-      "driving_time_min": 12.0,
-      "walking_distance_m": 840
-    },
-    {
-      "kakao_id": "demo-kakao-025",
-      "driving_time_min": 12.5,
-      "walking_distance_m": 875
-    },
-    {
-      "kakao_id": "demo-kakao-026",
-      "driving_time_min": 13.0,
-      "walking_distance_m": 910
-    },
-    {
-      "kakao_id": "demo-kakao-027",
-      "driving_time_min": 13.5,
-      "walking_distance_m": 945
-    },
-    {
-      "kakao_id": "demo-kakao-028",
-      "driving_time_min": 14.0,
-      "walking_distance_m": 980
-    },
-    {
-      "kakao_id": "demo-kakao-029",
-      "driving_time_min": 14.5,
-      "walking_distance_m": 1015
-    },
-    {
-      "kakao_id": "demo-kakao-030",
-      "driving_time_min": 15.0,
-      "walking_distance_m": 1050
+      "kakao_id": "demo-kakao-001-alias",
+      "driving_time_min": 9,
+      "walking_distance_m": 80
     }
   ],
   "weather_by_grid": [
+    {
+      "nx": 60,
+      "ny": 120,
+      "weather": {
+        "current_mm_h": 75,
+        "forecast_mm_h": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "degraded": false,
+        "source": "DEMO synthetic"
+      }
+    },
     {
       "nx": 60,
       "ny": 121,
@@ -174,27 +156,42 @@
           60,
           60
         ],
-        "recent_cum_mm": null,
-        "window_h": null,
         "degraded": false,
         "source": "DEMO synthetic"
       }
     },
     {
-      "nx": 60,
-      "ny": 122,
+      "nx": 61,
+      "ny": 120,
       "weather": {
-        "current_mm_h": null,
+        "current_mm_h": 75,
         "forecast_mm_h": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
         ],
-        "degraded": true,
-        "source": "DEMO missing"
+        "degraded": false,
+        "source": "DEMO synthetic"
+      }
+    },
+    {
+      "nx": 61,
+      "ny": 121,
+      "weather": {
+        "current_mm_h": 75,
+        "forecast_mm_h": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "degraded": false,
+        "source": "DEMO synthetic"
       }
     }
   ]

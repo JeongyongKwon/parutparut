@@ -1,0 +1,66 @@
+{
+  "current": {
+    "lon": 127.03,
+    "lat": 37.26
+  },
+  "destination": {
+    "lon": 127.015,
+    "lat": 37.277
+  },
+  "limits": {},
+  "candidates": [
+    {
+      "kakao_id": "demo-kakao-001",
+      "driving_time_min": 10,
+      "walking_distance_m": 100
+    },
+    {
+      "kakao_id": "demo-kakao-002",
+      "driving_time_min": 10,
+      "walking_distance_m": 100
+    },
+    {
+      "kakao_id": "demo-kakao-003",
+      "driving_time_min": 10,
+      "walking_distance_m": 100
+    }
+  ],
+  "weather_by_grid": [
+    {
+      "nx": 60,
+      "ny": 121,
+      "weather": {
+        "current_mm_h": 0,
+        "forecast_mm_h": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recent_cum_mm": null,
+        "window_h": null,
+        "degraded": false,
+        "source": "DEMO synthetic"
+      }
+    },
+    {
+      "nx": 60,
+      "ny": 122,
+      "weather": {
+        "current_mm_h": null,
+        "forecast_mm_h": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "degraded": true,
+        "source": "DEMO missing"
+      }
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 """SQLite 단일 테이블 조회 및 검증된 CSV upsert. 외부 통신 없음."""
 import csv
+import json
 import sqlite3
 from contextlib import closing
 from pathlib import Path
 import config
 from validation import location, number
 
-FIELDS = ["parking_id", "kakao_id", "name", "address", "latitude", "longitude", "fee_per_hour", "capacity",
+FIELDS = ["parking_id", "kakao_ids", "name", "address", "latitude", "longitude", "fee_per_hour", "capacity",
           "roof_type", "kma_nx", "kma_ny", *[f"flood_depth_{year}y_m" for year in (30, 50, 80, 100, 500)]]
 INTEGER_FIELDS = {"parking_id", "fee_per_hour", "capacity", "kma_nx", "kma_ny"}
 REAL_FIELDS = {"latitude", "longitude", *FIELDS[11:]}
@@ -32,8 +33,30 @@ def init_db(db=None):
 def find_parking(kakao_ids, db=None):
     """카카오 문자열 ID 목록 → ID별 주차장 dict. DB 미등록은 결과에서 빠진다."""
     with closing(connect(db)) as connection:
-        return {place_id: dict(row) for place_id in dict.fromkeys(kakao_ids)
-                if (row := connection.execute("SELECT * FROM parking WHERE kakao_id=?", (place_id,)).fetchone()) is not None}
+        index = {}
+        for row in connection.execute("SELECT * FROM parking"):
+            item = decode_row(row)
+            for alias in item['kakao_ids']:
+                if alias in index:
+                    raise ValueError(f"서로 다른 주차장에 중복 카카오 ID: {alias}")
+                index[alias] = item
+        return {key: index[key] for key in dict.fromkeys(kakao_ids) if key in index}
+
+
+def parse_aliases(value):
+    """JSON 문자열 또는 문자열 배열을 검증한다. 빈 배열은 미확인 ID다."""
+    values = json.loads(value) if isinstance(value, str) else value
+    if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() or v != v.strip() for v in values):
+        raise ValueError('kakao_ids는 공백 없는 문자열 ID 배열이어야 합니다')
+    if len(set(values)) != len(values):
+        raise ValueError('행 안의 카카오 ID 중복')
+    return values
+
+
+def decode_row(row):
+    item = dict(row)
+    item['kakao_ids'] = parse_aliases(item['kakao_ids'])
+    return item
 
 
 def get_parking_details(parking_ids, db=None):
@@ -42,7 +65,7 @@ def get_parking_details(parking_ids, db=None):
     if any(type(value) is not int or value <= 0 for value in ids):
         raise ValueError("parking_id는 양수 정수")
     with closing(connect(db)) as connection:
-        return [dict(row) for value in ids if (row := connection.execute("SELECT * FROM parking WHERE parking_id=?", (value,)).fetchone()) is not None]
+        return [decode_row(row) for value in ids if (row := connection.execute("SELECT * FROM parking WHERE parking_id=?", (value,)).fetchone()) is not None]
 
 
 def import_csv(path, db=None):
@@ -62,7 +85,11 @@ def import_csv(path, db=None):
         if row["parking_id"] is None or row["parking_id"] <= 0 or row["parking_id"] in ids:
             raise ValueError("내부 ID 누락/중복/범위 오류")
         ids.add(row["parking_id"])
-        location({"lon": row["longitude"], "lat": row["latitude"]})
+        row['kakao_ids'] = json.dumps(parse_aliases(row['kakao_ids'] or '[]'))
+        if (row['longitude'] is None) != (row['latitude'] is None):
+            raise ValueError('위경도는 함께 값 또는 함께 NULL')
+        if row['longitude'] is not None:
+            location({"lon": row["longitude"], "lat": row["latitude"]})
         for field in ["fee_per_hour", "capacity", "kma_nx", "kma_ny", *FIELDS[11:]]:
             number(row[field], field, optional=True)
         if not row["name"] or row["roof_type"] not in {"ground", "underground", "mixed", "unknown"}:
@@ -72,6 +99,15 @@ def import_csv(path, db=None):
     updates = ",".join(f"{field}=excluded.{field}" for field in FIELDS[1:])
     with closing(connect(db)) as connection:
         with connection:
+            connection.execute('BEGIN IMMEDIATE')
+            owners = {}
+            merged = {row['parking_id']: dict(row) for row in connection.execute('SELECT * FROM parking')}
+            merged.update({row['parking_id']: row for row in rows})
+            for item in merged.values():
+                for alias in parse_aliases(item['kakao_ids']):
+                    if alias in owners:
+                        raise ValueError(f'카카오 ID가 여러 주차장에 중복됨: {alias}')
+                    owners[alias] = item['parking_id']
             connection.executemany(f"INSERT INTO parking ({','.join(FIELDS)}) VALUES ({','.join('?' for _ in FIELDS)}) ON CONFLICT(parking_id) DO UPDATE SET {updates}",
                                    [[row[field] for field in FIELDS] for row in rows])
     return len(rows)

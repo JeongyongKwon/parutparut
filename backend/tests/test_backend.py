@@ -81,7 +81,7 @@ class DatabaseAndScoringTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.db=Path(self.temp.name)/'test.db'
         init_db(self.db)
-        import_csv(config.ROOT/'data/demo_parking.csv',self.db)
+        import_csv(config.ROOT/'tests/fixtures/synthetic_parking.csv',self.db)
 
     def score(self,ids, w=None, limits=None, **changes):
         args=dict(candidates=[dict(kakao_id=f'demo-kakao-{i:03}',driving_time_min=10,walking_distance_m=100) for i in ids],
@@ -90,7 +90,7 @@ class DatabaseAndScoringTests(unittest.TestCase):
         return score_candidates(**args)
 
     def test_seed_schema_and_empty_real(self):
-        import_csv(config.ROOT/'data/demo_parking.csv',self.db)
+        import_csv(config.ROOT/'tests/fixtures/synthetic_parking.csv',self.db)
         with closing(connect(self.db)) as conn, conn:
             self.assertEqual(conn.execute('SELECT count(*) FROM parking').fetchone()[0],30)
             self.assertEqual([row[1] for row in conn.execute('PRAGMA table_info(parking)')],FIELDS)
@@ -145,6 +145,7 @@ class DatabaseAndScoringTests(unittest.TestCase):
         for depth in ('nan', '-0.1', 'inf'):
             row=get_parking_details([1],self.db)[0]
             row['flood_depth_30y_m']=depth
+            row['kakao_ids']=json.dumps(row['kakao_ids'])
             with path.open('w',encoding='utf-8',newline='') as stream:
                 writer=csv.DictWriter(stream,fieldnames=FIELDS); writer.writeheader(); writer.writerow(row)
             with self.assertRaises(ValueError): import_csv(path,self.db)
@@ -160,6 +161,59 @@ class DatabaseAndScoringTests(unittest.TestCase):
         self.assertEqual(self.score([1,1])['duplicate_count'],1)
         with self.assertRaises(ValueError): self.score([],candidates=[{'kakao_id':'x','driving_time_min':1},{'kakao_id':'x','driving_time_min':2}])
 
+    def test_alias_dedup_does_not_inflate_neutral(self):
+        with closing(connect(self.db)) as conn, conn:
+            conn.execute('UPDATE parking SET kakao_ids=? WHERE parking_id=1', (json.dumps(['demo-kakao-001','alias-a','alias-b']),))
+        candidates=[dict(kakao_id=k,driving_time_min=d,walking_distance_m=100) for k,d in [('demo-kakao-001',10),('alias-a',5),('alias-b',7),('demo-kakao-006',10),('demo-kakao-002',10)]]
+        result=self.score([],candidates=candidates)
+        self.assertEqual(result['neutral_count'],2)
+        self.assertEqual(result['count'],3)
+        self.assertEqual(result['excluded_counts']['same_parking_alias'],2)
+        chosen=next(r for r in result['recommendations'] if r['parking_id']==1)
+        self.assertEqual(chosen['kakao_id'],'alias-a')
+        self.assertEqual(chosen['driving_time_min'],5)
+        self.assertEqual(result,self.score([],candidates=list(reversed(candidates))))
+
+    def test_alias_conflict_in_existing_db_rejected(self):
+        with closing(connect(self.db)) as conn, conn:
+            conn.execute('UPDATE parking SET kakao_ids=? WHERE parking_id=2', ('["demo-kakao-001"]',))
+        with self.assertRaises(ValueError): self.score([1])
+
+    def test_alias_array_validation(self):
+        from database import parse_aliases
+        for value in ('null','{}','[1]','["a","a"]','[" a"]'):
+            with self.assertRaises(ValueError): parse_aliases(value)
+        self.assertEqual(parse_aliases('[]'),[])
+
+    def test_new_demo_dataset(self):
+        fresh=Path(self.temp.name)/'new_demo.db'; init_db(fresh)
+        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',fresh),22)
+        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',fresh),22)
+        items=get_parking_details(range(1,23),fresh)
+        self.assertEqual(len(items),22)
+        self.assertEqual(items[0]['fee_per_hour'],2100)
+        self.assertEqual(items[2]['fee_per_hour'],0)
+        self.assertEqual(items[-1]['fee_per_hour'],5500)
+        for path in (config.ROOT/'data').glob('demo_*.json'):
+            result=run_example(path,fresh)
+            ids=[r['parking_id'] for r in result['recommendations']]
+            self.assertEqual(len(ids),len(set(ids)))
+
+    def test_migrate_preserves_rows_and_is_idempotent(self):
+        from migrate_db import migrate
+        old=Path(self.temp.name)/'old.db'
+        schema=(config.ROOT/'schema.sql').read_text(encoding='utf-8').replace("kakao_ids TEXT NOT NULL DEFAULT '[]' CHECK(json_valid(kakao_ids) AND json_type(kakao_ids) = 'array')",'kakao_id TEXT UNIQUE')
+        with closing(sqlite3.connect(old)) as c, c:
+            c.execute(schema)
+            c.execute("INSERT INTO parking(parking_id,kakao_id,name,latitude,longitude) VALUES(81,'verified-test-id','keep',37,127)")
+            c.execute("INSERT INTO parking(parking_id,kakao_id,name) VALUES(82,NULL,'missing')")
+        migrate(old)
+        migrate(old)
+        rows=get_parking_details([81,82],old)
+        self.assertEqual(rows[0]['kakao_ids'],['verified-test-id'])
+        self.assertEqual(rows[0]['name'],'keep')
+        self.assertEqual(rows[1]['kakao_ids'],[])
+
     def test_score_zero_ties_top_five(self):
         self.assertAlmostEqual(calculate_score(0,0,0),100)
         self.assertAlmostEqual(calculate_score(3000,400,20),50)
@@ -171,22 +225,23 @@ class DatabaseAndScoringTests(unittest.TestCase):
     def test_unique_transaction_rollback_and_details(self):
         path=Path(self.temp.name)/'conflict.csv'
         rows=get_parking_details([1,2],self.db)
-        rows[0]['name']='changed'; rows[1]['kakao_id']=rows[0]['kakao_id']
+        rows[0]['name']='changed'; rows[1]['kakao_ids']=rows[0]['kakao_ids']
+        for row in rows: row['kakao_ids']=json.dumps(row['kakao_ids'])
         with path.open('w',encoding='utf-8',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=FIELDS); writer.writeheader(); writer.writerows(rows)
-        with self.assertRaises(sqlite3.IntegrityError): import_csv(path,self.db)
+        with self.assertRaises(ValueError): import_csv(path,self.db)
         self.assertNotEqual(get_parking_details([1],self.db)[0]['name'],'changed')
         self.assertEqual([r['parking_id'] for r in get_parking_details([2,1,2,999],self.db)],[2,1])
 
     def test_examples_and_parser(self):
-        for path in (config.ROOT/'data').glob('*.json'):
+        for path in (config.ROOT/'tests/fixtures').glob('demo_*.json'):
             result=run_example(path,self.db)
             self.assertLessEqual(result['count'],5)
             self.assertEqual(result,run_example(path,self.db))
-        result=run_example(db=self.db)
+        result=run_example(config.ROOT/'tests/fixtures/demo_request.json',db=self.db)
         self.assertGreaterEqual(result['neutral_count'],3)
         self.assertIn('dangerous_neutral_threshold',result['excluded_counts'])
-        few=run_example(config.ROOT/'data/demo_few_neutral.json',self.db)
+        few=run_example(config.ROOT/'tests/fixtures/demo_few_neutral.json',self.db)
         self.assertLess(few['neutral_count'],3)
         self.assertTrue(any(r['risk']['grade']=='dangerous' for r in few['recommendations']))
         with self.assertRaises(ValueError): parse_request({'weather_by_grid':[{'nx':0,'ny':1}]})

@@ -2,6 +2,21 @@
 
 외부 API 호출 없이 FastAPI에서 받은 후보·경로·격자 기상과 SQLite 주차장 정보를 연결해 위험 필터 및 추천점수를 계산한다. Python 표준 라이브러리만 사용한다. **시작 파일은 이 README와 `config.py`다.**
 
+
+## 다중 카카오 ID 업데이트
+
+단일 테이블의 kakao_id를 kakao_ids TEXT JSON 배열로 변경했다. Python 상세조회는 kakao_ids를 list[str]로 반환한다. 외부 후보 입력은 그대로 kakao_id 문자열 하나씩 받는다. 추천 결과의 kakao_id는 선택된 경로의 ID이고 kakao_ids는 시설의 전체 별칭이다.
+
+같은 ID에 서로 다른 경로를 중복 입력하면 기존처럼 ValueError다. 서로 다른 ID가 같은 parking_id에 연결되면 각 경로의 상한을 먼저 검사하고, 통과한 경로 쌍 중 점수 높은 한 쌍을 선택한다. 운전/도보 최소값을 서로 다른 경로에서 섞지 않는다. 완전 동률은 카카오 ID 문자열 순이다. 다른 별칭은 same_parking_alias로 집계하고 중립 수/추천 수에는 한 시설만 센다.
+
+CSV에서 배열은 JSON을 CSV 규칙으로 인용한다. 예: `"[""101"", ""202""]"` (구조 설명용 가짜 ID). 실제 확인한 ID만 등록한다.
+
+기존 DB는 `py -3 migrate_db.py`로 이관한다. 기존 DB 백업을 backups/에 먼저 만들고 기존 행과 내부 ID를 유지한다. 이미 새 스키마면 아무것도 하지 않는다. 이번 작업에서 DB_demo와 DB_real의 스키마를 이관했고, DB_demo는 지정된 22곳으로 교체했다. 기존 모의 23~30행만 확인 후 제거했고 백업에 원본이 남아 있다. DB_real의 데이터는 지우지 않았다.
+
+**실제 카카오 ID 연결은 미완료**다. 22곳 모두 모의 ID를 유지하며 실제 PK6와 연결되지 않는다. 좌표는 11곳, 격자는 사용자 제공 13곳만 채워졌다. 미확인값은 NULL이다. 자세한 출처/미확인 항목은 [data/DATA_SOURCES.md](data/DATA_SOURCES.md), 편집 원본은 data/reviewed_places.json이다.
+
+추가 파일: migrate_db.py(백업/이관), reviewed_places.json(장소 원본), DATA_SOURCES.md(출처/미확인 내역). tests/fixtures/의 30개 순수 모의 CSV와 4개 JSON은 기존 필터 회귀 테스트용이며 DB_demo에 입력하지 않는다. 다중 ID 검증과 실제 장소 기반 22개 DB/예제 검증까지 총 26개 테스트를 실행했다.
+
 ## 1. 범위와 역할
 
 | 담당 | 역할 |
@@ -9,7 +24,7 @@
 | FastAPI 담당 | HTTP 요청/응답, 현재/목적지 처리, 필요 시 좌표 변환, PK6 검색·반경 확대, 자동차/도보 경로, 기상청 호출, 후보 추가 확보 |
 | 이 backend | SQLite 저장/조회/CSV 입력, 외부 입력 검증, `evaluate_risk`, `score_candidates`, 상세정보 조회 |
 
-포함하지 않음: FastAPI, 웹/지도, 카카오·기상청·경기 API, 경기 격자 변환, Docker/PostGIS, 혼잡도, 피드백, 재추천 기능, 결과 이력, 과거 침수흔적, 요금 계산 엔진. 기존 `parking_backend/`, `flood_api/`는 변경하지 않았다. 외부 접속/설치/커밋/push를 하지 않았다.
+포함하지 않음: FastAPI, 웹/지도, 카카오·기상청·경기 API, 경기 격자 변환, Docker/PostGIS, 혼잡도, 피드백, 재추천 기능, 결과 이력, 과거 침수흔적, 요금 계산 엔진. 기존 `parking_backend/`, `flood_api/`는 변경하지 않았다. 이번 자료 보강에서는 공개 웹 자료만 조회했다. 인증 API 호출/설치/커밋/push는 하지 않았다.
 
 강우 구간은 **사용자가 정한 프로젝트용 임시 기준**이며 공식 경기 확률강우량 표 또는 검증된 안전 모델이 아니다. 기상 NULL이면 홍수평가를 생략하고 추천을 계속하는 정책을 구현했으며, 이는 중립/안전 판정이 아니다.
 
@@ -29,17 +44,26 @@ backend/
 ├── score_candidates.py
 ├── cli.py
 ├── generate_demo.py
+├── migrate_db.py
 ├── data/
 │   ├── DB_demo.db
 │   ├── DB_real.db              # 로컬 생성, Git 제외
 │   ├── demo_parking.csv
+│   ├── reviewed_places.json
+│   ├── DATA_SOURCES.md
 │   ├── parking_template.csv
 │   ├── demo_request.json
 │   ├── demo_few_neutral.json
 │   ├── demo_limits.json
 │   └── demo_ties.json
 └── tests/
-    └── test_backend.py
+    ├── test_backend.py
+    └── fixtures/
+        ├── synthetic_parking.csv
+        ├── demo_request.json
+        ├── demo_few_neutral.json
+        ├── demo_limits.json
+        └── demo_ties.json
 ```
 
 | 파일 | 역할·주요 함수 |
@@ -53,15 +77,15 @@ backend/
 | `evaluate_risk.py` | select_scenario, evaluate_risk; 시간당/누적 판정과 시간별 근거 |
 | `score_candidates.py` | score_candidates, calculate_score, ranking_key; 전 후보 필터/정렬 |
 | `cli.py` | main, run_example; DB 생성/CSV 반영/전체 예제 실행 |
-| `generate_demo.py` | generate; 고정 데모 원본 CSV 및 JSON 4종 재생성 |
-| `data/DB_demo.db` | 실제 카카오/경기 자료가 아닌 가상 주차장 30개, 바로 실행 가능 |
+| `generate_demo.py` | generate; reviewed_places.json을 읽어 데모 CSV 및 JSON 4종 재생성 |
+| `data/DB_demo.db` | 실제 카카오/경기 자료가 아닌 실제 장소 기반 데모 22개, 바로 실행 가능 |
 | `data/DB_real.db` | 스키마만 있는 빈 실제용 DB, 로컬 전용 |
 | `data/demo_parking.csv` | 데모 DB의 재현 가능한 원본 |
 | `data/parking_template.csv` | 실제 수동 입력용 빈 헤더 |
-| `data/demo_request.json` | 전체 30개, 강우 누산/위험 제외/기상 누락 사례 |
+| `data/demo_request.json` | 전체 22개, 강우 누산/위험 제외/기상 누락 사례 |
 | `data/demo_few_neutral.json` | 중립 2개일 때 위험 후보 포함 |
 | `data/demo_limits.json` | 세 상한으로 후보 제외 |
-| `data/demo_ties.json` | 동일 요금/경로/점수에서 내부 정수 ID 정렬 |
+| `data/demo_ties.json` | 무료 주차장 3곳의 동일 경로/점수에서 정수 ID 정렬 |
 | `tests/test_backend.py` | 순수 함수 및 실제 SQLite 통합 테스트 |
 
 ## 3. DB 선택과 컬럼
@@ -76,16 +100,16 @@ DB = DB_demo  # 실제 사용 시 DB = DB_real
 
 `DB`는 연결 객체가 아니라 파일 경로다. 조회/입력 함수는 호출 시 `config.DB`를 읽고, 테스트에서는 `db=별도경로`로 주입한다. 실행 위치와 무관하게 소스 기준 절대 경로를 사용한다. 파일이 없으면 연결 오류, 파일에 행이 없으면 후보 부족이며 데모로 대체하지 않는다. `init-real`, `seed-demo`는 이름에 맞는 DB를 명시적으로 사용한다. `example`, `import-csv`와 일반 조회는 선택 DB를 사용한다.
 
-SQLite 3.37 이상 STRICT 테이블 한 개를 사용한다. Python 3.11 이상을 권장한다. PK와 kakao_id UNIQUE가 만드는 기본 인덱스 외에 추가 인덱스는 없다.
+SQLite 3.37 이상 STRICT 테이블 한 개를 사용한다. Python 3.11 이상을 권장한다. 별도 연결 테이블이나 배열 ID 인덱스는 없다. JSON 배열 모양은 DB CHECK, 배열 원소와 행 간 중복은 Python 입력/조회에서 검증한다. 위경도는 함께 NULL 또는 함께 유효한 값이다.
 
 | 컬럼 | 자료형 | NULL | 의미/제약 |
 |---|---|---|---|
 | parking_id | INTEGER PRIMARY KEY | 불가 | 양수 내부 고정 ID; CSV에서는 명시 입력 |
-| kakao_id | TEXT UNIQUE | 허용 | 카카오 문자열 ID. 미확인 NULL 여러 행 허용; 빈 문자열 불가 |
+| kakao_ids | TEXT (JSON 배열) | 불가 | 문자열 ID 목록. 미확인은 []; CSV 입력/조회 시 행 안과 행 사이 중복 검증 |
 | name | TEXT | 불가 | 공백만 있는 이름 불가 |
 | address | TEXT | 허용 | 확인된 주소 |
-| latitude | REAL | 불가 | WGS84 위도 -90~90 |
-| longitude | REAL | 불가 | WGS84 경도 -180~180 |
+| latitude | REAL | 허용 | WGS84 위도 -90~90 |
+| longitude | REAL | 허용 | WGS84 경도 -180~180 |
 | fee_per_hour | INTEGER | 허용 | 일반 차량 60분 예상 요금 원, 0 이상. NULL은 추천 제외 |
 | capacity | INTEGER | 허용 | 전체 주차 대수, 0 이상. 실시간 잔여 대수 아님 |
 | roof_type | TEXT | 불가 | ground/underground/mixed/unknown, 기본 unknown |
@@ -258,7 +282,7 @@ py -3 cli.py seed-demo
 py -3 cli.py init-real
 ```
 
-generate_demo는 데모 원본 CSV/JSON을 고정 값으로 재작성한다. seed-demo는 내부 ID 1~30을 upsert하며 같은 ID의 수정된 데모 값은 원본으로 복원된다. 별도 추가한 ID는 삭제하지 않는다. init-real은 기존 실제 행을 유지한다. 스키마 변경 마이그레이션이나 전체 초기화 기능은 없다.
+generate_demo는 데모 원본 CSV/JSON을 고정 값으로 재작성한다. seed-demo는 내부 ID 1~22을 upsert하며 같은 ID의 수정된 데모 값은 원본으로 복원된다. 별도 추가한 ID는 삭제하지 않는다. init-real은 기존 실제 행을 유지한다. 스키마 변경 마이그레이션이나 전체 초기화 기능은 없다.
 
 ```powershell
 py -3 cli.py example --input .\data\demo_few_neutral.json
@@ -270,12 +294,12 @@ py -3 cli.py example --input .\data\demo_ties.json
 
 | 예제 | 반환 수 | 전체 중립 수 | 반환 ID 순서 |
 |---|---|---|---|
-| demo_request | 5 | 5 | 16, 1, 25, 26, 11 |
-| demo_few_neutral | 4 | 2 | 1, 2, 27, 6 |
-| demo_limits | 2 | 1 | 1, 2 |
-| demo_ties | 3 | 3 | 1, 2, 3 |
+| demo_request | 5 | 3 | 6, 11, 1, 17, 18 |
+| demo_few_neutral | 4 | 2 | 6, 1, 2, 14 |
+| demo_limits | 3 | 2 | 6, 7, 11 |
+| demo_ties | 3 | 3 | 3, 4, 5 |
 
-데모 이름/주소/카카오 ID/좌표/격자/침수심/기상/경로는 모두 테스트용이다. 특히 기상청 격자는 실제 좌표 매칭을 검증한 자료가 아니다. 실행 후 DB는 파일에 남으며 별도 종료 서비스는 없다.
+데모의 이름/주소/첫60분 요금과 격자 13곳은 사용자 제공, 좌표 11곳은 공개 자료 기반이다. 카카오 ID는 모의값이고 나머지 좌표/격자는 NULL이다. 침수심/기상/경로는 모의값이다. 확인 범위와 출처는 data/DATA_SOURCES.md 참조. 실행 후 DB는 파일에 남으며 별도 종료 서비스는 없다.
 
 ## 8. 실제 자료 CSV 입력
 
@@ -291,9 +315,9 @@ code .\data\private\parking.csv
 py -3 cli.py import-csv .\data\private\parking.csv
 ```
 
-CSV는 UTF-8, 헤더 순서 고정이다. 내부 ID는 `1` 같은 양수 정수, 카카오 ID는 실제 확인한 문자열, 이름/주소는 확인된 값, longitude/latitude는 WGS84 실제 위치, 요금은 `3000` 같은 원 단위 정수, capacity는 전체 대수다. roof_type은 근거 없으면 unknown, 기상청 nx/ny는 둘 다 확인된 양수 정수 또는 둘 다 빈칸으로 둔다. 침수심 예 `0.3`은 m이며, 미확인은 빈칸이다. 예시 숫자를 확인되지 않은 실제 자료로 채우지 않는다.
+CSV는 UTF-8, 헤더 순서 고정이다. 내부 ID는 `1` 같은 양수 정수, kakao_ids는 실제 확인한 문자열 목록의 JSON (예: ["확인한ID1", "확인한ID2"]), 이름/주소는 확인된 값, longitude/latitude는 WGS84 실제 위치, 요금은 `3000` 같은 원 단위 정수, capacity는 전체 대수다. roof_type은 근거 없으면 unknown, 기상청 nx/ny는 둘 다 확인된 양수 정수 또는 둘 다 빈칸으로 둔다. 침수심 예 `0.3`은 m이며, 미확인은 빈칸이다. 예시 숫자를 확인되지 않은 실제 자료로 채우지 않는다.
 
-같은 parking_id는 나머지 모든 필드를 갱신한다. **빈칸은 기존 값 유지가 아닌 NULL 갱신**이다. 입력 CSV에 없는 기존 행은 삭제하지 않는다. 내부 ID 중복, 좌표/음수/NaN 등 오류는 검증에서 실패한다. 서로 다른 내부 ID에 같은 kakao_id가 있으면 UNIQUE 위반으로 전체 입력을 rollback한다. kakao_id NULL은 저장 가능하지만 외부 후보와 연결되지 않는다. 가짜 데모 ID는 실제 검색과 연결되지 않는다.
+같은 parking_id는 나머지 모든 필드를 갱신한다. **빈칸은 기존 값 유지가 아닌 NULL 갱신**이다. 단 kakao_ids 빈칸은 빈 배열 []로 갱신한다. 입력 CSV에 없는 기존 행은 삭제하지 않는다. 내부 ID 중복, 좌표/음수/NaN 등 오류는 검증에서 실패한다. 서로 다른 내부 ID의 kakao_ids에 같은 ID가 있으면 ValueError로 전체 입력을 rollback한다. kakao_ids 빈 배열은 저장 가능하지만 외부 후보와 연결되지 않는다. 가짜 데모 ID는 실제 검색과 연결되지 않는다.
 
 침수심이 알려지지 않은 상태를 0으로 넣으면 안 된다. 실제 API 수집/격자 변환은 구현하지 않았다. 실제 DB가 빈 상태에서 예제를 실행하면 전부 db_unregistered로 반환되고 데모로 대체되지 않는다.
 
@@ -319,7 +343,7 @@ git diff --cached --name-only
 
 ## 10. 검증 및 TODO
 
-2026-11-05, 로컬 Python 3.13.16 / SQLite 3.50.4에서 `python -m unittest discover -s tests -v`를 실행해 **21개 테스트 모두 통과**했다. SQLite 통합 테스트도 실제 임시 SQLite 파일에서 실행했으며 skip은 없다. 제공된 DB_demo 30행, DB_real 0행을 확인했고 두 파일 모두 `PRAGMA integrity_check` 결과가 ok였다. 모든 Python 파일의 구문 검사도 통과했다.
+2026-11-05, 로컬 Python 3.13.16 / SQLite 3.50.4에서 `python -m unittest discover -s tests -v`를 실행해 **26개 테스트 모두 통과**했다. SQLite 통합 테스트도 실제 임시 SQLite 파일에서 실행했으며 skip은 없다. 제공된 DB_demo 22행, DB_real 0행을 확인했고 두 파일 모두 `PRAGMA integrity_check` 결과가 ok였다. 모든 Python 파일의 구문 검사도 통과했다.
 
 검증 범위: 시간당/누적 경계값과 상·하한, 현재 강수량 누적 제외, 순차 누산, 높은 누적 시나리오, 비단조 침수심 최대 선택, 0/.5m 등급, 기상 NULL 메시지와 추천 계속, 중립 수에서 누락 제외, 과거 누적 무시, 필수 침수심 NULL, 중립 2/3개 분기, 매우 위험 제외, 상한 생략/동일/초과, 점수/동점/5개, ID 중복/충돌/미등록, 경로·요금 누락, 스키마/UNIQUE/트랜잭션 rollback/재입력, 빈 실제 DB, JSON 예제 4종 재현성.
 
