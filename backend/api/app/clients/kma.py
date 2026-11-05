@@ -35,6 +35,7 @@ class Weather:
     recent_cum_mm: float | None = None         # 누적: 생략 합의 → 항상 None
     simulate_rain: bool = False
     warnings: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)   # 정보성 안내(오류 아님, 캐시 허용)
 
     @property
     def max_mm(self) -> float | None:
@@ -124,6 +125,23 @@ def forecast_slots(rows, now):
                          (first+timedelta(hours=i)).strftime('%H%M'))) for i in range(6)]
 
 
+def fill_horizon(slots: list) -> tuple[list, int]:
+    """끝쪽 칸만 비어 있으면(기상청 예보 범위 밖) 직전 값으로 채운다. 중간이 빈 경우는 그대로 둔다.
+
+    매시 0~44분에는 직전 발표본(HH:30)만 있어 다음 정시 기준 6번째 시간이 제공되지 않는다.
+    반환: (채운 목록, 채운 칸 수)
+    """
+    out = list(slots)
+    last = max((i for i, v in enumerate(out) if v is not None), default=None)
+    if last is None:
+        return out, 0
+    n = 0
+    for i in range(last + 1, len(out)):
+        out[i] = out[last]
+        n += 1
+    return out, n
+
+
 async def fetch_weather_grid(client: httpx.AsyncClient, nx: int, ny: int) -> Weather:
     hit = _cache.get((nx, ny))
     if hit and time.monotonic() - hit[0] < CACHE_TTL:
@@ -142,7 +160,9 @@ async def fetch_weather_grid(client: httpx.AsyncClient, nx: int, ny: int) -> Wea
         d, t = _fcst_base(now)
         rows = [i for i in await _get(client, "getUltraSrtFcst", d, t, nx, ny) if i.get("category") == "RN1"]
         rows.sort(key=lambda i: (i["fcstDate"], i["fcstTime"]))
-        w.forecast_mm = forecast_slots(rows, now)
+        w.forecast_mm, filled = fill_horizon(forecast_slots(rows, now))
+        if filled:
+            w.notes.append(f"예보 범위 밖 {filled}시간은 직전 예보값으로 대체")
         if any(v is None for v in w.forecast_mm):
             w.warnings.append("향후 6시간 예보 일부 또는 전체 누락")
     except KmaError as e:

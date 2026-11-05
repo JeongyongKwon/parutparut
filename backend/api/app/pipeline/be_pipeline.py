@@ -75,6 +75,8 @@ async def _weather_rows(
         if w.warnings:
             degraded = True
             warnings.append(f"격자 {nx},{ny}: " + " / ".join(w.warnings))
+        if w.notes:
+            warnings.append(f"격자 {nx},{ny}: " + " / ".join(w.notes))
         rows.append({"nx": nx, "ny": ny, "weather": {
             "current_mm_h": w.current_mm, "forecast_mm_h": _pad6(w.forecast_mm),
             "recent_cum_mm": None, "window_h": None, "degraded": bool(w.warnings) or missing,

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from app.api.deps import get_repo
+from app.api.deps import get_repo_optional
 from app.pipeline.orchestrator import PipelineError, run
 from app.repo.base import ParkingRepo
 
@@ -22,7 +22,7 @@ router = APIRouter(prefix="/api", tags=["recommend"])
 async def recommend(
     req: RecommendRequest,
     request: Request,
-    repo: ParkingRepo = Depends(get_repo),
+    repo: ParkingRepo | None = Depends(get_repo_optional),
 ) -> RecommendResponse:
     """추천 파이프라인 실행 (카카오 탐색 → DB 대조 → 가격·위험 필터 → 반경 확대)."""
     try:
