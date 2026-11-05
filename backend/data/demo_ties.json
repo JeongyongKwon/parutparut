@@ -10,17 +10,17 @@
   "limits": {},
   "candidates": [
     {
-      "kakao_id": "demo-kakao-003",
+      "kakao_id": "1445166892",
       "driving_time_min": 10,
       "walking_distance_m": 100
     },
     {
-      "kakao_id": "demo-kakao-004",
+      "kakao_id": "24923464",
       "driving_time_min": 10,
       "walking_distance_m": 100
     },
     {
-      "kakao_id": "demo-kakao-005",
+      "kakao_id": "834448147",
       "driving_time_min": 10,
       "walking_distance_m": 100
     }
@@ -28,41 +28,7 @@
   "weather_by_grid": [
     {
       "nx": 60,
-      "ny": 120,
-      "weather": {
-        "current_mm_h": 0,
-        "forecast_mm_h": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "degraded": false,
-        "source": "DEMO synthetic"
-      }
-    },
-    {
-      "nx": 60,
       "ny": 121,
-      "weather": {
-        "current_mm_h": 0,
-        "forecast_mm_h": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "degraded": false,
-        "source": "DEMO synthetic"
-      }
-    },
-    {
-      "nx": 61,
-      "ny": 120,
       "weather": {
         "current_mm_h": 0,
         "forecast_mm_h": [

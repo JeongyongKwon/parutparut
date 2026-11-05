@@ -1,0 +1,218 @@
+"""BE 분 평가·점수 함수(score_candidates)를 쓰는 추천 파이프라인.
+
+흐름: 카카오 PK6 탐색 → BE DB 대조(find_parking) → 요금 사전 필터 → (DB에 있는 후보만) 경로
+      → 후보 격자별 기상청 호출 → score_candidates(전체 누적 후보) → 5개 미만이면 반경 확대 후 재호출.
+BACKEND_PATH 가 설정되어 있을 때만 orchestrator.run 이 이 파이프라인을 쓴다.
+"""
+import asyncio
+from types import SimpleNamespace
+
+import httpx
+
+from app.clients import be_backend
+from app.clients.kakao_local import KakaoError, KakaoPlace, search_pk6
+from app.clients.kma import fetch_weather_grid
+from app.core import pipeline_config as cfg
+from app.core.config import settings
+from app.pipeline.route import fetch_many
+from app.schemas import (
+    ExcludedItem,
+    Meta,
+    Recommendation,
+    RecommendRequest,
+    RecommendResponse,
+    ScoredParking,
+    SearchedItem,
+    Top3Item,
+)
+
+# 시연용 호우(simulate_rain): 모든 격자에 동일한 가상 강수량
+SIM_CURRENT = 40
+SIM_FORECAST = [20, 40, 60, 70, 80, 90]
+
+REASON = {  # BE excluded.reason → (단계, 사용자 문구)
+    "db_unregistered": ("not_in_db", "침수 정보가 없어 추천 대상에서 제외했습니다."),
+    "very_dangerous": ("risk", "침수 위험이 매우 높아 제외했습니다."),
+    "flood_data_unavailable": ("risk", "침수 자료가 없어 위험을 확인할 수 없어 제외했습니다."),
+    "dangerous_neutral_threshold": ("policy", "중립 후보가 충분해 위험 후보는 제외했습니다."),
+    "same_parking_alias": ("policy", "같은 주차장의 다른 입구라 점수가 더 높은 쪽만 남겼습니다."),
+    "fee_per_hour_limit": ("limit", "시간당 요금이 상한을 넘습니다."),
+    "driving_time_min_limit": ("limit", "운전시간이 상한을 넘습니다."),
+    "walking_distance_m_limit": ("limit", "도보거리가 상한을 넘습니다."),
+}
+
+
+def _pad6(values: list) -> list:
+    return (list(values) + [None] * 6)[:6]
+
+
+async def _weather_rows(
+    client: httpx.AsyncClient, grids: set[tuple[int, int]], simulate: bool, warnings: list[str]
+) -> tuple[list[dict], bool]:
+    """BE 입력 weather_by_grid 행 목록과 degraded 여부."""
+    rows: list[dict] = []
+    degraded = False
+    if simulate:
+        warnings.append("시연용 호우 시나리오를 적용했습니다(실제 기상 아님).")
+        for nx, ny in sorted(grids):
+            rows.append({"nx": nx, "ny": ny, "weather": {
+                "current_mm_h": SIM_CURRENT, "forecast_mm_h": list(SIM_FORECAST),
+                "recent_cum_mm": None, "window_h": None, "degraded": False,
+                "source": "시연용 가상 강수량"}})
+        return rows, False
+    if settings.use_mock_kma or not settings.kma_service_key:
+        warnings.append("기상청 연동이 꺼져 있어 위험 평가를 생략했습니다.")
+        return [{"nx": nx, "ny": ny, "weather": None} for nx, ny in sorted(grids)], True
+
+    ordered = sorted(grids)
+    results = await asyncio.gather(*(fetch_weather_grid(client, nx, ny) for nx, ny in ordered))
+    for (nx, ny), w in zip(ordered, results):
+        ok = True
+        missing = w.current_mm is None or len(w.forecast_mm) < 6 or any(v is None for v in w.forecast_mm)
+        if missing:
+            degraded = True
+            warnings.append(f"격자 {nx},{ny}: 기상 자료 누락, 위험평가 생략")
+        if w.warnings:
+            degraded = True
+            warnings.append(f"격자 {nx},{ny}: " + " / ".join(w.warnings))
+        rows.append({"nx": nx, "ny": ny, "weather": {
+            "current_mm_h": w.current_mm, "forecast_mm_h": _pad6(w.forecast_mm),
+            "recent_cum_mm": None, "window_h": None, "degraded": bool(w.warnings) or missing,
+            "source": "기상청 초단기실황·초단기예보"} if ok else None})
+    return rows, degraded
+
+
+async def run_be(req, client, dest_lat, dest_lng, PipelineError):
+    """600~2000m에서 신규 시설 10곳씩 평가, 누적 적격 3곳이면 최대 5곳 반환."""
+    from collections import Counter, deque
+    from app.core.geo import haversine_m
+    limits = {key: value for key, value in {
+        'fee_per_hour': req.preferences.max_fee_per_hour,
+        'driving_time_min': req.preferences.max_drive_min,
+        'walking_distance_m': req.preferences.max_walk_m}.items() if value is not None}
+    current = {'lon': req.origin.lng, 'lat': req.origin.lat}
+    destination = {'lon': dest_lng, 'lat': dest_lat}
+    places, rows, candidates, routes = {}, {}, {}, {}
+    seen_ids, claimed = set(), set()
+    pending = deque()
+    searched, warnings, preexcluded = [], [], {}
+    weather_cache = {}
+    radius, exhausted, degraded, capped = 600, False, False, False
+    termination = None
+    result = await be_backend.score([], [], current, destination, limits)
+
+    def reject(p, reason, row=None):
+        preexcluded[p.kakao_id] = dict(kakao_id=p.kakao_id, reason=reason,
+                                      parking_id=row['parking_id'] if row else None)
+
+    async def search():
+        nonlocal exhausted, degraded, capped, termination
+        try:
+            found = await search_pk6(client, dest_lat, dest_lng, radius)
+        except KakaoError as error:
+            exhausted = True
+            degraded = True
+            termination = 'search_failed'
+            warnings.append(f'반경 {radius}m 검색 실패: {error}')
+            return
+        capped = capped or len(found) >= cfg.KAKAO_RESULT_CAP
+        # 페이지/반경 중복을 제거하고 거리가 같으면 고정 ID로 결정한다.
+        found = sorted(found, key=lambda p: (p.distance_m if p.distance_m is not None else
+                       haversine_m(dest_lat, dest_lng, p.lat, p.lng), p.kakao_id))
+        fresh = []
+        for p in found:
+            if p.kakao_id not in seen_ids:
+                seen_ids.add(p.kakao_id)
+                places[p.kakao_id] = p
+                fresh.append(p)
+        matched = await be_backend.find_parking([p.kakao_id for p in fresh])
+        for p in fresh:
+            row = matched.get(p.kakao_id)
+            searched.append(SearchedItem(kakao_id=p.kakao_id, parking_id=row['parking_id'] if row else None,
+                name=p.name, lat=p.lat, lng=p.lng, distance_m=p.distance_m, in_db=row is not None))
+            if row is None:
+                reject(p, 'db_unregistered')
+                continue
+            rows[p.kakao_id] = row
+            if row['parking_id'] in claimed:
+                reject(p, 'same_parking_alias', row)
+                continue
+            fee = row.get('fee_per_hour')
+            if fee is None:
+                reject(p, 'fee_per_hour_missing', row)
+                continue
+            if limits.get('fee_per_hour') is not None and fee > limits['fee_per_hour']:
+                reject(p, 'fee_per_hour_limit', row)
+                continue
+            claimed.add(row['parking_id'])
+            pending.append(p)
+        if radius == 2000:
+            exhausted = True
+
+    await search()
+    while True:
+        batch = []
+        # 이미 확보한 미처리 후보를 보존하며 시설 10곳을 보충한다.
+        while len(batch) < 10:
+            while pending and len(batch) < 10:
+                batch.append(pending.popleft())
+            if len(batch) == 10 or exhausted:
+                break
+            radius += 200
+            await search()
+        if batch:
+            lots = [SimpleNamespace(parking_id=p.kakao_id, latitude=p.lat, longitude=p.lng) for p in batch]
+            fresh_routes, errors = await fetch_many(client, (req.origin.lat, req.origin.lng), (dest_lat, dest_lng), lots)
+            routes.update(fresh_routes)
+            warnings.extend(errors)
+            for p in batch:
+                r = routes[p.kakao_id]
+                candidates[p.kakao_id] = dict(kakao_id=p.kakao_id, driving_time_min=r.drive_min, walking_distance_m=r.walk_m)
+                degraded = degraded or r.source == 'estimate'
+            grids = {(rows[k]['kma_nx'], rows[k]['kma_ny']) for k in candidates
+                     if rows[k].get('kma_nx') is not None and rows[k].get('kma_ny') is not None}
+            missing = grids - weather_cache.keys()
+            if missing:
+                weather_rows, weather_degraded = await _weather_rows(client, missing, req.simulate_rain, warnings)
+                weather_cache.update({(r['nx'], r['ny']): r for r in weather_rows})
+                degraded = degraded or weather_degraded
+            result = await be_backend.score(list(candidates.values()), list(weather_cache.values()), current, destination, limits)
+        if not result['needs_more_candidates']:
+            termination = 'minimum_candidates_reached'
+            break
+        if exhausted and not pending:
+            termination = termination or ('search_limit' if capped else 'max_radius_exhausted')
+            break
+    if capped:
+        warnings.append('검색 반환 한도에 도달하여 주변 전체 후보를 확인하지 못했을 수 있습니다.')
+    if any(r.source == 'estimate' for r in routes.values()):
+        warnings.append('일부 경로는 위치 기반 추정값입니다.')
+    # 누적 재평가 결과는 마지막 결과만 합산한다. 집계 단위는 고유 카카오 ID이다.
+    merged = dict(preexcluded)
+    merged.update({e['kakao_id']: e for e in result['excluded']})
+    counts = dict(Counter(e['reason'] for e in merged.values()))
+    excluded = []
+    for kid, ex in sorted(merged.items()):
+        code = ex['reason']
+        stage, message = REASON.get(code, ('other', code))
+        if code == 'db_unregistered':
+            message = 'DB에 등록되지 않은 카카오 ID입니다.'
+        excluded.append(ExcludedItem(kakao_id=kid, parking_id=rows.get(kid, {}).get('parking_id'),
+            name=places[kid].name, stage=stage, reason=message, reason_code=code))
+    recs = []
+    for rank, r in enumerate(result['recommendations'], 1):
+        p, route = places[r['kakao_id']], routes[r['kakao_id']]
+        recs.append(Recommendation(rank=rank, **{k:v for k,v in r.items() if k in Recommendation.model_fields},
+            lat=p.lat, lng=p.lng, route_source=route.source,
+            driving_source=route.driving_source, walking_source=route.walking_source))
+    scored = [ScoredParking(parking_id=r.parking_id, name=r.name, score=r.score,
+        fee_per_hour=r.fee_per_hour, drive_min=r.driving_time_min, walk_m=int(r.walking_distance_m),
+        risk_level=r.risk.get('grade') or r.risk.get('status'), route_source=r.route_source) for r in recs]
+    reasons = [] if len(recs)==5 else sorted(set(counts) | {termination, 'eligible_candidates_insufficient'})
+    return RecommendResponse(searched=searched, scored=scored,
+        top3=[Top3Item(rank=i+1, **r.model_dump()) for i,r in enumerate(scored[:3])],
+        excluded=excluded, recommendations=recs, count=len(recs), requested_count=5, shortfall=5-len(recs),
+        status=result['status'], needs_more_candidates=False, termination_reason=termination,
+        excluded_counts=counts, shortfall_reasons=reasons,
+        meta=Meta(radius_used_m=radius, degraded=degraded, warnings=list(dict.fromkeys(warnings)),
+                  reason=termination))

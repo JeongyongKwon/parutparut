@@ -1,0 +1,366 @@
+[
+  {
+    "id": "202-3-000001",
+    "name": "선경도서관",
+    "kind": "공영",
+    "type": "부설",
+    "address": "경기도 수원시 팔달구 신풍로23번길 68(신풍동)",
+    "lat": 37.28386229,
+    "lng": 127.0104322,
+    "capacity": 73,
+    "isFree": false,
+    "fee": {
+      "baseMin": 30,
+      "baseFee": 600,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:00"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000003",
+    "name": "남수동",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 창룡대로26번길 19",
+    "lat": 37.2809334,
+    "lng": 127.0194508,
+    "capacity": 63,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "20:00"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000011",
+    "name": "장안동공영",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 장안동 51",
+    "lat": 37.2865189636,
+    "lng": 127.0144079967,
+    "capacity": 163,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 500,
+      "unitMin": 10,
+      "unitFee": 500,
+      "dayFee": 10000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-3-000005",
+    "name": "화성박물관,팔달구청",
+    "kind": "공영",
+    "type": "부설",
+    "address": "경기도 수원시 팔달구 창룡대로 23",
+    "lat": 37.28265077,
+    "lng": 127.0200791,
+    "capacity": 340,
+    "isFree": false,
+    "fee": {
+      "baseMin": 30,
+      "baseFee": 600,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "200-2-000007",
+    "name": "화홍문공영",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 장안구 팔달로 280",
+    "lat": 37.28988748,
+    "lng": 127.0158124,
+    "capacity": 497,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000001",
+    "name": "교동공영",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 향교로 140",
+    "lat": 37.27321263,
+    "lng": 127.0153514,
+    "capacity": 243,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000013",
+    "name": "화서시장공영주차장",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 팔달로 119번길 29",
+    "lat": 37.2789217879,
+    "lng": 127.0021642775,
+    "capacity": 159,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 500,
+      "unitMin": 10,
+      "unitFee": 500,
+      "dayFee": 10000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "200-2-000005",
+    "name": "영화동",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 장안구 영화동 250-1",
+    "lat": 37.2931485668,
+    "lng": 127.0139655678,
+    "capacity": 212,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000007",
+    "name": "인계동주택",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 인계동821-4",
+    "lat": 37.27178632,
+    "lng": 127.023842,
+    "capacity": 80,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000014",
+    "name": "고등동",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 고등동 317",
+    "lat": 37.2734279835,
+    "lng": 127.0015088434,
+    "capacity": 40,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 500,
+      "unitMin": 10,
+      "unitFee": 500,
+      "dayFee": 10000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000008",
+    "name": "창룡공영",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 월드컵로 381번길 2",
+    "lat": 37.29134418,
+    "lng": 127.0279964,
+    "capacity": 87,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000006",
+    "name": "인계공영",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 장다리로 306번길 24",
+    "lat": 37.27438661,
+    "lng": 127.0305873,
+    "capacity": 56,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  },
+  {
+    "id": "202-2-000005",
+    "name": "우만공원공영",
+    "kind": "공영",
+    "type": "노외",
+    "address": "경기도 수원시 팔달구 세지로 436",
+    "lat": 37.28706781,
+    "lng": 127.0320999,
+    "capacity": 119,
+    "isFree": false,
+    "fee": {
+      "baseMin": 60,
+      "baseFee": 300,
+      "unitMin": 10,
+      "unitFee": 300,
+      "dayFee": 7000
+    },
+    "hours": {
+      "days": "평일+토요일+공휴일",
+      "weekday": [
+        "00:00",
+        "23:59"
+      ]
+    },
+    "phone": "031-695-0930",
+    "floodRisk": "unknown",
+    "sourceDate": "2026-04-16"
+  }
+]

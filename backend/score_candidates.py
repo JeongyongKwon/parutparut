@@ -92,7 +92,7 @@ def score_candidates(candidates, weather_by_grid, *, current, destination, limit
     neutral_count = sum(row["risk"]["grade"] == "neutral" for row in eligible)
     ranked = []
     for row in eligible:
-        if neutral_count >= 3 and row["risk"]["grade"] == "dangerous":
+        if neutral_count >= 5 and row["risk"]["grade"] == "dangerous":
             reject(row["kakao_id"], "dangerous_neutral_threshold", row["risk"])
             continue
         row["score"] = calculate_score(row["fee_per_hour"], row["walking_distance_m"], row["driving_time_min"])
@@ -100,7 +100,7 @@ def score_candidates(candidates, weather_by_grid, *, current, destination, limit
     ranked.sort(key=ranking_key)
     selected = ranked[:5]
     return dict(status="ok" if len(selected) == 5 else "insufficient", recommendations=selected,
-                count=len(selected), requested_count=5, shortfall=5-len(selected), neutral_count=neutral_count,
+                needs_more_candidates=len(selected)<3, count=len(selected), requested_count=5, shortfall=5-len(selected), neutral_count=neutral_count,
                 eligible_count=len(ranked), excluded_counts=dict(counts), excluded=excluded,
                 duplicate_count=duplicates, not_selected_count=max(0, len(ranked)-5),
                 shortfall_reasons=[] if len(selected) == 5 else sorted(counts) + ["eligible_candidates_insufficient"],

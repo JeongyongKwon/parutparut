@@ -100,13 +100,16 @@ class DatabaseAndScoringTests(unittest.TestCase):
         self.assertEqual(result['count'],0)
         self.assertEqual(result['excluded_counts'],{'db_unregistered':1})
 
-    def test_neutral_two_vs_three(self):
+    def test_neutral_four_vs_five(self):
         result=self.score([1,6,2,3,4])
         self.assertEqual(result['neutral_count'],2)
         self.assertEqual(result['count'],4)
         self.assertIn('very_dangerous',result['excluded_counts'])
-        result=self.score([1,6,11,2,3])
-        self.assertEqual(result['count'],3)
+        result=self.score([1,6,11,16,2])
+        self.assertEqual(result["neutral_count"],4)
+        self.assertTrue(any(r["risk"]["grade"]=="dangerous" for r in result["recommendations"]))
+        result=self.score([1,6,11,16,21,2,3])
+        self.assertEqual(result['count'],5)
         self.assertEqual(result['excluded_counts']['dangerous_neutral_threshold'],2)
 
     def test_missing_weather_does_not_count_neutral(self):
@@ -187,10 +190,10 @@ class DatabaseAndScoringTests(unittest.TestCase):
 
     def test_new_demo_dataset(self):
         fresh=Path(self.temp.name)/'new_demo.db'; init_db(fresh)
-        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',fresh),22)
-        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',fresh),22)
+        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',fresh),21)
+        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',fresh),21)
         items=get_parking_details(range(1,23),fresh)
-        self.assertEqual(len(items),22)
+        self.assertEqual(len(items),21)
         self.assertEqual(items[0]['fee_per_hour'],2100)
         self.assertEqual(items[2]['fee_per_hour'],0)
         self.assertEqual(items[-1]['fee_per_hour'],5500)

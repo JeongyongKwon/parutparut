@@ -25,6 +25,9 @@ def evaluate_risk(parking, weather):
                   decisive_hour=None, reason=None, message=None, timeline=[], weather_metadata=metadata)
     forecast = (weather or {}).get("forecast_mm_h")
     if weather is None or weather.get("current_mm_h") is None or forecast is None or any(value is None for value in forecast):
+        values = [(weather or {}).get("current_mm_h"), *(forecast or [None]*6)]
+        result["weather_metadata"]["degraded"] = True
+        result["missing_kind"] = "all" if all(v is None for v in values) else "partial"
         result.update(status="weather_unavailable", reason="weather_missing", message=WEATHER_MESSAGE)
         return result
     cumulative = 0
