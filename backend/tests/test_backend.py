@@ -68,22 +68,26 @@ class DatabaseTests(unittest.TestCase):
           {(r['kma_nx'],r['kma_ny']):weather() if w is None else w for r in rows if r['kma_nx']},
           current={'lon':127,'lat':37},destination={'lon':127.1,'lat':37.1},limits=limits,db=self.db)
     def test_csv_idempotent(self):
-        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',self.db),34)
-        rows=get_parking_details(range(1,36),self.db);self.assertEqual(len(rows),34)
+        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',self.db),80)
+        with closing(sqlite3.connect(self.db)) as connection:
+            ids = [row[0] for row in connection.execute('SELECT parking_id FROM parking')]
+        rows=get_parking_details(ids,self.db);self.assertEqual(len(rows),80)
         self.assertNotIn(2,[r['parking_id'] for r in rows])
         self.assertEqual(find_parking(['834448147','18579189'],self.db)['18579189']['parking_id'],5)
     def test_migration(self):
         db=Path(self.temp.name)/'old.db'
         with closing(sqlite3.connect(db)) as c, c:c.execute('create table parking(parking_id integer primary key, name text)');c.execute("insert into parking values(99,'keep')")
-        migrate(db);migrate(db)
+        migrate(db, backup_dir=Path(self.temp.name)/'backups');migrate(db, backup_dir=Path(self.temp.name)/'backups')
         with closing(sqlite3.connect(db)) as c, c:self.assertEqual(c.execute('select name,near_river from parking').fetchone(),('keep',None))
     def test_score_alias_max_limits(self):
         r=self.score([1,3,4,5,6,8,9,10]);self.assertEqual(r['count'],5);self.assertFalse(r['needs_more_candidates'])
         self.assertEqual(r['excluded_counts']['same_parking_alias'],1)
-        self.assertEqual(self.score([1],limits={'fee_per_hour':2099})['count'],0)
-        self.assertEqual(self.score([1],limits={'fee_per_hour':2100})['count'],1)
+        self.assertEqual(self.score([1],limits={'fee_per_hour':2399})['count'],0)
+        self.assertEqual(self.score([1],limits={'fee_per_hour':2400})['count'],1)
         self.assertEqual(self.score([1],limits={'walking_distance_m':99})['count'],0)
         self.assertAlmostEqual(calculate_score(3000,400,20),50)
+        with closing(sqlite3.connect(self.db)) as c, c:
+            c.execute('UPDATE parking SET fee_per_hour=1800 WHERE parking_id IN (3,4,5)')
         self.assertEqual([x['parking_id'] for x in self.score([5,4,3])['recommendations']],[3,4,5])
     def test_no_risk_reentry_and_codes(self):
         with closing(sqlite3.connect(self.db)) as c, c:c.execute('update parking set urban_flood_30y=1 where parking_id=5')

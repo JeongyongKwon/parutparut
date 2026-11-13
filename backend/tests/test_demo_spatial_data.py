@@ -19,23 +19,21 @@ class DemoSpatialDataTests(unittest.TestCase):
             connection.row_factory = sqlite3.Row
             rows = [dict(r) for r in connection.execute('SELECT * FROM parking ORDER BY parking_id')]
             self.assertEqual(connection.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
-        self.assertEqual([r['parking_id'] for r in rows], [1, *range(3, 36)])
+        self.assertEqual(len(rows), 80)
+        self.assertEqual({r['address'].split()[2] for r in rows}, {'팔달구', '권선구', '영통구'})
+        self.assertTrue(all(json.loads(r['kakao_ids']) for r in rows))
         evidence = json.loads((config.ROOT / 'data/v2_field_evidence.json').read_text(encoding='utf-8'))
         index = {(e['parking_id'], e['field']): e for e in evidence}
         to_grid = runpy.run_path(str(config.ROOT / 'api/app/core/geo.py'))['to_kma_grid']
         for row in rows:
-            self.assertIsNotNone(row['latitude'])
-            self.assertIsNotNone(row['longitude'])
             for field in MAP_FIELDS:
                 self.assertIn(row[field], (0, 1))
                 item = index[row['parking_id'], field]
                 self.assertEqual(item['value'], row[field])
                 if item['basis'] != 'user_assumption_no_national_river':
                     self.assertEqual((item['longitude'], item['latitude']), (row['longitude'], row['latitude']))
-            if row['parking_id'] >= 23:
-                self.assertEqual(to_grid(row['latitude'], row['longitude']), (row['kma_nx'], row['kma_ny']))
-                for field in ('longitude', 'latitude', 'kma_nx', 'kma_ny'):
-                    self.assertEqual(index[row['parking_id'], field]['value'], row[field])
+            self.assertEqual(to_grid(row['latitude'], row['longitude']), (row['kma_nx'], row['kma_ny']))
+
 
     def test_csv_repeat_import_matches_db(self):
         source = config.ROOT / 'data/demo_parking.csv'
@@ -45,8 +43,8 @@ class DemoSpatialDataTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=folder) as directory:
             target = Path(directory) / 'copy.db'
             init_db(target)
-            self.assertEqual(import_csv(source, target), 34)
-            self.assertEqual(import_csv(source, target), 34)
+            self.assertEqual(import_csv(source, target), 80)
+            self.assertEqual(import_csv(source, target), 80)
             with closing(sqlite3.connect(target)) as actual, closing(sqlite3.connect(config.ROOT / 'data/DB_demo.db')) as expected:
                 a = actual.execute('SELECT * FROM parking ORDER BY parking_id').fetchall()
                 b = expected.execute('SELECT * FROM parking ORDER BY parking_id').fetchall()

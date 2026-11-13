@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from app.core.config import settings
+from app.api.deps import resolve_db_path
 
 
 class BackendUnavailable(Exception):
@@ -23,7 +24,10 @@ def _load():
     global _fns
     if _fns is not None:
         return _fns
-    path = Path(settings.backend_path).expanduser().resolve()
+    path = Path(settings.backend_path).expanduser()
+    if not path.is_absolute():
+        path = Path(__file__).resolve().parents[2] / path
+    path = path.resolve()
     if not (path / "score_candidates.py").exists():
         raise BackendUnavailable(f"BACKEND_PATH 에서 score_candidates.py 를 찾지 못했습니다: {path}")
     if str(path) not in sys.path:
@@ -38,8 +42,8 @@ def _load():
 
 
 def _db_kwargs(fn) -> dict:
-    if settings.be_db_path and "db" in inspect.signature(fn).parameters:
-        return {"db": settings.be_db_path}
+    if "db" in inspect.signature(fn).parameters:
+        return {"db": resolve_db_path()}
     return {}
 
 

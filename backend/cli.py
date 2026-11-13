@@ -31,9 +31,9 @@ def main():
         init_db(config.DB_demo)
         from migrate_v2 import migrate
         migrate(config.DB_demo)
-        from migrate_v3 import migrate as migrate_current
+        from migrate_v4 import migrate as migrate_current
         migrate_current(config.DB_demo)
-        print(f"DEMO {import_csv(config.ROOT / 'data/demo_parking.csv', config.DB_demo)} rows upserted")
+        print(f"DEMO {import_csv(config.ROOT / 'data/demo_parking.csv', config.DB_demo, replace_demo=True)} rows synchronized")
     elif args.command == "import-csv":
         print(f"{import_csv(args.path)} rows upserted into selected DB")
     else:

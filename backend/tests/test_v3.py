@@ -42,9 +42,9 @@ class CurrentRulesTests(unittest.TestCase):
                 c.execute('UPDATE parking SET flood_depth_30y_m=.4')
                 c.execute('CREATE INDEX parking_name_idx ON parking(name)')
                 before=c.execute('SELECT '+','.join(FIELDS)+' FROM parking ORDER BY parking_id').fetchall()
-            backup=migrate(db)
+            backup=migrate(db, backup_dir=Path(tmp)/'backups')
             self.assertTrue(backup.exists())
-            self.assertIsNone(migrate(db))
+            self.assertIsNone(migrate(db, backup_dir=Path(tmp)/'backups'))
             with closing(sqlite3.connect(db)) as c:
                 self.assertEqual([r[1] for r in c.execute('PRAGMA table_info(parking)')],FIELDS)
                 self.assertEqual(before,c.execute('SELECT * FROM parking ORDER BY parking_id').fetchall())

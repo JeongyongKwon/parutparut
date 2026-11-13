@@ -1,0 +1,445 @@
+{
+  "reviewed_at": "2026-11-13",
+  "parkings": [
+    {
+      "parking_id": 1,
+      "name": "[DEMO] 화성행궁 주차장",
+      "address": "경기도 수원시 팔달구 행궁로 18",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "화성행궁 명칭/주소와 기존 대표 좌표의 시설 동일성 미확인. 공식 자료도181/212면 상이하여 적용 보류."
+    },
+    {
+      "parking_id": 3,
+      "name": "[DEMO] JangAnDong Public Parking lot",
+      "address": "경기도 수원시 팔달구 정조로885번길 1",
+      "capacity": 163,
+      "facility_type": "outdoor_open",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [
+        "https://news.suwon.go.kr/_Ext/news/viewPrint.php?reqIdx=201810300123291754"
+      ],
+      "facility_basis": "2018 현장 기사: 지상 1층, 우천 시 이용 불편. 이후 구조 변경 여부는 현장 재확인 필요.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 4,
+      "name": "[DEMO] 남수동 공영주차장",
+      "address": "경기도 수원시 팔달구 창룡대로26번길 19",
+      "capacity": 63,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 5,
+      "name": "[DEMO] 선경도서관 주차장",
+      "address": "경기도 수원시 팔달구 신풍로23번길 68",
+      "capacity": 65,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "과거 도서관 안내73면보다 현 운영 포털65면 우선."
+    },
+    {
+      "parking_id": 6,
+      "name": "[DEMO] 교동공영주차장",
+      "address": "경기도 수원시 팔달구 향교로 140",
+      "capacity": 243,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [
+        "https://www.suwon.go.kr/webcontent/ckeditor/2019/5/15/7da19c24-22c3-455a-9994-fa153aab9505.pdf"
+      ],
+      "facility_basis": "공영주차장 현황: 교동98, 지하2~지상5층.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 7,
+      "name": "[DEMO] 창룡공영주차장",
+      "address": "경기도 수원시 팔달구 월드컵로381번길 2",
+      "capacity": 87,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [
+        "https://paldal.suwon.go.kr/submain_view.asp?menuid=sub031801"
+      ],
+      "facility_basis": "민방위 대피시설: 창룡공영 주차장 지하1층, 월드컵로381번길2.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 8,
+      "name": "[DEMO] 우만공원공영주차장",
+      "address": "경기도 수원시 팔달구 세지로 436",
+      "capacity": 119,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [
+        "https://paldal.suwon.go.kr/submain_view.asp?menuid=sub031801"
+      ],
+      "facility_basis": "민방위 대피시설: 우만동공영 주차장 지하1층, 세지로436.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 9,
+      "name": "[DEMO] 우만2동공영주차장",
+      "address": "경기도 수원시 팔달구 아주로27번길 5",
+      "capacity": 175,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "준공 보도173면보다 현 운영 포털175면 우선. 지상3층4단(옥상 포함) 확인, 옥상 지붕/지하 포함 여부 미확인으로 유형 보류."
+    },
+    {
+      "parking_id": 10,
+      "name": "[DEMO] 화서시장공영주차장",
+      "address": "경기도 수원시 팔달구 팔달로119번길 29",
+      "capacity": 153,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "준공 보도159면보다 현 운영 포털153면 우선. 보도 주소 동말로73-2와 기존 주소 차이 기록. 옥상 포함 건물이나 전체 구조 미확인으로 유형 보류."
+    },
+    {
+      "parking_id": 11,
+      "name": "[DEMO] 꽃뫼환승 공영주차장",
+      "address": "경기도 수원시 팔달구 화산로6번길 6",
+      "capacity": 136,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 12,
+      "name": "[DEMO] 인계동주택 공영주차장",
+      "address": "경기도 수원시 팔달구 세지로 233",
+      "capacity": 80,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 13,
+      "name": "[DEMO] 인계 공영주차장",
+      "address": "경기도 수원시 팔달구 장다리로306번길 24",
+      "capacity": 56,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 14,
+      "name": "[DEMO] 한우물주차장",
+      "address": "경기도 수원시 팔달구 정조로801번길 32",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 15,
+      "name": "[DEMO] 가온주차장",
+      "address": "경기도 수원시 팔달구 창룡대로8번길 28",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 16,
+      "name": "[DEMO] 운호 민영주차장",
+      "address": "경기도 수원시 팔달구 정조로796번길 12",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 17,
+      "name": "[DEMO] 중앙리즈몰 주차장",
+      "address": "경기도 수원시 팔달구 정조로 781",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 18,
+      "name": "[DEMO] 해피니스 주차장",
+      "address": "경기도 수원시 팔달구 정조로 735",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 19,
+      "name": "[DEMO] 팔창주차장",
+      "address": "경기도 수원시 팔달구 남창동 88",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 20,
+      "name": "[DEMO] 동선유료주차장",
+      "address": "경기도 수원시 팔달구 정조로788번길 10",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 21,
+      "name": "[DEMO] 제일주차장",
+      "address": "경기도 수원시 팔달구 팔달로2가 70-1",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "동일 시설 전체 수용 대수를 확인할 신뢰할 만한 공개 근거를 찾지 못함. 임의 값 제거."
+    },
+    {
+      "parking_id": 22,
+      "name": "[DEMO] 수원시립미술관 주차장",
+      "address": "경기도 수원시 팔달구 정조로 833",
+      "capacity": 77,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://suma.suwon.go.kr/views/come.do"
+      ],
+      "facility_sources": [
+        "https://suma.suwon.go.kr/views/come.do"
+      ],
+      "facility_basis": "미술관 공식 안내: 지하주차장 77면.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 23,
+      "name": "[DEMO] 터미널공영",
+      "address": "경기도 수원시 권선구 경수대로 270",
+      "capacity": 51,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "권선동1189 터미널공영51면. 별도 고가하부 터미널 주차장과 구분."
+    },
+    {
+      "parking_id": 24,
+      "name": "[DEMO] 수원화물공영차고지(고색)",
+      "address": "경기도 수원시 권선구 고색동 551",
+      "capacity": null,
+      "facility_type": "unknown",
+      "capacity_sources": [],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "DB 주소 고색동551과 운영기관 수원화물차고지 고색동1196의 동일성 미확인. 포털209면 적용 보류."
+    },
+    {
+      "parking_id": 25,
+      "name": "[DEMO] 곡반정동제7공영",
+      "address": "경기도 수원시 권선구 곡반정동 652-1",
+      "capacity": 92,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 26,
+      "name": "[DEMO] 곡반정동제8공영",
+      "address": "경기도 수원시 권선구 곡반정로158번길 4",
+      "capacity": 271,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "시공사 지상3층/250면 자료와 현 운영 포털271면 차이. 최신 총면수 우선, 전체 주차구역 구성 미확인."
+    },
+    {
+      "parking_id": 27,
+      "name": "[DEMO] 곡반2공영",
+      "address": "경기도 수원시 권선구 곡선로49번길 14-5",
+      "capacity": 204,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "준공 보도4층 주차전용건물206면과 현 포털204면 차이. 최신 총면수 우선, 옥상/지하 주차구역 구성 미확인."
+    },
+    {
+      "parking_id": 28,
+      "name": "[DEMO] 구운공원공영",
+      "address": "경기도 수원시 권선구 구운로14번길 42",
+      "capacity": 69,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [
+        "https://news.suwon.go.kr/_Ext/news/viewPrint.php?reqIdx=202601141429165746"
+      ],
+      "facility_basis": "2026 현장 기사: 지상32면, 지하36면. 혼합시설은 지하로 통합. 수용 대수는 최신 운영 포털69면 우선.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 29,
+      "name": "[DEMO] 역세권1지구",
+      "address": "경기도 수원시 권선구 서둔동 393",
+      "capacity": 100,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 30,
+      "name": "[DEMO] 농수산시장",
+      "address": "경기도 수원시 권선구 세권로 243",
+      "capacity": 748,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [
+        "https://council.suwon.go.kr/viewer/minutes.do?uid=14190"
+      ],
+      "facility_basis": "시의회 회의록: 농수산물시장 전기차 충전구역 지하5면/지상5면. 지하 주차공간 확인.",
+      "notes": "과거545/787면 대신 현 운영 포털748면 사용."
+    },
+    {
+      "parking_id": 31,
+      "name": "[DEMO] 권선지하공영",
+      "address": "경기도 수원시 권선구 세지로82번길 15-3",
+      "capacity": 66,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [
+        "https://ksun.suwon.go.kr/excel/parking.asp?MenuID=sub040302&TopID=sub04"
+      ],
+      "facility_basis": "권선동980: 지상 어린이공원, 지하주차장66면.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 32,
+      "name": "[DEMO] 수원역환승",
+      "address": "경기도 수원시 권선구 세화로 136",
+      "capacity": 129,
+      "facility_type": "underground",
+      "capacity_sources": [
+        "https://www.suwonudc.co.kr/park/PageLink.do?link=forward%3A%2FPageContent.do&menuNo=010000&subMenuNo=010600&thirdMenuNo=010602"
+      ],
+      "facility_sources": [
+        "https://www.suwonudc.co.kr/park/PageLink.do?link=forward%3A%2FPageContent.do&menuNo=080000&subMenuNo=080100&thirdMenuNo=080101"
+      ],
+      "facility_basis": "운영기관 층별 안내: 1층 및 지하1층 환승주차장. 혼합시설은 지하로 통합.",
+      "notes": "수용 대수129면은 운영기관 환승주차장 현황 사용. 층별 구조는 환승센터 안내 참조."
+    },
+    {
+      "parking_id": 33,
+      "name": "[DEMO] 세류역환승",
+      "address": "경기도 수원시 권선구 장지동 44-10",
+      "capacity": 136,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "세류역환승136면. 안내자료 간 장지동 지번 차이가 있어 출입구 좌표는 별도 재확인 필요."
+    },
+    {
+      "parking_id": 34,
+      "name": "[DEMO] 대황교화물",
+      "address": "경기도 수원시 권선구 정조로 224",
+      "capacity": 244,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "총 주차면수 확인. 현재 잔여면수와 구분."
+    },
+    {
+      "parking_id": 35,
+      "name": "[DEMO] 권선구청 부설",
+      "address": "경기도 수원시 권선구 호매실로 12",
+      "capacity": 258,
+      "facility_type": "unknown",
+      "capacity_sources": [
+        "https://parking.suwonudc.co.kr/"
+      ],
+      "facility_sources": [],
+      "facility_basis": "명칭·주소로 조사했으나 전체 주차구역의 지하/건물/야외/지붕 구성을 확인할 근거 부족.",
+      "notes": "구청 안내250면과 현 운영 포털258면 상이. 운영 포털 우선. 지상이라는 설명만으로 노천/지붕을 단정하지 않음."
+    }
+  ]
+}

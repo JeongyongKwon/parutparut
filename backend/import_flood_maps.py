@@ -16,20 +16,30 @@ from shapely.prepared import prep
 from risk_rules import MAP_FIELDS, MAP_YEARS
 
 ROOT = Path(__file__).resolve().parent
+DISTRICT_CODES = {'권선구': '41113', '팔달구': '41115', '영통구': '41117'}
 INTERVALS = dict(zip(('N330','N331','N332','N333','N334'),
                     ('0.5m 이하','0.5~1.0m','1.0~2.0m','2.0~5.0m','5.0m 이상')))
 
 
-def load_maps(folder):
-    """압축 해제한 SHP 세트를 검증해 (지역, 필드)별 도형과 출처를 반환한다."""
+def load_maps(folder, *, parking_rows=None):
+    """SHP별 도형과 출처를 읽는다. parking_rows를 넘기면 그 대표점만 평가할 수 있다."""
     maps, manifest = {}, []
     for path in sorted(folder.glob('*.shp')):
         parts = path.stem.split('_')
         district, year = parts[-2], int(parts[-1])
         kind = 'urban' if parts[0] == 'CFM' else 'local_river' if parts[2] == 'RGN' else 'national_river'
-        if district not in ('41113','41115') or year not in MAP_YEARS[kind]:
+        if district not in DISTRICT_CODES.values() or year not in MAP_YEARS[kind]:
             raise ValueError(f'예상하지 않은 지도: {path.name}')
         crs = CRS.from_wkt(path.with_suffix('.prj').read_text())
+        transformer = Transformer.from_crs(4326, crs, always_xy=True)
+        points = None if parking_rows is None else [
+            transformer.transform(row['longitude'], row['latitude'], errcheck=True)
+            for row in parking_rows
+            if row['latitude'] is not None and any(
+                code == district and name in (row['address'] or '')
+                for name, code in DISTRICT_CODES.items()
+            )
+        ]
         polygons = []
         with shapefile.Reader(str(path)) as reader:
             for record in reader.iterShapeRecords():
@@ -37,6 +47,10 @@ def load_maps(folder):
                     raise ValueError(f'파일명/속성 불일치: {path.name}')
                 if record.shape.shapeType == 0:
                     continue
+                if points is not None:
+                    min_x, min_y, max_x, max_y = record.shape.bbox
+                    if not any(min_x <= x <= max_x and min_y <= y <= max_y for x, y in points):
+                        continue
                 # pyshp의 구멍 표본점 탐색은 일부 원본 링에서 실패한다.
                 # GEOS build_area는 중첩 링을 구멍으로 유지하며 면을 구성한다.
                 bounds = list(record.shape.parts) + [len(record.shape.points)]
@@ -50,20 +64,21 @@ def load_maps(folder):
                  'geometry_processing': 'GEOS node + build_area: intersections noded, nested rings preserved as holes',
                  'sha256': {p.suffix: hashlib.sha256(p.read_bytes()).hexdigest()
                             for p in sorted(folder.glob(path.stem + '.*'))},
-                 'geometry_count': len(polygons)}
+                 'geometry_count': len(polygons),
+                 'geometry_scope': 'all' if points is None else 'record_bounds_cover_a_parking_point'}
         key = (district, f'{kind}_flood_{year}y')
         if key in maps:
             raise ValueError(f'중복 지도: {key}')
-        maps[key] = (Transformer.from_crs(4326, crs, always_xy=True), polygons, entry)
+        maps[key] = (transformer, polygons, entry)
         manifest.append(entry)
     return maps, manifest
 
 
 def evaluate_point(row, field, maps):
     """WGS84 대표점 → 포함 1/밖 0/좌표 또는 지도 미확보 None과 판정 근거."""
-    district = '41115' if '팔달구' in row['address'] else '41113' if '권선구' in row['address'] else None
+    district = next((code for name, code in DISTRICT_CODES.items() if name in (row['address'] or '')), None)
     detail = {'parking_id': row['parking_id'], 'field': field, 'value': None}
-    if district == '41115' and field.startswith('national_river_'):
+    if district in ('41115', '41117') and field.startswith('national_river_'):
         return dict(detail, value=0, basis='user_assumption_no_national_river', source=None)
     if row['longitude'] is None or row['latitude'] is None:
         return dict(detail, basis='coordinates_missing', source=None)
@@ -81,11 +96,11 @@ def evaluate_point(row, field, maps):
 
 def main():
     """DB_demo만 백업 후 갱신하고 재입력용 CSV와 필드별 근거를 동기화한다."""
-    maps, manifest = load_maps(ROOT / 'data/private/flood_maps/extracted')
     db = ROOT / 'data/DB_demo.db'
     with sqlite3.connect(db) as connection:
         connection.row_factory = sqlite3.Row
         rows = [dict(row) for row in connection.execute('SELECT * FROM parking ORDER BY parking_id')]
+        maps, manifest = load_maps(ROOT / 'data/private/flood_maps/extracted', parking_rows=rows)
         evidence = [evaluate_point(row, field, maps) for row in rows for field in MAP_FIELDS]
         backup = ROOT / 'backups' / ('DB_demo_before_maps_' + datetime.now().strftime('%Y%m%d_%H%M%S_%f') + '.db')
         backup.parent.mkdir(exist_ok=True)
@@ -99,7 +114,8 @@ def main():
         with (ROOT / relative).open('w', encoding='utf-8', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerows({key: value if value is not None else 'NULL'
+                              for key, value in row.items()} for row in rows)
     evidence_path = ROOT / 'data/v2_field_evidence.json'
     old = json.loads(evidence_path.read_text(encoding='utf-8'))
     old = [item for item in old if item['field'] not in MAP_FIELDS]

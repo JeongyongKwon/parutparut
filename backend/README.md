@@ -1,5 +1,18 @@
 # 주차 추천 backend
 
+## 최종 테스트용 DB_demo (2026-11-14)
+
+- **80곳**을 반영했습니다. 팔달구 36, 권선구 14, 영통구 30곳입니다. 공개 요율 71곳, 임의 요금 9곳, 하천 인접 조사 불충분으로 0을 입력한 곳 75곳입니다.
+
+- DB 입력 원본은 [demo_parking.csv](data/demo_parking.csv)입니다. 앱의 목록·상세와 추천은 기본적으로 같은 DB_demo를 읽습니다. `python cli.py seed-demo`는 CSV의 목록을 한 트랜잭션으로 동기화합니다. `import-csv`의 일반 입력은 기존대로 upsert입니다.
+- 이름·주소·카카오 ID는 카카오맵의 주차 시설과 대조했습니다. 대표점은 장소 ID가 들어간 카카오 길찾기 링크의 WCONGNAMUL 좌표를 WGS84로 변환한 값이며, 기상청 격자는 그 좌표에서 계산합니다. 수용 대수와 시설 유형은 확인값 또는 `NULL`·`unknown`입니다.
+- `fee_per_hour`에는 공개 유료 구간을 시간당으로 환산한 값과 테스트용 임의 요금이 섞여 있습니다. 최초 무료 시간과 기본요금은 시간당 값에서 분리했습니다. `near_river`에는 기존 확인값과 미확인 기본값 `0`이 섞여 있습니다. 미확인 기본값은 하천변 호우특보 필터를 작동시키지 않습니다.
+- 도시침수·지방하천 및 권선구 국가하천 컬럼은 대표점을 33종의 SHP와 대조했습니다. 팔달구·영통구 국가하천 100·200·500년은 사용자 지정 가정 `0`입니다. 지도 포함 여부는 대표점 기준입니다.
+- CSV 결측은 `NULL`로 표시합니다. 강수량 `1mm 미만`은 계산용 `0.5`를 미래 3시간에 그대로 더하고 `raw_values`에 원문을 남깁니다. 나머지 단측 범위와 해석 불가 값은 `None`입니다.
+- 후보별 카카오 링크·요금 근거·별도 이용 조건·제외 사유는 [FINAL_DB_REVIEW.md](data/FINAL_DB_REVIEW.md), 필드별 근거는 [v2_field_evidence.json](data/v2_field_evidence.json)에 있습니다.
+
+이하의 34행 자료·검증 기록은 이전 이력입니다.
+
 입력: 카카오 후보 ID·경로, 현재/목적지 좌표, 격자별 기상·특보, 선택 상한.
 반환: 가격·지도·특보 필터를 통과한 추천점수순 최대 5곳과 제외 사유입니다. `score_candidates.py`의 동기 함수를 호출합니다.
 
@@ -45,7 +58,7 @@ N330~N334의 구간 대응은 사용자가 전달한 잠정 대응표이며 공�
 | candidates | [{kakao_id: 문자열, driving_time_min: 분, walking_distance_m: m}] |
 | current / destination | 각각 {lon: 경도, lat: 위도}, WGS84 |
 | weather_by_grid | {(nx,ny): {current_mm_h, forecast_mm_h: 6칸, warning_level, warning_metadata, source, degraded}} |
-| limits | fee_per_hour 원/첫60분, driving_time_min 분, walking_distance_m m. 각각 상한, 생략하면 제한 없음 |
+| limits | fee_per_hour 원/시간, driving_time_min 분, walking_distance_m m. 각각 상한, 생략하면 제한 없음 |
 | db | 선택 SQLite 경로. 생략하면 config.DB. 함수가 연결을 열고 닫음 |
 
 | 출력 | 의미 |
@@ -102,7 +115,7 @@ risk에는 temporary_thresholds, window_h, scenario_years, maps(지도별 실제
 
 제외 사유: urban_flood_map, local_river_flood_map, national_river_flood_map, river_adjacent_warning, near_river_unavailable, warning_unavailable, weather_unavailable, flood_map_unavailable + 기존 가격·경로·DB미등록·별칭 코드. 지도 평가에서는 도시→지방→국가 순서로 사유를 기록하고 먼저 발견한 것이 대표입니다. 복수 사유는 reason_codes에 보존합니다.
 
-API 기상 문자열은 닫힌 범위 평균(30~50mm→40), 숫자는 그대로, 강수없음은0. 미만/이상 단측 범위는 None이며 raw_values에 원문 보존합니다. 예보는 다음 정시부터6칸에 시간대로 배치합니다.
+API 기상 문자열은 닫힌 범위 평균(30~50mm→40), 숫자는 그대로, 강수없음은 0으로 처리합니다. `1mm 미만`은 계산용 대표값 0.5를 사용하고 다른 단측 범위는 None입니다. `raw_values`에 원문을 보존하며 예보는 다음 정시부터 6칸에 시간대로 배치합니다.
 
 ## DB 필드와 이관
 
@@ -110,19 +123,19 @@ SQLite parking 단일 테이블, 폐기한 수심 5컬럼을 제외한 기본 �
 
 - parking_id INTEGER PK, kakao_ids TEXT JSON 문자열배열, name TEXT 필수
 - address TEXT, latitude/longitude REAL(WGS84), fee_per_hour/capacity INTEGER, kma_nx/ny INTEGER는 NULL 가능. 좌표/격자는 각각 쌍으로 입력.
-- roof_type: ground/underground/mixed/unknown 유지
-- facility_type: outdoor_open/outdoor_covered/building_attached/parking_building/parking_tower/underground/mixed/unknown
+- roof_type 제거: 시설 유형은 facility_type 하나만 사용
+- facility_type: underground/parking_building/outdoor_open/outdoor_covered/unknown
 - near_river INTEGER 0/1/NULL
 - urban_flood_{30,50,80,100,500}y
 - local_river_flood_{50,80,100,200,500}y
 - national_river_flood_{100,200,500}y
 - 지도 필드는 INTEGER 0/1/NULL: 분석범위에서 확인한 비포함/포함/확인불가
 - 폐기: flood_depth_{30,50,80,100,500}y_m. 목록·상세 응답에서도 이 필드와 flood_records/flood_record_count/max_flood_depth_m을 제거했습니다. 빈도별 포함 필드를 직접 사용하세요.
-- roof_type은 지상/지하 위치 구분 호환 필드, facility_type은 시설 형태입니다. 시설 유형은 현재 점수나 하드필터에 사용하지 않습니다.
+- facility_type: 지하/지상건물/야외/지붕이 있는 야외/unknown. 혼합은 지하 우선, 야외+건물은 야외. 시설 유형은 현재 v2 점수나 하드필터에 사용하지 않습니다.
 
-`migrate_v3.py`는 기존 DB를 백업하고 데모 수심 5컬럼을 제거하며 underground 시설 유형을 허용합니다. 남은 행·ID·값과 인덱스를 보존하고 반복 실행은 변경하지 않습니다. 기본 대상은 DB_demo이며 DB_real을 자동 변경하지 않습니다.
+`migrate_v4.py` (migrate_v3.py 호환 진입점)는 기존 DB를 백업하고 데모 수심 5컬럼과 roof_type을 제거하며 시설 유형을 5종으로 통합합니다. 남은 행·ID·값과 인덱스를 보존하고 반복 실행은 변경하지 않습니다. 기본 대상은 DB_demo이며 DB_real을 자동 변경하지 않습니다.
 
-`migrate_v2.py`는 지정된 기존 DB를 backups/에 백업 후 부족한 컬럼만 추가합니다. 기본은 DB_demo입니다. 반복하면 변경하지 않습니다. init_db는 신규 스키마 생성, import_csv는 CSV 전체 검증 후 내부ID upsert이며 CSV에 없는 행을 삭제하지 않습니다. `cli.py seed-demo`는 이관 후 데모CSV를 입력합니다. 실제DB 이관은 사용자가 별도 경로로 명시해야 합니다.
+`migrate_v2.py`는 지정된 기존 DB를 backups/에 백업 후 부족한 컬럼만 추가합니다. 기본은 DB_demo입니다. 반복하면 변경하지 않습니다. init_db는 신규 스키마 생성, 일반 import_csv는 CSV 전체 검증 후 내부 ID로 upsert합니다. `cli.py seed-demo`는 이관 후 데모 CSV와 DB_demo의 행을 일치시킵니다. 실제DB 이관은 사용자가 별도 경로로 명시해야 합니다.
 
 `spatial_input.map_membership`은 WGS84 대표점을 원자료 CRS로 변환하여 GeoJSON geometry를 검사합니다. 경계는 covers로 포함하며 coverage가 없거나 범위 밖이면 None입니다. 빈 침수도형목록(확인된 비침수)과 자료미확보 None을 구분합니다. coverage는 반드시 실제 분석범위여야 합니다. shapely/pyproj가 필요하며 자동 설치하지 않습니다. 이번엔 모의 도형으로만 검증했습니다.
 
@@ -171,7 +184,7 @@ v2_normal/30y/100y/200y/500y/warning/missing_weather/missing_warning.json은 현
 
 ## 팀원 TODO와 Git
 
-기존 get_repo/샘플DB 의존성, BACKEND_PATH 미설정 시 임시 추천 분기, 운영DB 설정, 실제 특보 조회는 그대로 남겼습니다. 목록·상세와 추천이 같은 새DB를 보도록 팀원이 연결해야 합니다. 새 repo는 구형 sample.db와 호환되지 않습니다. TEAM_HANDOFF.md를 전달하세요.
+목록·상세와 추천은 기본으로 DB_demo를 공유합니다. 기존 .env에 BACKEND_PATH가 명시적으로 비어 있다면 BACKEND_PATH=..로 설정하세요. 실제 특보 조회와 운영DB 연결은 별도 작업입니다.
 
 코드/SQL/CSV/모의예제/테스트/데모DB/출처목록만 검토 후 공유합니다. .env·키·가상환경·캐시·DB_real·backups/·data/private/는 제외합니다. 원격 업로드/설치는 하지 않았습니다. 예전 result_*.json은 이전 정책 실행 기록일 수 있으므로 최신 결과는 재실행하세요.
 
@@ -180,3 +193,13 @@ v2_normal/30y/100y/200y/500y/warning/missing_weather/missing_warning.json은 현
 최신 검증(2026-11-13): 오프라인 33개 통과. 수심 제거 이관·재실행·인덱스/행 보존·시간대별 지도 OR·하천 미확인 제외·현재 DB/CSV 일치를 검증했습니다. 외부 API/실제 특보 연결과 현장 검증은 하지 않았습니다.
 
 최종 실행 확인: 현재 DB에서 v2 예제8개 실행, 생성기는 임시 폴더에서 현재 CSV로 실행(원본 보존), CSV 재입력 및 v3 이관 재실행 시 중복/컬럼 복원 없음. 좌표·격자·카카오 ID·요금·442개 지도 포함값은 이관 전 백업과 대조해 보존을 확인했습니다. 가격 상한3400원 정상 예제는 5개 반환, 기상 누락 예제는 0개 반환했습니다. 하천특보/침수 제외는 제어된 테스트 데이터로 별도 검증했습니다.
+
+## 2026-11-13 capacity·시설 유형 최종 반영
+
+- 34곳 전수 재조사: capacity 확인24/unknown10, 시설 유형 확인9/unknown25. 실측이 아닌 출처가 있는 공개자료입니다.
+- capacity 미확인은 DB NULL / API null / CSV 빈칸이며 표시할 때 unknown입니다. importer는 문자열 unknown도 허용합니다.
+- facility_type은 underground(지하), parking_building(지상건물), outdoor_open(야외), outdoor_covered(지붕이 있는 야외), unknown만 허용합니다. roof_type은 DB·CSV·API에서 제거했습니다.
+- 지하 혼합시설은 지하, 야외+건물은 야외로 통합합니다. 출처 미확인/시설 식별 불확실은 unknown입니다. 전체 수용 대수와 특정 층의 대수를 혼동하지 않습니다.
+- data/FACILITY_REVIEW.md와 facility_capacity_review.json에 전수 결과·출처·상충 자료를 기록했습니다.
+- 현재 CSV와 DB를 함께 사용하세요. 기존 DB는 python migrate_v4.py 후 python cli.py seed-demo로 적용할 수 있습니다. 추천 로직 자체 버전은 v2입니다. v4는 DB 이관 파일명입니다.
+- 기존 API 클라이언트가 roof_type을 읽는다면 facility_type으로 수정해야 합니다.

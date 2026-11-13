@@ -9,7 +9,7 @@ from validation import location, number
 from risk_rules import MAP_FIELDS, NEW_COLUMNS, FACILITY_TYPES
 
 FIELDS = ["parking_id", "kakao_ids", "name", "address", "latitude", "longitude", "fee_per_hour", "capacity",
-          "roof_type", "kma_nx", "kma_ny"]
+          "kma_nx", "kma_ny"]
 INTEGER_FIELDS = {"parking_id", "fee_per_hour", "capacity", "kma_nx", "kma_ny"}
 REAL_FIELDS = {"latitude", "longitude"}
 FIELDS += list(NEW_COLUMNS)
@@ -71,8 +71,10 @@ def get_parking_details(parking_ids, db=None):
         return [decode_row(row) for value in ids if (row := connection.execute("SELECT * FROM parking WHERE parking_id=?", (value,)).fetchone()) is not None]
 
 
-def import_csv(path, db=None):
-    """UTF-8 CSV 전체 검증 후 내부 ID로 upsert한다. 오류면 전체 rollback, 빈칸은 NULL."""
+def import_csv(path, db=None, *, replace_demo=False):
+    """CSV를 검증한 뒤 저장한다. replace_demo는 DB_demo의 목록 전체를 동기화한다."""
+    if replace_demo and Path(config.DB if db is None else db).resolve() != config.DB_demo.resolve():
+        raise ValueError('전체 목록 교체는 DB_demo에서만 가능합니다')
     with open(path, encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames != FIELDS:
@@ -84,7 +86,14 @@ def import_csv(path, db=None):
             raise ValueError("CSV 열 수 불일치")
         for field, value in row.items():
             value = value.strip()
-            row[field] = None if value == "" else int(value) if field in INTEGER_FIELDS else float(value) if field in REAL_FIELDS else value
+            if value in ('', 'NULL') or (field == 'capacity' and value.lower() == 'unknown'):
+                row[field] = 'unknown' if field == 'facility_type' and value == 'NULL' else None
+            elif field in INTEGER_FIELDS:
+                row[field] = int(value)
+            elif field in REAL_FIELDS:
+                row[field] = float(value)
+            else:
+                row[field] = value
         if row["parking_id"] is None or row["parking_id"] <= 0 or row["parking_id"] in ids:
             raise ValueError("내부 ID 누락/중복/범위 오류")
         ids.add(row["parking_id"])
@@ -99,14 +108,18 @@ def import_csv(path, db=None):
             raise ValueError('facility_type 오류')
         if any(row[f] not in (0,1,None) for f in ['near_river',*MAP_FIELDS]):
             raise ValueError('포함값은 0/1/빈칸')
-        if not row["name"] or row["roof_type"] not in {"ground", "underground", "mixed", "unknown"}:
-            raise ValueError("이름/roof_type 오류")
+        if not row["name"]:
+            raise ValueError("이름 누락")
         if (row["kma_nx"] is None) != (row["kma_ny"] is None) or any(row[key] is not None and row[key] <= 0 for key in ("kma_nx", "kma_ny")):
             raise ValueError("nx/ny는 함께 양수 또는 함께 빈칸")
     updates = ",".join(f"{field}=excluded.{field}" for field in FIELDS[1:])
     with closing(connect(db)) as connection:
         with connection:
             connection.execute('BEGIN IMMEDIATE')
+            if replace_demo:
+                if not rows:
+                    raise ValueError('빈 CSV로 DB_demo를 교체할 수 없습니다')
+                connection.execute('DELETE FROM parking')
             owners = {}
             merged = {row['parking_id']: dict(row) for row in connection.execute('SELECT * FROM parking')}
             merged.update({row['parking_id']: row for row in rows})

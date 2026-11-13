@@ -1,3 +1,11 @@
+> 현재 데모 DB 80곳의 적용 현황은 [FINAL_DB_REVIEW.md](FINAL_DB_REVIEW.md)를 참고하세요. 아래는 기존 조사 기록입니다.
+
+# 최신 자료 안내
+
+capacity 및 시설 유형의 최신 근거는 [FACILITY_REVIEW.md](FACILITY_REVIEW.md)를 참조하세요. capacity 24곳 공개자료 반영, 미확인10곳 NULL. roof_type과 숫자형 침수심은 삭제되었습니다. 현재 generate_demo.py는 현재 CSV를 사용합니다.
+
+## 아래는 최초 데모 생성 당시의 기록 (현재 계약 아님)
+
 > 2026-11-13 최신 안내: 현재 34곳(팔달구21+권선구13)입니다. 아래 내용은 과거 조사 기록이며 현재 상태와 다릅니다. 신규 좌표 출처와 지도 판정 결과는 [FLOOD_MATCH_REPORT.md](FLOOD_MATCH_REPORT.md), 상세 근거는 v2_field_evidence.json을 확인하세요. 현재 입력 원본은 demo_parking.csv이고 generate_demo.py는 예제 JSON만 갱신합니다. reviewed_places.json으로 CSV를 되돌리지 마세요.
 
 > 2026-11-06 갱신 안내: 아래는 이전 조사/연동 기록을 포함합니다. 현재 기준은 backend/README.md와 TEAM_HANDOFF.md입니다. demo_parking.csv는 연무대를 제외한 21곳이며 실제 ID가 반영됐습니다. reviewed_places.json은 생성 원본이 아닙니다. 구형 sample.db와 임시 추천 분기는 팀원 정리 대상입니다.

@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT/'api'))
 # 실제 Settings 생성은 .env를 읽으므로 모듈 자체를 테스트 전용 값으로 교체한다.
 settings = types.SimpleNamespace(backend_path=str(ROOT), be_db_path=str(ROOT/'data/DB_demo.db'),
     use_mock_routes=False, use_mock_kma=False, kma_service_key='test', use_mock_kakao=False,
-    kakao_rest_api_key='test')
+    kakao_rest_api_key='test', warning_area_name='수원시', use_mock_warning=True)
 module = types.ModuleType('app.core.config'); module.settings=settings
 sys.modules['app.core.config']=module
 from app.schemas import RecommendRequest
@@ -48,7 +48,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
     async def test_repo_and_details(self):
         repo=SqliteRepo(ROOT/'data/DB_demo.db')
         rows=await repo.list_all(100,0)
-        self.assertEqual(len(rows),34)
+        self.assertEqual(len(rows),80)
         self.assertNotIn(2,[r.parking_id for r in rows])
         self.assertEqual(len(await repo.get_by_kakao_ids(['834448147','18579189'])),1)
         self.assertEqual(await repo.get_many([2,999]),[])
@@ -67,7 +67,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
                 for key,value in row.model_dump().items():
                     if key=='kakao_id':continue
                     if value is None:
-                        self.assertEqual(raw[key],'');continue
+                        self.assertEqual(raw[key],'NULL');continue
                     expected=raw[key]
                     self.assertEqual(json.loads(expected) if key=='kakao_ids' else str(value),
                                      value if key=='kakao_ids' else str(type(value)(expected)))
@@ -108,7 +108,9 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         data=get_parking_details([1,3,5],ROOT/'data/DB_demo.db')
         places=[KakaoPlace(kakao_id=r['kakao_ids'][0],name=r['name'],lat=r['latitude'],lng=r['longitude'],distance_m=i) for i,r in enumerate(data)]
         async def routes(client,o,d,lots):return {l.parking_id:route.RouteResult(10,100) for l in lots},[]
-        async def weather(client,grids,simulate,warnings):return [dict(nx=x,ny=y,weather=dict(current_mm_h=0,forecast_mm_h=[0]*6,warning_level="none")) for x,y in grids],False
+        async def weather(client, grids, simulate, warnings, warning_level, warning_metadata):
+            return [dict(nx=x, ny=y, weather=dict(current_mm_h=0, forecast_mm_h=[0]*6,
+                         warning_level=warning_level, warning_metadata=warning_metadata)) for x, y in grids], False
         with patch.object(bp,'search_pk6',AsyncMock(return_value=places)),patch.object(bp,'fetch_many',routes),patch.object(bp,'_weather_rows',weather):
             out=await bp.run_be(req,None,37.28,127.01,RuntimeError)
         self.assertEqual(out.count,3)
@@ -170,7 +172,10 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         from app.clients.kma import parse_rn1
         self.assertEqual(parse_rn1('30~50mm'),40)
         self.assertIsNone(parse_rn1('50mm 이상'))
-        self.assertIsNone(parse_rn1('1mm 미만'))
+        self.assertEqual(parse_rn1('1mm 미만'), 0.5)
+        self.assertEqual(parse_rn1('1 mm 미만'), 0.5)
+        self.assertIsNone(parse_rn1('2mm 미만'))
+        self.assertEqual(parse_rn1('2.5mm'), 2.5)
         self.assertIsNone(parse_rn1('-1'))
         self.assertEqual(parse_rn1('강수없음'),0)
 

@@ -43,7 +43,7 @@ CREATE TABLE parking (
     longitude    REAL NOT NULL,
     fee_per_hour INTEGER,
     capacity     INTEGER,
-    roof_type    TEXT,
+    facility_type TEXT NOT NULL DEFAULT 'unknown',
     kma_nx       INTEGER,
     kma_ny       INTEGER
 );
@@ -157,9 +157,9 @@ def build_db(lots: list[dict], places: list[KakaoPlace], overrides: dict, demo_f
         nx, ny = to_kma_grid(lot["lat"], lot["lng"])
         cur = con.execute(
             "INSERT INTO parking (kakao_id, name, address, latitude, longitude, "
-            "fee_per_hour, capacity, roof_type, kma_nx, kma_ny) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            "fee_per_hour, capacity, facility_type, kma_nx, kma_ny) VALUES (?,?,?,?,?,?,?,?,?,?)",
             (kakao_id, lot["name"], lot.get("address"), lot["lat"], lot["lng"],
-             fee_per_hour(lot), lot.get("capacity"), None, nx, ny),
+             fee_per_hour(lot), lot.get("capacity"), "unknown", nx, ny),
         )
         parking_ids.append(cur.lastrowid)
         report.append((lot["id"], lot["name"], kakao_id, note))

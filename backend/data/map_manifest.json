@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-13T02:40:11.969984",
+  "checked_on": "2026-11-14",
   "spatial_analysis_performed": true,
   "files": [
     {
@@ -13,7 +13,8 @@
         ".shp": "809e3013e8a5874288d966a41376b3e73ef098471eae69089348bc14576cd9e5",
         ".shx": "45c7ed637b47311fce0512fdfc2bef222f1486d0ae7d8107fe7bebb33e779376"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41113_050.shp",
@@ -26,7 +27,8 @@
         ".shp": "8cb79eaed45f460160cf56ddf916be8c8d00a1dcf81dc58c5e23750509eb55a2",
         ".shx": "64c58efe370c3dc5da5e89b47983323aca1332fe649b8ff5d36025d1507bf3b2"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41113_080.shp",
@@ -39,7 +41,8 @@
         ".shp": "5a33c43c3c93af3582ea8041ed41473067b17427bdb88075f11c5180ec9b3fd9",
         ".shx": "492303fd4f0df2a63f8e30376af160c25f1028184a6ff8b9d3f80fcfe3127dcb"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41113_100.shp",
@@ -53,7 +56,8 @@
         ".shp": "b77ff5d8c2474675187ac1dd1fc8c079e8d19cece83b0a8afd4d3bb0ee23d045",
         ".shx": "e64905cc3d7a760c051390e32e2b8d5abfb1cb0b4217847df836c2637a70e85e"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41113_500.shp",
@@ -66,7 +70,8 @@
         ".shp": "3e9b57679c5dd19c12859cc86b7955bcaad1b9087462b9435f1b530a3d49dd09",
         ".shx": "f5d9dab792cf3d5895fa7fdb65ec890f52e0e03317f79c0b923c82ebc6bc939e"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41115_030.shp",
@@ -79,7 +84,8 @@
         ".shp": "88b707e7de14d03ff3103ae8b6c845151c727e710745d388ac8ef5e0eaed1b1f",
         ".shx": "3256ecbec7db162870e5e9d39eb7371016761918ad7911d66bbac10939f6d2f6"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41115_050.shp",
@@ -92,7 +98,8 @@
         ".shp": "dac63439ebf302522b48e39bffe0bb3d564fccad7a02927c4947470ed6e47471",
         ".shx": "ed32b38041aa34cfad859719707c6bbf2599a6c90c81a0aa25b5673559c8714b"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41115_080.shp",
@@ -105,7 +112,8 @@
         ".shp": "2f4d8eac0e32743624cdd858106629b0789321e5fffd35691243253bab5486c6",
         ".shx": "6931a421f2d47644fa9961bd087195581e37a4fb3bb531ca2581c6aebd86c11b"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41115_100.shp",
@@ -118,7 +126,8 @@
         ".shp": "c68cf98cbbf6ac82049f4eb24fc194b215b8c543c5ba40d27d676ce365ce47ce",
         ".shx": "af6c06e27d238680fc4b23ea7c9403faee453f04477fb9cce8986d1f31c1505c"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "CFM_SGG_41115_500.shp",
@@ -131,7 +140,78 @@
         ".shp": "132030f96cb4a4c518cbad2e4b73e1cc5e48079ea3dbef8fec93d4f1d1b96a34",
         ".shx": "8b42b1825909814f5c708fdeff09de454d9d971fb08c94acbe3de9d0d289f988"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "CFM_SGG_41117_030.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "d45e1d0196eefe056fc6c8fbc2223c0d0f9b9edce7a64a0cc7b28f43a15d620c",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "60fd17b9f2061cf5fbf9ec9ead87aafb8d9f91f6fa832755696a67630f368b8f",
+        ".shx": "9ef8b47d6cf252e0f57775091d5e2cdc9c949954be8047cc72a37a838405514d"
+      },
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "CFM_SGG_41117_050.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "75a9751e28dc0b1f59e162f8a0190503e91d5b233b5e1db6be4c4b3b117d726a",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "097ad0093d304157509a4a13e60ddf80c04fba98d0d8d49b5c74ba2270d4a58d",
+        ".shx": "1a9f77154ee7d86a582e565ccf274ea5b8463a2f1b1bb0aaca1352a94299c747"
+      },
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "CFM_SGG_41117_080.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "98769cdd5b972e561a08da31bf6f79932e82e797a9d370b85432e210bdb841e9",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "362d88f614d650fb2a2d50cb341247cb14309760a859c93e576dfdfb83e2cd19",
+        ".shx": "f73829d0a14d15c885f6b6d74ba65dde9117451cbda6056d17d5209c9d5f79b5"
+      },
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "CFM_SGG_41117_100.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "0bd84090ddbd2308d91b316bb67b92ff81e3330a34daff85b0359e7103e59fe3",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "0174d32f4f730475eecf1b5d4563845831d25ef162752e25ec2df6a62747b825",
+        ".shx": "f41f98076d7fcc03bd126048a424841da74e8a5b053951b78579bb09b1ef9f58"
+      },
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "CFM_SGG_41117_500.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "e6e96daceb0e078faac5e417f3bdd79ed6c0d52a3a6d72a8e145779456a2a747",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "1632a3c1f11cf46b74fe360d5298fed9ba6275a704ec0280b5c973194f2b7a7c",
+        ".shx": "b7221678def4b5c1a8327daac750ea975c33daf0ef88cd37c888c8b316818aaf"
+      },
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_NTN_41113_100.shp",
@@ -145,7 +225,8 @@
         ".shp": "b107d040c19962c3c786a142b0c8a1da6f92c07de7c7e37e01391cd731bef97d",
         ".shx": "5d9eafe9f37fb33975a2557278b84a47c7f8e34c770a0d67cd14e31a9d0eaa92"
       },
-      "geometry_count": 1
+      "geometry_count": 0,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_NTN_41113_200.shp",
@@ -158,7 +239,8 @@
         ".shp": "25a94188703a592dffa93ab1302511bcde93eb0c24405f390ca260678f7c18bc",
         ".shx": "c6261ce8b7d23159671f01aeb1f4e6c87b26ed69186ce2791ff0329ff9ed7e3b"
       },
-      "geometry_count": 2
+      "geometry_count": 0,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_NTN_41113_500.shp",
@@ -171,7 +253,8 @@
         ".shp": "708bee15b3047e0d3af4ff8dc6609362659efd87ef70e090a4a927bc9bcab4f7",
         ".shx": "43db67ef65668fc9dcf32269fe4d47c081de625af59651db8aeb4459efebae6c"
       },
-      "geometry_count": 1
+      "geometry_count": 0,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41113_050.shp",
@@ -184,7 +267,8 @@
         ".shp": "099a6ca22eefb8b84796abf24392c4b0d3847a39c8093d8c1756707e92e3a186",
         ".shx": "29cf845f14e4a0bdd38cc0e7dfde1237fb572f0b8ed820cb6b82e1e95a0a95ac"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41113_080.shp",
@@ -197,7 +281,8 @@
         ".shp": "38abf710dd38ec4392c9efad986d8e106eb586c7d65bd09a85f2033849cccda7",
         ".shx": "6d5d46d0c0b9618cdd21570786f5e5c0c6512f2648e983700c3511a14e830355"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41113_100.shp",
@@ -211,7 +296,8 @@
         ".shp": "edc052f377f36aa46f4265696b7337eaaacd16b5412cd8878d50f8532fcdb7ce",
         ".shx": "3a68e023370e5e9e52439ddaff66b178631de8614dbf231560f9374c229fad1e"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41113_200.shp",
@@ -224,7 +310,8 @@
         ".shp": "818b8ffa9bcdb7655ef8177c706e5ee66c391597a30854512b7f82cbd16aa6d8",
         ".shx": "8527f971c0de7ae4ebf40eaccaabef626ebe68801977f6cc61c6d99459ce375b"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41113_500.shp",
@@ -237,7 +324,8 @@
         ".shp": "bcc25b1963a44261bc97e07a0bd075671f0bf7ea9f63885084789a47ca3a382d",
         ".shx": "23b9b3f0d98b0a75b671ff4d9b1ed6beb451d69cb37bfd3c27fccd871b8fc15e"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41115_050.shp",
@@ -250,7 +338,8 @@
         ".shp": "31326baebba0c57e0736ab8a177fe01de5093abd790616f7efb10dbabae40185",
         ".shx": "b0f8edf42234040c5892f46f90e96699db8c4d1902978318dd38de7f37dab5d9"
       },
-      "geometry_count": 4
+      "geometry_count": 3,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41115_080.shp",
@@ -263,7 +352,8 @@
         ".shp": "c40cd8a93a7197694156adbef6eb568fb0b9d96cfadad17a2f9522f0667c3f64",
         ".shx": "4805e1f363affb58c2afb8743fc45aa0b72f9274adf6f4cfd52c71039017e994"
       },
-      "geometry_count": 4
+      "geometry_count": 3,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41115_100.shp",
@@ -276,7 +366,8 @@
         ".shp": "74e80860392c6a284d3e0e0ba34c70195d920137f426b155e0d22fa266375166",
         ".shx": "c7b793882881bae568def1833cb84bef219d1e46a325eda3600eecd02528c5b1"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41115_200.shp",
@@ -289,7 +380,8 @@
         ".shp": "7923880608028986b0ac980818f3ebe79112110b33a46dfe8c023bcea04aed27",
         ".shx": "7e954ef36b3772cdd5683f66c63605f810be0a0a0e2bb8109d13746111351974"
       },
-      "geometry_count": 5
+      "geometry_count": 4,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     },
     {
       "filename": "RFM_SGG_RGN_41115_500.shp",
@@ -302,14 +394,84 @@
         ".shp": "4e4964840b7df52c079b063fa5c9f3ea0c14c77826b8d1b379986325e1571518",
         ".shx": "542f44272b38a2ed951545a692cb528438c88b91166f6c6efce90129a517b0fe"
       },
-      "geometry_count": 5
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "RFM_SGG_RGN_41117_050.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "75a9751e28dc0b1f59e162f8a0190503e91d5b233b5e1db6be4c4b3b117d726a",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "0593298bed8e9453cf133ca10dd4659159b0dbed9e4ac97d63f48d01adc7ae34",
+        ".shx": "9c3cdc4eee1f1701e9fd41fc32ce2e3bbb25a26c70aef9bd0cf863af6f58d9da"
+      },
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "RFM_SGG_RGN_41117_080.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "98769cdd5b972e561a08da31bf6f79932e82e797a9d370b85432e210bdb841e9",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "4a72092e3998f29ebf4329cbd2988f3e2e1368d796b3aef7bec73e101caed428",
+        ".shx": "cb03598df9c849e6c5e203cca5d9bf13e50bcb19131890ec7ebd06db8f0df63c"
+      },
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "RFM_SGG_RGN_41117_100.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "0bd84090ddbd2308d91b316bb67b92ff81e3330a34daff85b0359e7103e59fe3",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "0d7f4258c04fe02eb50e62ed063dd5303fd295d7318d13347f3f8035b7c8209e",
+        ".shx": "e6b1a840aeafbaa8b72b9f0bdceb1cd7c88bb3cc65233cdb3b0c2c8c126e3b35"
+      },
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "RFM_SGG_RGN_41117_200.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "468f193d7c441fc20f4f2da312d60a6ed842f0de30a51f4aeacfe8bbfb3de5f9",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "849d99070b0ec43d47434c45fcd0ffcad264fd6a8826e4c2cd4920c4a8c1794c",
+        ".shx": "2f50b34008938d90f3a4cdbc8d78f17fc763fa66e297e551a37cfcd3b723aafd"
+      },
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
+    },
+    {
+      "filename": "RFM_SGG_RGN_41117_500.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "e6e96daceb0e078faac5e417f3bdd79ed6c0d52a3a6d72a8e145779456a2a747",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "5f7d6f3825d3242766bc940d8ad7499e18d67c012368a5f9db8db78e01726e6d",
+        ".shx": "5a79dea55ab07fc362bc5d2988d50bfc7506480ac75c98d4c1e14113ea40d164"
+      },
+      "geometry_count": 5,
+      "geometry_scope": "record_bounds_cover_a_parking_point"
     }
   ],
   "summary": {
-    "outside_polygons_user_coverage_assumption": 347,
-    "user_assumption_no_national_river": 63,
-    "point_in_polygon": 32
+    "outside_polygons_user_coverage_assumption": 790,
+    "user_assumption_no_national_river": 198,
+    "point_in_polygon": 52
   },
-  "missing_coordinate_ids": [],
-  "depth_storage": "v2_field_evidence.json: original SEG_CODE and provisional interval; no scalar depth columns"
+  "missing_coordinate_ids": []
 }

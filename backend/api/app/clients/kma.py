@@ -46,7 +46,7 @@ class Weather:
 
 
 def parse_rn1(text) -> float | None:
-    """'강수없음'→0, '1mm 미만'→None, '30~50mm'→40, '50.0mm 이상'→None, '2.5'→2.5, 이해 못 하면 None."""
+    """강수량을 정규화하며 '1mm 미만'에는 계산용 대표값 0.5를 사용한다."""
     if text is None:
         return None
     s = str(text).strip()
@@ -54,6 +54,8 @@ def parse_rn1(text) -> float | None:
         return None
     if "강수없음" in s:
         return 0.0
+    if re.fullmatch(r'1\s*mm\s*미만', s):
+        return 0.5
     if '미만' in s or '이상' in s: return None
     if re.fullmatch(r'\d+(?:\.\d+)?(?:\s*mm)?', s): return float(re.search(r'\d+(?:\.\d+)?',s)[0])
     match=re.fullmatch(r'(\d+(?:\.\d+)?)\s*(?:~|～|-)\s*(\d+(?:\.\d+)?)\s*(?:mm)?',s)

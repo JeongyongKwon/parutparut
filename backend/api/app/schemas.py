@@ -90,12 +90,14 @@ class ExcludedItem(BaseModel):
     kakao_id: str | None = None
     parking_id: int | None = None
     name: str
-    stage: Literal["not_in_db", "prefilter", "risk", "limit", "policy", "other"] = Field(
+    stage: Literal["not_in_db", "prefilter", "risk", "limit", "policy", "route", "data_missing", "other"] = Field(
         description="어느 단계에서 제외됐는지"
     )
     reason: str = Field(description="사용자에게 보여줄 제외 사유")
     reason_code: str | None = None
     reason_codes: list[str] = Field(default_factory=list)
+    lat: float | None = Field(None, description="지도에 회색 마커로 표시할 때 쓰는 카카오 검색 좌표")
+    lng: float | None = None
     risk: dict[str, Any] | None = None
 
 
@@ -104,6 +106,12 @@ class Meta(BaseModel):
     degraded: bool = Field(False, description="외부 API 실패 등으로 대체값을 쓴 경우 true")
     warnings: list[str] = Field(default_factory=list)
     reason: str | None = Field(None, description="후보가 부족할 때의 이유 등")
+    warning_level: Literal["none", "advisory", "warning", "unknown"] | None = Field(
+        None, description="수원 호우특보 상태. none=없음, advisory=주의보, warning=경보, unknown=조회 실패"
+    )
+    assumptions: list[str] = Field(
+        default_factory=list, description="전문가 확정 전 임시 규칙·가정 안내 (화면 하단 고지용)"
+    )
 
 
 class Recommendation(BaseModel):
@@ -128,6 +136,7 @@ class Recommendation(BaseModel):
 
 
 class RecommendResponse(BaseModel):
+    schema_version: str = Field("2.0", description="응답 형식 버전")
     searched: list[SearchedItem]
     filtered: list[ParkingRef] = Field(default_factory=list)
     scored: list[ScoredParking] = Field(default_factory=list)
@@ -160,7 +169,7 @@ class FloodRecord(BaseModel):
 
 class Parking(BaseModel):
     near_river: int | None = None
-    facility_type: str = "unknown"
+    facility_type: Literal["underground", "parking_building", "outdoor_open", "outdoor_covered", "unknown"] = "unknown"
     urban_flood_30y: int | None = None
     urban_flood_50y: int | None = None
     urban_flood_80y: int | None = None
@@ -184,7 +193,6 @@ class Parking(BaseModel):
     longitude: float | None = None
     fee_per_hour: int | None = None
     capacity: int | None = None
-    roof_type: str | None = None
     kma_nx: int | None = None
     kma_ny: int | None = None
 
