@@ -1,24 +1,41 @@
-# 팀원 전달 메시지
+# 팀원 전달: backend v2 (2026-11-12)
 
-연결 작업 반영했습니다. backend/api 위치는 그대로입니다.
+새 DB·위험 필터·예제·API 모델을 반영했습니다. 정확한 계약과 실행법은 README 첫머리를 확인해 주세요.
 
-1. DB_demo.db와 기준 CSV는 연무대(2번)를 제거한 21곳입니다. 나머지 내부 ID는 유지했고 선경도서관의 두 카카오 ID는 parking_id=5로 연결합니다. kakao_ids는 문자열 JSON 배열입니다.
-2. backend/score_candidates.py 전체 파일을 전달합니다. 동기 함수이며 시그니처는 `score_candidates(candidates, weather_by_grid, *, current, destination, limits=None, db=None)`입니다. database.py/evaluate_risk.py/validation.py/config.py도 필요합니다. DB는 함수에서 열고 닫으며 db 경로를 생략하면 config.DB를 씁니다.
-3. Python weather_by_grid는 {(nx, ny): weather} 딕셔너리입니다. JSON 배열 [{nx, ny, weather}]은 API 어댑터에서 한 번 변환합니다. 기존 BE_WEATHER_FORMAT 설정은 더 이상 형태 선택에 사용하지 않습니다.
-4. 예보는 조회 시각 다음 정시부터 향후 6칸이며 누락된 시간의 위치에 None을 넣습니다. 현재 또는 예보 일부 누락이면 weather_unavailable로 위험평가를 생략하고 점수는 계산합니다. missing_kind=partial/all을 구분합니다. BE에는 기상청 키가 필요 없습니다.
-5. 새 BE 모드는 600m 시작, 200m 확대, 최대 2km입니다. 가격 조건을 통과한 신규 시설 최대 10곳씩 평가하고 누적 적격 3곳이면 종료합니다. 중립 5곳 이상이면 위험 후보를 전부 제외합니다. 부족하면 현재 반경의 미처리 후보부터 쓰고 소진 후 확대합니다.
-6. 최대 5개를 반환하므로 화면에는 3개 먼저 보여주면 됩니다. 3~4개도 정상 탐색 종료지만 status는 insufficient입니다. 추가 탐색 여부는 needs_more_candidates를 확인하세요. 함수는 3개 미만일 때 true, API 최종 결과는 탐색 종료 시 false이며 termination_reason을 제공합니다. 재호출은 누적 후보 전체로 해야 합니다.
-7. 위험 후보도 최종 추천에 들어갈 수 있고 risk.grade=dangerous, warning, 침수심·시나리오·결정 시간을 함께 제공합니다. 기상 누락은 중립이 아닙니다.
-8. 경로 실패는 기존 직선거리 기반 추정을 유지합니다. 실제/추정 혼합을 구분하도록 route_source와 driving_source/walking_source를 추천 항목에 추가했습니다. USE_MOCK_ROUTES=true면 처음부터 추정이므로 실제 경로 테스트 때 설정을 확인해 주세요. 설정값은 이번에 변경하지 않았습니다.
-9. 목록·상세 조회 repo는 새 parking 단일 테이블에 맞췄습니다. kakao_ids와 시나리오별 침수심을 반환합니다. 기존 kakao_id는 호환용 대표 ID, flood_records는 저장 컬럼에서 만든 도시침수 시나리오 목록입니다. 별도 flood_record 테이블은 읽지 않습니다.
-10. 제외 집계는 고유 카카오 ID당 최종 사유 하나로 통일했습니다. API 사전 필터와 마지막 BE 평가 결과를 합산하고, reason_code도 제공합니다. 빈 결과도 count=0/requested_count=5/shortfall=5/insufficient로 반환합니다.
+- DB_demo는 팔달구 기존21곳+권선구 공개목록13곳=34곳입니다. 기존 ID/별칭 보존, 신규 ID23~35. 권선구 대표 좌표·격자는 확보했고 지도 포함값을 반영했습니다. kakao_ids=[] 및 요금 NULL은 남아 있어 실제 검색 연결에는 추가 조사가 필요합니다. 목표 추가21곳보다8곳 부족합니다.
+- near_river(0/1/NULL), facility_type, urban_flood_{30,50,80,100,500}y, local_river_flood_{50,80,100,200,500}y, national_river_flood_{100,200,500}y를 추가했습니다. roof_type은 호환을 위해 유지했고 기존 데모 침수심 5컬럼은 제거했습니다. 예: urban_flood_30y=1은 포함,0은 확인된 비포함,NULL은 미확인입니다. 지도 포함값은 제공 원자료 공간판정(팔달구 국가하천은 사용자 지정 0)이며 near_river는 수동 확인6곳 외에는 NULL로 변경했습니다. v2_field_evidence.json에 근거를 기록했습니다.
+- 전체 score_candidates.py와 database/evaluate_risk/validation/config/risk_rules를 함께 사용해 주세요. 동기 함수 시그니처는 기존과 같습니다. db 인자는 파일 경로이며 생략하면 config.DB, 연결은 함수가 관리합니다.
+- Python weather_by_grid는 {(nx,ny): weather}, JSON은 배열입니다. 현재+6칸 입력 중 현재/미래첫3칸만 사용하고 현재는 미래누적에 더하지 않습니다. 4~6칸 누락은 제외 사유가 아닙니다.
+- 시간당 하한60/75/90/105/120/135, 미래3시간누적 하한240/260/280/310/340/370을 각각30/50/80/100/200/500년에 대응합니다. 사용자 승인 임시 기준입니다.
+- 200년 강우는 도시100년+하천200년 지도입니다. 선택된 지도 중 하나라도 포함이면 제외하며 위험 후보 재포함은 없습니다. 필요한 기상/지도 누락도 제외합니다.
+- weather에 warning_level(none/advisory/warning/unknown), warning_metadata(적용구역/발효/유효시각)를 전달해 주세요. 해당 주차장에 유효한 특보인지 API가 확인해야 합니다. 하천변+주의보/경보는 우선 제외, 하천변+특보누락도 제외입니다. 실제 특보 수집은 팀원 TODO이며 기본 unknown입니다. BE에는 API키가 필요 없습니다.
+- 닫힌 강수범위는 평균, 미만/이상 단측범위는 None+원문 보존입니다. 이번 입력 정규화 계약에 맞춰 주세요.
+- excluded는 parking_id(null 가능), kakao_id, reason_code, reason_codes, risk를 반환합니다. 우선 제외 이후 미평가 단계는 risk.skipped입니다. 집계는 카카오 ID당 대표사유 하나로 중복하지 않습니다.
+- 새 사유: urban_flood_map/local_river_flood_map/national_river_flood_map/river_adjacent_warning/near_river_unavailable/warning_unavailable/weather_unavailable/flood_map_unavailable.
+- 신규10곳 묶음, 누적적격3곳 종료, 최대5곳 반환 및 화면3곳 표시 방식은 유지합니다. 경로추정과 출처 표시도 유지합니다. 목록/상세는 새 컬럼을 반환합니다.
 
-아래 연결 작업은 요청대로 남겼으니 팀원 쪽에서 처리 부탁드립니다.
+남긴 작업: get_repo 샘플DB 의존성, BACKEND_PATH 미설정 시 임시 분기, 기존 임시 로직 제거, 운영DB 경로·mock 설정, 실제 특보 조회. 목록·상세 DB_PATH와 추천 BE_DB_PATH/config.DB를 같은 새DB로 연결해야 합니다. 이번에 실제 설정은 수정하지 않았습니다.
 
-- 추천 엔드포인트가 BE 모드여도 get_repo를 먼저 호출하므로 기존 샘플 DB 존재 여부에 의존합니다.
-- BACKEND_PATH가 비면 기존 임시 추천 로직으로 실행되는 분기가 남아 있습니다.
-- 목록·상세의 DB_PATH와 추천의 BE_DB_PATH 또는 config.DB를 같은 DB로 맞춰야 합니다. 새 repo는 구형 sample.db 스키마와 호환되지 않습니다.
-- 운영 환경의 경로·키·mock 설정은 변경하지 않았습니다.
-- 장안동은 거리 기반 매칭이므로 원 카카오 장소명·주소·좌표로 동일 시설인지 확인 부탁드립니다.
+migrate_v2.py는 기본 DB_demo만 백업 후 추가컬럼 이관합니다. DB_real은 변경하지 않았습니다. 사용자가 제공한 23개 지도 세트로 34곳 전체의 지도 포함 필드 442개를 채웠습니다. spatial_input.map_membership은 좌표계 변환·경계포함·분석범위 밖 미확인을 지원하고 모의 도형으로 검증했습니다.
 
-API 기본 설정은 .env를 읽으므로 이번 테스트는 설정 모듈과 공급처를 모의로 대체했습니다. 실제 API·HTTP 서버·스레드 동작 검증은 별도입니다. 상세 실행 방법과 입력 예제는 backend/README.md 첫머리부터 확인해 주세요.
+최신 검증(2026-11-13): 오프라인33개 통과, DB/두 CSV 일치·반복 입력·좌표/지도 근거 검증 완료. 실제 API/서버·특보 조회는 검증하지 않았습니다. .env와 실제키를 읽지 않았습니다.
+# 2026-11-13 로컬 지도 반영 추가 안내
+
+- 원본 지도 23개 시나리오로 좌표가 있는 주차장의 지도 포함 필드를 갱신합니다. 근거는 `data/map_manifest.json`, `data/v2_field_evidence.json`입니다.
+- 팔달구 국가하천은 사용자 지정 비침수 가정으로 0입니다. 실제 지도 공간 판정과 구분해 기록합니다.
+- 권선구 23~35번의 대표 좌표·격자와 지도 포함값을 모두 반영했습니다. 24번은 동일 주소 건물·대지 대표점입니다. 출처와 포함 지도 목록은 `data/FLOOD_MATCH_REPORT.md`에서 확인하세요. 지도 필드 NULL은 0개입니다.
+- 원본 SEG_CODE와 잠정 침수심 구간은 근거 JSON에 있습니다. 기존 숫자형 침수심 컬럼과 상세 응답의 수심 요약은 제거했습니다. 빈도별 포함값을 사용하세요.
+- `near_river`는 지도 수동 확인6곳(0: 1·3·4·5·6번, 1: 29번), 나머지28곳 NULL입니다. 지도 포함 여부에서 하천 인접을 추정하지 않았습니다. NULL은 추천에서 제외됩니다.
+- 원본/압축 해제 자료 및 DB 백업은 Git 제외 대상입니다. DB_real은 수정하지 않습니다.
+
+
+## 최신 전달 사항: 수심 컬럼 제거·시설 확인
+
+- 카카오 ID 및 첫60분 요금은 팀원 입력 대상입니다. 최신 demo_parking.csv 헤더를 그대로 사용하세요.
+- migrate_v3.py 또는 cli.py seed-demo로 수심 컬럼 제거 이관이 가능합니다. 기본 DB_demo만 수정하며 백업합니다. DB_real 자동 이관은 하지 않습니다.
+- 상세 응답의 flood_records, flood_record_count, max_flood_depth_m 및 flood_depth_*_m은 제거했습니다. urban/local_river/national_river_flood_*y 필드가 새 계약입니다. 구형 임시 추천의 get_flood_records는 빈 목록만 반환하며 데모 수심을 만들지 않습니다.
+- facility_type에 underground가 추가됐습니다. 10번 parking_building, 22·31번 underground, 28번 mixed, 32번 building_attached입니다. 출처는 data/FACILITY_REVIEW.md를 참고하세요.
+- 각 시간대에서 선택된 지도 모두를 OR 평가합니다. risk.map_evaluations가 검사 목록이고 risk.maps는 최고 빈도 요약입니다.
+- 강수량 기준표는 사용자 확정대로 그대로 유지합니다. 기존 샘플DB 의존성/임시 추천 분기와 실제 특보 연결은 여전히 팀원 작업입니다.
+
+최종 실행 확인: 현재 DB에서 v2 예제8개 실행, 생성기는 임시 폴더에서 현재 CSV로 실행(원본 보존), CSV 재입력 및 v3 이관 재실행 시 중복/컬럼 복원 없음. 좌표·격자·카카오 ID·요금·442개 지도 포함값은 이관 전 백업과 대조해 보존을 확인했습니다. 가격 상한3400원 정상 예제는 5개 반환, 기상 누락 예제는 0개 반환했습니다. 하천특보/침수 제외는 제어된 테스트 데이터로 별도 검증했습니다.

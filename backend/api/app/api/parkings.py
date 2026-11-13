@@ -2,19 +2,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.deps import get_repo
 from app.repo.base import ParkingRepo
-from app.schemas import FloodRecord, Parking, ParkingDetail
+from app.schemas import Parking, ParkingDetail
 
 router = APIRouter(prefix="/api", tags=["parkings"])
 
 
-def _detail(p: Parking, flood: list[FloodRecord]) -> ParkingDetail:
-    depths = [f.depth_m for f in flood if f.depth_m is not None]
-    return ParkingDetail(
-        **p.model_dump(),
-        flood_record_count=len(flood),
-        max_flood_depth_m=max(depths) if depths else None,
-        flood_records=flood,
-    )
+def _detail(p: Parking) -> ParkingDetail:
+    return ParkingDetail(**p.model_dump())
 
 
 @router.get("/parkings", response_model=list[ParkingDetail])
@@ -35,8 +29,7 @@ async def list_parkings(
         parkings = await repo.get_many(id_list)
     else:
         parkings = await repo.list_all(limit, offset)
-    flood = await repo.get_flood_records([p.parking_id for p in parkings])
-    return [_detail(p, flood.get(p.parking_id, [])) for p in parkings]
+    return [_detail(p) for p in parkings]
 
 
 @router.get("/parkings/{parking_id}", response_model=ParkingDetail)
@@ -44,5 +37,4 @@ async def get_parking(parking_id: int, repo: ParkingRepo = Depends(get_repo)):
     found = await repo.get_many([parking_id])
     if not found:
         raise HTTPException(404, f"주차장 {parking_id} 을(를) 찾을 수 없습니다.")
-    flood = await repo.get_flood_records([parking_id])
-    return _detail(found[0], flood.get(parking_id, []))
+    return _detail(found[0])

@@ -95,6 +95,8 @@ class ExcludedItem(BaseModel):
     )
     reason: str = Field(description="사용자에게 보여줄 제외 사유")
     reason_code: str | None = None
+    reason_codes: list[str] = Field(default_factory=list)
+    risk: dict[str, Any] | None = None
 
 
 class Meta(BaseModel):
@@ -157,13 +159,24 @@ class FloodRecord(BaseModel):
 
 
 class Parking(BaseModel):
+    near_river: int | None = None
+    facility_type: str = "unknown"
+    urban_flood_30y: int | None = None
+    urban_flood_50y: int | None = None
+    urban_flood_80y: int | None = None
+    urban_flood_100y: int | None = None
+    urban_flood_500y: int | None = None
+    local_river_flood_50y: int | None = None
+    local_river_flood_80y: int | None = None
+    local_river_flood_100y: int | None = None
+    local_river_flood_200y: int | None = None
+    local_river_flood_500y: int | None = None
+    national_river_flood_100y: int | None = None
+    national_river_flood_200y: int | None = None
+    national_river_flood_500y: int | None = None
+
     parking_id: int
     kakao_ids: list[str] = Field(default_factory=list)
-    flood_depth_30y_m: float | None = None
-    flood_depth_50y_m: float | None = None
-    flood_depth_80y_m: float | None = None
-    flood_depth_100y_m: float | None = None
-    flood_depth_500y_m: float | None = None
     kakao_id: str | None = None  # 카카오에서 못 찾은 주차장은 비어 있을 수 있다
     name: str
     address: str | None = None
@@ -177,8 +190,4 @@ class Parking(BaseModel):
 
 
 class ParkingDetail(Parking):
-    """주차장 상세 응답: 기본정보 + 침수 기록 요약."""
-
-    flood_record_count: int = 0
-    max_flood_depth_m: float | None = Field(None, description="기록된 침수심 중 최댓값(m)")
-    flood_records: list[FloodRecord] = Field(default_factory=list)
+    """기본정보와 빈도별 지도 포함값. 폐기한 데모 수심은 반환하지 않는다."""

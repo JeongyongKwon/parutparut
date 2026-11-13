@@ -2,7 +2,7 @@
 
 - 초단기실황 getUltraSrtNcst : 현재 1시간 강수량(RN1)
 - 초단기예보 getUltraSrtFcst : 이후 6시간 시간별 강수량(RN1)
-BE 합의: 누적 강수량은 생략(recent_cum_mm=None), 범위 문자열은 상한값, 모르면 None(0 아님).
+BE 합의: 누적 강수량은 생략(recent_cum_mm=None), 범위 문자열은 평균값, 모르면 None(0 아님).
 격자(nx, ny)별로 10분 캐시한다.
 """
 import time
@@ -30,6 +30,9 @@ class KmaError(Exception):
 class Weather:
     nx: int
     ny: int
+    warning_level: str = "unknown"  # 실제 특보 공급처 연결은 팀원 담당
+    warning_metadata: dict = field(default_factory=dict)
+    raw_values: dict = field(default_factory=dict)
     current_mm: float | None = None            # 현재 1시간 강수량(mm)
     forecast_mm: list[float | None] = field(default_factory=list)  # 이후 6시간
     recent_cum_mm: float | None = None         # 누적: 생략 합의 → 항상 None
@@ -43,7 +46,7 @@ class Weather:
 
 
 def parse_rn1(text) -> float | None:
-    """'강수없음'→0, '1mm 미만'→1, '30~50mm'→50, '50.0mm 이상'→50, '2.5'→2.5, 이해 못 하면 None."""
+    """'강수없음'→0, '1mm 미만'→None, '30~50mm'→40, '50.0mm 이상'→None, '2.5'→2.5, 이해 못 하면 None."""
     if text is None:
         return None
     s = str(text).strip()
@@ -51,10 +54,14 @@ def parse_rn1(text) -> float | None:
         return None
     if "강수없음" in s:
         return 0.0
-    nums = re.findall(r"\d+(?:\.\d+)?", s)
-    if not nums:
-        return None
-    return float(nums[-1])  # 범위면 상한, '미만/이상'이면 그 숫자
+    if '미만' in s or '이상' in s: return None
+    if re.fullmatch(r'\d+(?:\.\d+)?(?:\s*mm)?', s): return float(re.search(r'\d+(?:\.\d+)?',s)[0])
+    match=re.fullmatch(r'(\d+(?:\.\d+)?)\s*(?:~|～|-)\s*(\d+(?:\.\d+)?)\s*(?:mm)?',s)
+    if match:
+        low,high=map(float,match.groups())
+        return (low+high)/2 if low<=high else None
+    return None
+
 
 
 def _key() -> str:
@@ -135,6 +142,7 @@ async def fetch_weather_grid(client: httpx.AsyncClient, nx: int, ny: int) -> Wea
         d, t = _ncst_base(now)
         for it in await _get(client, "getUltraSrtNcst", d, t, nx, ny):
             if it.get("category") == "RN1":
+                w.raw_values["current"] = it.get("obsrValue")
                 w.current_mm = parse_rn1(it.get("obsrValue"))
     except KmaError as e:
         w.warnings.append(f"현재 강수 실황을 가져오지 못했습니다: {e}")
@@ -142,6 +150,7 @@ async def fetch_weather_grid(client: httpx.AsyncClient, nx: int, ny: int) -> Wea
         d, t = _fcst_base(now)
         rows = [i for i in await _get(client, "getUltraSrtFcst", d, t, nx, ny) if i.get("category") == "RN1"]
         rows.sort(key=lambda i: (i["fcstDate"], i["fcstTime"]))
+        w.raw_values["forecast"] = rows
         w.forecast_mm = forecast_slots(rows, now)
         if any(v is None for v in w.forecast_mm):
             w.warnings.append("향후 6시간 예보 일부 또는 전체 누락")

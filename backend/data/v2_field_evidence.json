@@ -1,0 +1,6488 @@
+[
+  {
+    "parking_id": 1,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 3,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 4,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 5,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 6,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 7,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 8,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 9,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 11,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 12,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 13,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 14,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 15,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 16,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 17,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 18,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 19,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 20,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 21,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 23,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 23,
+    "field": "name",
+    "value": "[DEMO] 터미널공영",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 23,
+    "field": "address",
+    "value": "경기도 수원시 권선구 경수대로 270",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 24,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 24,
+    "field": "name",
+    "value": "[DEMO] 수원화물공영차고지(고색)",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 24,
+    "field": "address",
+    "value": "경기도 수원시 권선구 고색동 551",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 25,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 25,
+    "field": "name",
+    "value": "[DEMO] 곡반정동제7공영",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 25,
+    "field": "address",
+    "value": "경기도 수원시 권선구 곡반정동 652-1",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 26,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 26,
+    "field": "name",
+    "value": "[DEMO] 곡반정동제8공영",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 26,
+    "field": "address",
+    "value": "경기도 수원시 권선구 곡반정로158번길 4",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 27,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 27,
+    "field": "name",
+    "value": "[DEMO] 곡반2공영",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 27,
+    "field": "address",
+    "value": "경기도 수원시 권선구 곡선로49번길 14-5",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 28,
+    "field": "name",
+    "value": "[DEMO] 구운공원공영",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 28,
+    "field": "address",
+    "value": "경기도 수원시 권선구 구운로14번길 42",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 29,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 29,
+    "field": "name",
+    "value": "[DEMO] 역세권1지구",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 29,
+    "field": "address",
+    "value": "경기도 수원시 권선구 서둔동 393",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 30,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 30,
+    "field": "name",
+    "value": "[DEMO] 농수산시장",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 30,
+    "field": "address",
+    "value": "경기도 수원시 권선구 세권로 243",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 31,
+    "field": "name",
+    "value": "[DEMO] 권선지하공영",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 31,
+    "field": "address",
+    "value": "경기도 수원시 권선구 세지로82번길 15-3",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 32,
+    "field": "name",
+    "value": "[DEMO] 수원역환승",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 32,
+    "field": "address",
+    "value": "경기도 수원시 권선구 세화로 136",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 33,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 33,
+    "field": "name",
+    "value": "[DEMO] 세류역환승",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 33,
+    "field": "address",
+    "value": "경기도 수원시 권선구 장지동 44-10",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 34,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 34,
+    "field": "name",
+    "value": "[DEMO] 대황교화물",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 34,
+    "field": "address",
+    "value": "경기도 수원시 권선구 정조로 224",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 35,
+    "field": "facility_type",
+    "value": "unknown",
+    "basis": "unconfirmed",
+    "source": null
+  },
+  {
+    "parking_id": 35,
+    "field": "name",
+    "value": "[DEMO] 권선구청 부설",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 35,
+    "field": "address",
+    "value": "경기도 수원시 권선구 호매실로 12",
+    "basis": "public_secondary_listing",
+    "source": "https://dokdokplace.kr/publicparking/gyeonggi-do/gwonseon-gu/"
+  },
+  {
+    "parking_id": 23,
+    "field": "longitude",
+    "value": 127.0207006,
+    "source": "https://parking.govpped.com/parking/201-2-000007",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 23,
+    "field": "latitude",
+    "value": 37.25018811,
+    "source": "https://parking.govpped.com/parking/201-2-000007",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 23,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://parking.govpped.com/parking/201-2-000007",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 23,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://parking.govpped.com/parking/201-2-000007",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 24,
+    "field": "longitude",
+    "value": 126.988584670777,
+    "source": "https://zippoom.com/부동산/경기-수원시-권선구-고색동-551/5xtq1i",
+    "checked_on": "2026-11-13",
+    "basis": "address_representative_point",
+    "note": "동일 이름·주소 확인. 24번은 고색동 551/서부로1390번길 114 건물·대지 지도 중심점이며 출입구 좌표를 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 24,
+    "field": "latitude",
+    "value": 37.2381349151076,
+    "source": "https://zippoom.com/부동산/경기-수원시-권선구-고색동-551/5xtq1i",
+    "checked_on": "2026-11-13",
+    "basis": "address_representative_point",
+    "note": "동일 이름·주소 확인. 24번은 고색동 551/서부로1390번길 114 건물·대지 지도 중심점이며 출입구 좌표를 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 24,
+    "field": "kma_nx",
+    "value": 60,
+    "source": "https://zippoom.com/부동산/경기-수원시-권선구-고색동-551/5xtq1i",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "동일 이름·주소 확인. 24번은 고색동 551/서부로1390번길 114 건물·대지 지도 중심점이며 출입구 좌표를 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 24,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://zippoom.com/부동산/경기-수원시-권선구-고색동-551/5xtq1i",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "동일 이름·주소 확인. 24번은 고색동 551/서부로1390번길 114 건물·대지 지도 중심점이며 출입구 좌표를 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 25,
+    "field": "longitude",
+    "value": 127.0351468107,
+    "source": "https://life.ttpk.co.kr/parking/15124",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 25,
+    "field": "latitude",
+    "value": 37.2444036623,
+    "source": "https://life.ttpk.co.kr/parking/15124",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 25,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://life.ttpk.co.kr/parking/15124",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 25,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15124",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 26,
+    "field": "longitude",
+    "value": 127.0335579688,
+    "source": "https://life.ttpk.co.kr/parking/15125",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 26,
+    "field": "latitude",
+    "value": 37.2413083522,
+    "source": "https://life.ttpk.co.kr/parking/15125",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 26,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://life.ttpk.co.kr/parking/15125",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 26,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15125",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 27,
+    "field": "longitude",
+    "value": 127.0306259,
+    "source": "https://life.ttpk.co.kr/parking/15155",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 27,
+    "field": "latitude",
+    "value": 37.23952389,
+    "source": "https://life.ttpk.co.kr/parking/15155",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 27,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://life.ttpk.co.kr/parking/15155",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 27,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15155",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 28,
+    "field": "longitude",
+    "value": 126.9758424,
+    "source": "https://life.ttpk.co.kr/parking/15126",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 28,
+    "field": "latitude",
+    "value": 37.2787033,
+    "source": "https://life.ttpk.co.kr/parking/15126",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 28,
+    "field": "kma_nx",
+    "value": 60,
+    "source": "https://life.ttpk.co.kr/parking/15126",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 28,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15126",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 29,
+    "field": "longitude",
+    "value": 126.9904924111,
+    "source": "https://life.ttpk.co.kr/parking/15123",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 29,
+    "field": "latitude",
+    "value": 37.261139424,
+    "source": "https://life.ttpk.co.kr/parking/15123",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 29,
+    "field": "kma_nx",
+    "value": 60,
+    "source": "https://life.ttpk.co.kr/parking/15123",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 29,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15123",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 30,
+    "field": "longitude",
+    "value": 127.0304237,
+    "source": "https://life.ttpk.co.kr/parking/15128",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 30,
+    "field": "latitude",
+    "value": 37.25489793,
+    "source": "https://life.ttpk.co.kr/parking/15128",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 30,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://life.ttpk.co.kr/parking/15128",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 30,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15128",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 31,
+    "field": "longitude",
+    "value": 127.0188254,
+    "source": "https://parking.govpped.com/parking/201-2-000002",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 31,
+    "field": "latitude",
+    "value": 37.25910245,
+    "source": "https://parking.govpped.com/parking/201-2-000002",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 31,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://parking.govpped.com/parking/201-2-000002",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 31,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://parking.govpped.com/parking/201-2-000002",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 32,
+    "field": "longitude",
+    "value": 126.998785,
+    "source": "https://life.ttpk.co.kr/parking/15121",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 32,
+    "field": "latitude",
+    "value": 37.26568452,
+    "source": "https://life.ttpk.co.kr/parking/15121",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 32,
+    "field": "kma_nx",
+    "value": 60,
+    "source": "https://life.ttpk.co.kr/parking/15121",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 32,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15121",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 33,
+    "field": "longitude",
+    "value": 127.0145079,
+    "source": "https://life.ttpk.co.kr/parking/15120",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 33,
+    "field": "latitude",
+    "value": 37.24341416,
+    "source": "https://life.ttpk.co.kr/parking/15120",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 33,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://life.ttpk.co.kr/parking/15120",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 33,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15120",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 34,
+    "field": "longitude",
+    "value": 127.0218832,
+    "source": "https://life.ttpk.co.kr/parking/15119",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 34,
+    "field": "latitude",
+    "value": 37.23051924,
+    "source": "https://life.ttpk.co.kr/parking/15119",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 34,
+    "field": "kma_nx",
+    "value": 61,
+    "source": "https://life.ttpk.co.kr/parking/15119",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 34,
+    "field": "kma_ny",
+    "value": 119,
+    "source": "https://life.ttpk.co.kr/parking/15119",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 35,
+    "field": "longitude",
+    "value": 126.9718985,
+    "source": "https://life.ttpk.co.kr/parking/15127",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 35,
+    "field": "latitude",
+    "value": 37.25763416,
+    "source": "https://life.ttpk.co.kr/parking/15127",
+    "checked_on": "2026-11-13",
+    "basis": "public_parking_representative_point",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": null
+  },
+  {
+    "parking_id": 35,
+    "field": "kma_nx",
+    "value": 60,
+    "source": "https://life.ttpk.co.kr/parking/15127",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 35,
+    "field": "kma_ny",
+    "value": 120,
+    "source": "https://life.ttpk.co.kr/parking/15127",
+    "checked_on": "2026-11-13",
+    "basis": "derived_kma_lambert_grid",
+    "note": "주차장 상세 자료 좌표. 시설 전체 또는 출입구를 대표한다고 보장하지 않음.",
+    "transform": "api/app/core/geo.py:to_kma_grid(latitude, longitude)"
+  },
+  {
+    "parking_id": 1,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 1,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 1,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 3,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 3,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 3,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 3,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 4,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.019451,
+    "latitude": 37.280933,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 4,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 4,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 4,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 5,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.010432,
+    "latitude": 37.283862,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 5,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 5,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 5,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 6,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 6,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 6,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 6,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 7,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.027996,
+    "latitude": 37.291344,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 7,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 7,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 7,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 8,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 8,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 8,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 8,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 9,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 9,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 9,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 9,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 10,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "urban_flood_50y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "urban_flood_80y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "urban_flood_100y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "urban_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 10,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 10,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 10,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 11,
+    "field": "urban_flood_30y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "urban_flood_50y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "urban_flood_80y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "urban_flood_100y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "urban_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 11,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 11,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 11,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 12,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.023842,
+    "latitude": 37.27178632,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 12,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 12,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 12,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 13,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 13,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 13,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 13,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 14,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 14,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 14,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 14,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 15,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 15,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 15,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 15,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 16,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 16,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 16,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 16,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 17,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 17,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 17,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 17,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 18,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 18,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 18,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 18,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 19,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 19,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 19,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 19,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 20,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 20,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 20,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 20,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 21,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 21,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 21,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 21,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 22,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_030.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_050.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_080.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_100.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41115_500.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_050.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_080.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_100.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_200.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41115_500.shp",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 22,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 22,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 22,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "user_assumption_no_national_river",
+    "source": null
+  },
+  {
+    "parking_id": 23,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 23,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "local_river_flood_50y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [
+      "N332"
+    ],
+    "depth_intervals": [
+      "1.0~2.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "local_river_flood_80y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [
+      "N332"
+    ],
+    "depth_intervals": [
+      "1.0~2.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "local_river_flood_100y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [
+      "N332"
+    ],
+    "depth_intervals": [
+      "1.0~2.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "local_river_flood_200y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [
+      "N333"
+    ],
+    "depth_intervals": [
+      "2.0~5.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "local_river_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [
+      "N333"
+    ],
+    "depth_intervals": [
+      "2.0~5.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 24,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "local_river_flood_80y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "local_river_flood_100y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "local_river_flood_200y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "local_river_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 25,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "local_river_flood_50y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "local_river_flood_80y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "local_river_flood_100y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "local_river_flood_200y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "local_river_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 26,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 27,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 28,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "local_river_flood_50y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "local_river_flood_80y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "local_river_flood_100y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "local_river_flood_200y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "local_river_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [
+      "N332"
+    ],
+    "depth_intervals": [
+      "1.0~2.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 29,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 30,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 31,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "urban_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [
+      "N332"
+    ],
+    "depth_intervals": [
+      "1.0~2.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 32,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 126.998785,
+    "latitude": 37.26568452,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 33,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "local_river_flood_100y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [
+      "N330"
+    ],
+    "depth_intervals": [
+      "0.5m 이하"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "local_river_flood_200y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "local_river_flood_500y",
+    "value": 1,
+    "basis": "point_in_polygon",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [
+      "N331"
+    ],
+    "depth_intervals": [
+      "0.5~1.0m"
+    ],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 34,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "urban_flood_30y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_030.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "urban_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_050.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "urban_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_080.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "urban_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_100.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "urban_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "CFM_SGG_41113_500.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "local_river_flood_50y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_050.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "local_river_flood_80y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_080.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "local_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_100.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "local_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_200.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "local_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_RGN_41113_500.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "national_river_flood_100y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_100.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "national_river_flood_200y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_200.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 35,
+    "field": "national_river_flood_500y",
+    "value": 0,
+    "basis": "outside_polygons_user_coverage_assumption",
+    "source": "RFM_SGG_NTN_41113_500.shp",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416,
+    "seg_codes": [],
+    "depth_intervals": [],
+    "interval_mapping_status": "user_supplied_provisional_not_officially_verified"
+  },
+  {
+    "parking_id": 1,
+    "field": "near_river",
+    "value": 0,
+    "basis": "manual_map_review",
+    "source": "https://www.openstreetmap.org/?mlat=37.284675995598796&mlon=127.01555051537927#map=17/37.284675995598796/127.01555051537927",
+    "checked_on": "2026-11-13",
+    "note": "대표점과 수원천 사이에 별도 시가지 블록이 있어 직접 하천변은 아닌 것으로 수동 판정. 거리 기반 안전기준 아님.",
+    "longitude": 127.01555051537927,
+    "latitude": 37.284675995598796
+  },
+  {
+    "parking_id": 3,
+    "field": "near_river",
+    "value": 0,
+    "basis": "manual_map_review",
+    "source": "https://www.openstreetmap.org/?mlat=37.28652318&mlon=127.01441216#map=17/37.28652318/127.01441216",
+    "checked_on": "2026-11-13",
+    "note": "대표점과 수원천 사이에 별도 시가지 블록이 있어 직접 하천변은 아닌 것으로 수동 판정. 거리 기반 안전기준 아님.",
+    "longitude": 127.01441216,
+    "latitude": 37.28652318
+  },
+  {
+    "parking_id": 4,
+    "field": "near_river",
+    "value": 0,
+    "basis": "manual_map_review",
+    "source": "https://www.openstreetmap.org/?mlat=37.280933&mlon=127.019451#map=17/37.280933/127.019451",
+    "checked_on": "2026-11-13",
+    "note": "대표점과 수원천 사이에 별도 시가지 블록이 있어 직접 하천변은 아닌 것으로 수동 판정. 거리 기반 안전기준 아님.",
+    "longitude": 127.019451,
+    "latitude": 37.280933
+  },
+  {
+    "parking_id": 5,
+    "field": "near_river",
+    "value": 0,
+    "basis": "manual_map_review",
+    "source": "https://www.openstreetmap.org/?mlat=37.283862&mlon=127.010432#map=17/37.283862/127.010432",
+    "checked_on": "2026-11-13",
+    "note": "대표점과 수원천 사이에 별도 시가지 블록이 있어 직접 하천변은 아닌 것으로 수동 판정. 거리 기반 안전기준 아님.",
+    "longitude": 127.010432,
+    "latitude": 37.283862
+  },
+  {
+    "parking_id": 6,
+    "field": "near_river",
+    "value": 0,
+    "basis": "manual_map_review",
+    "source": "https://www.openstreetmap.org/?mlat=37.27321263&mlon=127.0153514#map=17/37.27321263/127.0153514",
+    "checked_on": "2026-11-13",
+    "note": "대표점과 수원천 사이에 별도 시가지 블록이 있어 직접 하천변은 아닌 것으로 수동 판정. 거리 기반 안전기준 아님.",
+    "longitude": 127.0153514,
+    "latitude": 37.27321263
+  },
+  {
+    "parking_id": 7,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.027996,
+    "latitude": 37.291344
+  },
+  {
+    "parking_id": 8,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.03213528,
+    "latitude": 37.28713732
+  },
+  {
+    "parking_id": 9,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0434657,
+    "latitude": 37.27696748
+  },
+  {
+    "parking_id": 10,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.00233255,
+    "latitude": 37.2790512
+  },
+  {
+    "parking_id": 10,
+    "field": "facility_type",
+    "value": "parking_building",
+    "basis": "public_facility_description",
+    "source": "https://www.welfarehello.com/community/hometownNews/수원-화서시장에-공영주차장이-생겼어요--099df1d5-6ec8-4ac9-be69-4dbba93ea08b",
+    "note": "수원시 시민서포터즈 재게시: 지상 1~3층 및 옥상 주차공간.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 10,
+    "field": "roof_type",
+    "value": "ground",
+    "basis": "public_facility_description",
+    "source": "https://www.welfarehello.com/community/hometownNews/수원-화서시장에-공영주차장이-생겼어요--099df1d5-6ec8-4ac9-be69-4dbba93ea08b",
+    "note": "수원시 시민서포터즈 재게시: 지상 1~3층 및 옥상 주차공간.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 11,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 126.9862825,
+    "latitude": 37.28508836
+  },
+  {
+    "parking_id": 12,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.023842,
+    "latitude": 37.27178632
+  },
+  {
+    "parking_id": 13,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0305873,
+    "latitude": 37.27438661
+  },
+  {
+    "parking_id": 14,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.015100842117,
+    "latitude": 37.2803609764385
+  },
+  {
+    "parking_id": 15,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.017208343173,
+    "latitude": 37.2804201574499
+  },
+  {
+    "parking_id": 16,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.01741435607023,
+    "latitude": 37.278951432501515
+  },
+  {
+    "parking_id": 17,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.01611067850618,
+    "latitude": 37.27803976467402
+  },
+  {
+    "parking_id": 18,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.01615033538165,
+    "latitude": 37.27366070314806
+  },
+  {
+    "parking_id": 19,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.01514579669154,
+    "latitude": 37.27961490980368
+  },
+  {
+    "parking_id": 20,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.017398433272,
+    "latitude": 37.2783576495323
+  },
+  {
+    "parking_id": 21,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.017188689144,
+    "latitude": 37.278288300095
+  },
+  {
+    "parking_id": 22,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.01587711546743,
+    "latitude": 37.282662129726674
+  },
+  {
+    "parking_id": 22,
+    "field": "facility_type",
+    "value": "underground",
+    "basis": "public_facility_description",
+    "source": "https://suma.suwon.go.kr/news/qna_list.do",
+    "note": "미술관 공식 주차 안내에서 지하주차장 명시.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 22,
+    "field": "roof_type",
+    "value": "underground",
+    "basis": "public_facility_description",
+    "source": "https://suma.suwon.go.kr/news/qna_list.do",
+    "note": "미술관 공식 주차 안내에서 지하주차장 명시.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 23,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0207006,
+    "latitude": 37.25018811
+  },
+  {
+    "parking_id": 24,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 126.988584670777,
+    "latitude": 37.2381349151076
+  },
+  {
+    "parking_id": 25,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0351468107,
+    "latitude": 37.2444036623
+  },
+  {
+    "parking_id": 26,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0335579688,
+    "latitude": 37.2413083522
+  },
+  {
+    "parking_id": 27,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0306259,
+    "latitude": 37.23952389
+  },
+  {
+    "parking_id": 28,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 126.9758424,
+    "latitude": 37.2787033
+  },
+  {
+    "parking_id": 28,
+    "field": "facility_type",
+    "value": "mixed",
+    "basis": "public_facility_description",
+    "source": "https://news.suwon.go.kr/_Ext/news/viewPrint.php?reqIdx=202601141429165746",
+    "note": "수원시 인터넷신문: 1층 32면 및 지하 1층 36면 주차공간 명시.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 28,
+    "field": "roof_type",
+    "value": "mixed",
+    "basis": "public_facility_description",
+    "source": "https://news.suwon.go.kr/_Ext/news/viewPrint.php?reqIdx=202601141429165746",
+    "note": "수원시 인터넷신문: 1층 32면 및 지하 1층 36면 주차공간 명시.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 29,
+    "field": "near_river",
+    "value": 1,
+    "basis": "manual_map_review",
+    "source": "https://www.openstreetmap.org/?mlat=37.261139424&mlon=126.9904924111#map=17/37.261139424/126.9904924111",
+    "checked_on": "2026-11-13",
+    "note": "대표점 주변 지도 수동 검토. 서호천 동측 수변 녹지에 붙은 주차장 부지로 인접 판정.",
+    "longitude": 126.9904924111,
+    "latitude": 37.261139424
+  },
+  {
+    "parking_id": 30,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0304237,
+    "latitude": 37.25489793
+  },
+  {
+    "parking_id": 31,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0188254,
+    "latitude": 37.25910245
+  },
+  {
+    "parking_id": 31,
+    "field": "facility_type",
+    "value": "underground",
+    "basis": "public_facility_description",
+    "source": "https://parking.suwonudc.co.kr/parking/parkingMap",
+    "note": "운영기관 공식 명칭 권선동지하 공영과 기존 주소 대조. 지하 공영주차장으로 분류.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 31,
+    "field": "roof_type",
+    "value": "underground",
+    "basis": "public_facility_description",
+    "source": "https://parking.suwonudc.co.kr/parking/parkingMap",
+    "note": "운영기관 공식 명칭 권선동지하 공영과 기존 주소 대조. 지하 공영주차장으로 분류.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 32,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 126.998785,
+    "latitude": 37.26568452
+  },
+  {
+    "parking_id": 32,
+    "field": "facility_type",
+    "value": "building_attached",
+    "basis": "public_facility_description",
+    "source": "https://ews21.tistory.com/36887?category=629640",
+    "note": "수원역 환승센터 방문기: 지상 1층 환승주차장 명시. 건물 지하층 존재만으로 지하주차장으로 분류하지 않음.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 32,
+    "field": "roof_type",
+    "value": "ground",
+    "basis": "public_facility_description",
+    "source": "https://ews21.tistory.com/36887?category=629640",
+    "note": "수원역 환승센터 방문기: 지상 1층 환승주차장 명시. 건물 지하층 존재만으로 지하주차장으로 분류하지 않음.",
+    "checked_on": "2026-11-13"
+  },
+  {
+    "parking_id": 33,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0145079,
+    "latitude": 37.24341416
+  },
+  {
+    "parking_id": 34,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 127.0218832,
+    "latitude": 37.23051924
+  },
+  {
+    "parking_id": 35,
+    "field": "near_river",
+    "value": null,
+    "basis": "unconfirmed",
+    "source": null,
+    "checked_on": "2026-11-13",
+    "note": "기존 임의 데모값 제거. 인접 여부 확인 전 NULL; 현재 정책은 추천 제외.",
+    "longitude": 126.9718985,
+    "latitude": 37.25763416
+  }
+]

@@ -17,8 +17,19 @@ def generate():
             limits=limits, candidates=[dict(kakao_id=json.loads(r['kakao_ids'])[0], driving_time_min=10,
             walking_distance_m=100) for r in selection if json.loads(r['kakao_ids'])],
             weather_by_grid=[dict(nx=nx,ny=ny,weather=dict(current_mm_h=rain,forecast_mm_h=[0]*6,
-                degraded=False,source='DEMO synthetic')) for nx,ny in sorted({(int(r['kma_nx']),int(r['kma_ny'])) for r in selection})])
+                warning_level='none',degraded=False,source='DEMO synthetic')) for nx,ny in sorted({(int(r['kma_nx']),int(r['kma_ny'])) for r in selection if r['kma_nx'] and r['kma_ny']})])
         (config.ROOT/'data'/f'{name}.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+    base=json.loads((config.ROOT/'data/demo_request.json').read_text(encoding='utf-8'))
+    base['limits']={'fee_per_hour':3400}
+    for label,rain,warning in [('normal',0,'none'),('30y',60,'none'),('100y',105,'none'),
+                              ('200y',120,'none'),('500y',135,'none'),('warning',0,'advisory'),
+                              ('missing_weather',None,'none'),('missing_warning',0,'unknown')]:
+        payload=json.loads(json.dumps(base))
+        for row in payload['weather_by_grid']:
+            row['weather'].update(current_mm_h=rain,forecast_mm_h=[0,0,0,None,None,None],warning_level=warning)
+        (config.ROOT/'data'/f'v2_{label}.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (config.ROOT/'data/test_3400.json').write_text(json.dumps(base,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 
 if __name__ == '__main__':

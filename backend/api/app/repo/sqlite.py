@@ -69,12 +69,9 @@ class SqliteRepo:
         return self._query_parkings("ORDER BY parking_id LIMIT ? OFFSET ?", [limit, offset])
 
     def _flood(self, ids: list[int]) -> dict[int, list[FloodRecord]]:
-        out = {i: [] for i in ids}
-        for p in self._by_ids(ids):
-            out[p.parking_id] = [FloodRecord(kind="urban_scenario", return_period_years=y,
-                depth_m=getattr(p, f"flood_depth_{y}y_m")) for y in (30,50,80,100,500)
-                if getattr(p, f"flood_depth_{y}y_m") is not None]
-        return out
+        # 구형 추천 인터페이스만 유지한다. 포함값을 가짜 수심으로 변환하지 않는다.
+        # 새 목록/상세는 Parking의 빈도별 포함 필드를 직접 반환한다.
+        return {i: [] for i in ids}
 
     # ── ParkingRepo 인터페이스 ──
     async def get_by_kakao_ids(self, kakao_ids: list[str]) -> list[Parking]:

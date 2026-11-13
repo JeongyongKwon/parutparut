@@ -39,6 +39,7 @@
           0,
           0
         ],
+        "warning_level": "none",
         "degraded": false,
         "source": "DEMO synthetic"
       }
@@ -56,6 +57,7 @@
           0,
           0
         ],
+        "warning_level": "none",
         "degraded": false,
         "source": "DEMO synthetic"
       }
