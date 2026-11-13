@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     # 기상청(공공데이터포털) 서비스키. Decoding 키 권장. 서버에서만 사용.
     kma_service_key: str = ""
     use_mock_kma: bool = False
+    # 호우특보 조회(기상특보 조회서비스). 키는 KMA_SERVICE_KEY 를 함께 쓴다.
+    use_mock_warning: bool = False
+    warning_area_name: str = "수원"
 
     # 외부 API 호출 타임아웃(초)
     http_timeout_sec: float = 3.0

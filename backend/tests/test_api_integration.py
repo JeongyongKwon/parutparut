@@ -48,15 +48,17 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
     async def test_repo_and_details(self):
         repo=SqliteRepo(ROOT/'data/DB_demo.db')
         rows=await repo.list_all(100,0)
-        self.assertEqual(len(rows),21)
+        self.assertEqual(len(rows),34)
         self.assertNotIn(2,[r.parking_id for r in rows])
         self.assertEqual(len(await repo.get_by_kakao_ids(['834448147','18579189'])),1)
         self.assertEqual(await repo.get_many([2,999]),[])
         self.assertEqual(await repo.get_many([]),[])
         from app.api.parkings import get_parking, list_parkings
         detail=await get_parking(5,repo)
-        self.assertEqual(detail.flood_depth_30y_m,.4)
-        self.assertEqual(detail.flood_record_count,5)
+        self.assertNotIn('flood_depth_30y_m',detail.model_dump())
+        self.assertNotIn('max_flood_depth_m',detail.model_dump())
+        self.assertEqual(detail.urban_flood_30y,0)
+        self.assertEqual(await repo.get_flood_records([5]),{5:[]})
         self.assertEqual(len(await list_parkings('5,5',100,0,repo)),1)
         from fastapi import HTTPException
         with self.assertRaises(HTTPException): await get_parking(2,repo)
@@ -64,6 +66,8 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
             for raw,row in zip(csv.DictReader(f),rows):
                 for key,value in row.model_dump().items():
                     if key=='kakao_id':continue
+                    if value is None:
+                        self.assertEqual(raw[key],'');continue
                     expected=raw[key]
                     self.assertEqual(json.loads(expected) if key=='kakao_ids' else str(value),
                                      value if key=='kakao_ids' else str(type(value)(expected)))
@@ -104,15 +108,13 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         data=get_parking_details([1,3,5],ROOT/'data/DB_demo.db')
         places=[KakaoPlace(kakao_id=r['kakao_ids'][0],name=r['name'],lat=r['latitude'],lng=r['longitude'],distance_m=i) for i,r in enumerate(data)]
         async def routes(client,o,d,lots):return {l.parking_id:route.RouteResult(10,100) for l in lots},[]
-        async def weather(client,grids,simulate,warnings):return [dict(nx=x,ny=y,weather=dict(current_mm_h=60,forecast_mm_h=[0]*6)) for x,y in grids],False
+        async def weather(client,grids,simulate,warnings):return [dict(nx=x,ny=y,weather=dict(current_mm_h=0,forecast_mm_h=[0]*6,warning_level="none")) for x,y in grids],False
         with patch.object(bp,'search_pk6',AsyncMock(return_value=places)),patch.object(bp,'fetch_many',routes),patch.object(bp,'_weather_rows',weather):
             out=await bp.run_be(req,None,37.28,127.01,RuntimeError)
         self.assertEqual(out.count,3)
         self.assertFalse(out.needs_more_candidates)
         self.assertEqual(out.status,'insufficient')
-        dangerous=[r for r in out.recommendations if r.risk['grade']=='dangerous']
-        self.assertTrue(dangerous)
-        self.assertTrue(all(r.warning and r.risk['scenario_years']==30 for r in dangerous))
+        self.assertTrue(all(not r.risk['excluded'] for r in out.recommendations))
 
     async def test_route_partial_fallback(self):
         route._cache.clear()
@@ -146,11 +148,37 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
             rows=await search_pk6(client,37.28,127.01,600)
         self.assertEqual(pages,[1,2]);self.assertEqual(len(rows),2)
 
+    async def test_spatial_boundary_and_crs(self):
+        from spatial_input import map_membership
+        box={'type':'Polygon','coordinates':[[[126,36],[128,36],[128,38],[126,38],[126,36]]]}
+        flood={'type':'Polygon','coordinates':[[[127,37],[128,37],[128,38],[127,38],[127,37]]]}
+        args=dict(source_crs='EPSG:4326',coverage_geometry=box,flood_geometries=[flood])
+        self.assertEqual(map_membership(127,37,**args),1)
+        self.assertEqual(map_membership(126.5,36.5,**args),0)
+        self.assertIsNone(map_membership(125,35,**args))
+        args['flood_geometries']=None
+        self.assertIsNone(map_membership(127,37,**args))
+        from shapely.geometry import shape,mapping
+        from shapely.ops import transform
+        from pyproj import Transformer
+        tr=Transformer.from_crs(4326,3857,always_xy=True).transform
+        self.assertEqual(map_membership(127.5,37.5,source_crs='EPSG:3857',
+            coverage_geometry=mapping(transform(tr,shape(box))),
+            flood_geometries=[mapping(transform(tr,shape(flood)))]),1)
+
+    async def test_rain_parse(self):
+        from app.clients.kma import parse_rn1
+        self.assertEqual(parse_rn1('30~50mm'),40)
+        self.assertIsNone(parse_rn1('50mm 이상'))
+        self.assertIsNone(parse_rn1('1mm 미만'))
+        self.assertIsNone(parse_rn1('-1'))
+        self.assertEqual(parse_rn1('강수없음'),0)
+
     async def test_weather_slots_and_diagnostics(self):
         rows=[dict(fcstDate='20261106',fcstTime=t,fcstValue=v) for t,v in [('1000','99'),('1100','1'),('1300','3'),('1600','6')]]
         self.assertEqual(forecast_slots(rows,datetime(2026,11,6,10,40,tzinfo=KST)),[1,None,3,None,None,6])
         from evaluate_risk import evaluate_risk
-        self.assertEqual(evaluate_risk({},None)['missing_kind'],'all')
-        self.assertEqual(evaluate_risk({},dict(current_mm_h=0,forecast_mm_h=[0,None,0,0,0,0]))['missing_kind'],'partial')
+        self.assertEqual(evaluate_risk({'near_river':0},None)['missing_kind'],'all')
+        self.assertEqual(evaluate_risk({'near_river':0},dict(current_mm_h=0,forecast_mm_h=[0,None,0,0,0,0]))['missing_kind'],'partial')
 
 if __name__=='__main__':unittest.main()

@@ -1,7 +1,7 @@
 """BE 분 평가·점수 함수(score_candidates)를 쓰는 추천 파이프라인.
 
 흐름: 카카오 PK6 탐색 → BE DB 대조(find_parking) → 요금 사전 필터 → (DB에 있는 후보만) 경로
-      → 후보 격자별 기상청 호출 → score_candidates(전체 누적 후보) → 5개 미만이면 반경 확대 후 재호출.
+      → 후보 격자별 기상청 호출 → score_candidates(전체 누적 후보) → 적격 3개 미만이면 후보 보충.
 BACKEND_PATH 가 설정되어 있을 때만 orchestrator.run 이 이 파이프라인을 쓴다.
 """
 import asyncio
@@ -12,6 +12,7 @@ import httpx
 from app.clients import be_backend
 from app.clients.kakao_local import KakaoError, KakaoPlace, search_pk6
 from app.clients.kma import fetch_weather_grid
+from app.clients.warning import fetch_warning
 from app.core import pipeline_config as cfg
 from app.core.config import settings
 from app.pipeline.route import fetch_many
@@ -31,11 +32,22 @@ SIM_CURRENT = 40
 SIM_FORECAST = [20, 40, 60, 70, 80, 90]
 
 REASON = {  # BE excluded.reason → (단계, 사용자 문구)
-    "db_unregistered": ("not_in_db", "침수 정보가 없어 추천 대상에서 제외했습니다."),
+    "db_unregistered": ("not_in_db", "DB에 등록되지 않은 카카오 ID입니다."),
+    "urban_flood_map": ("risk", "해당 빈도의 도시침수지도에 포함되어 제외했습니다."),
+    "local_river_flood_map": ("risk", "해당 빈도의 지방하천 침수지도에 포함되어 제외했습니다."),
+    "national_river_flood_map": ("risk", "해당 빈도의 국가하천 침수지도에 포함되어 제외했습니다."),
+    "river_adjacent_warning": ("risk", "하천 인접 주차장에 호우특보가 적용되어 제외했습니다."),
+    "near_river_unavailable": ("risk", "하천 인접 여부를 확인하지 못해 제외했습니다."),
+    "warning_unavailable": ("risk", "하천 인접 주차장의 호우특보 정보를 확인하지 못해 제외했습니다."),
+    "weather_unavailable": ("risk", "판정에 필요한 현재 또는 미래 3시간 기상이 누락되어 제외했습니다."),
+    "flood_map_unavailable": ("risk", "판정에 필요한 빈도의 지도 포함 정보가 누락되어 제외했습니다."),
+    "fee_per_hour_missing": ("limit", "첫 60분 주차요금이 미확인입니다."),
+    "driving_time_min_missing": ("route", "운전시간이 누락되었습니다."),
+    "walking_distance_m_missing": ("route", "도보거리가 누락되었습니다."),
     "very_dangerous": ("risk", "침수 위험이 매우 높아 제외했습니다."),
     "flood_data_unavailable": ("risk", "침수 자료가 없어 위험을 확인할 수 없어 제외했습니다."),
     "dangerous_neutral_threshold": ("policy", "중립 후보가 충분해 위험 후보는 제외했습니다."),
-    "same_parking_alias": ("policy", "같은 주차장의 다른 입구라 점수가 더 높은 쪽만 남겼습니다."),
+    "same_parking_alias": ("policy", "같은 주차장의 다른 입구가 있어 한 곳만 남겼습니다."),
     "fee_per_hour_limit": ("limit", "시간당 요금이 상한을 넘습니다."),
     "driving_time_min_limit": ("limit", "운전시간이 상한을 넘습니다."),
     "walking_distance_m_limit": ("limit", "도보거리가 상한을 넘습니다."),
@@ -46,8 +58,35 @@ def _pad6(values: list) -> list:
     return (list(values) + [None] * 6)[:6]
 
 
+async def _warning_status(client: httpx.AsyncClient, simulate: bool, warnings: list[str]) -> tuple[str, dict]:
+    """수원 호우특보 상태와 BE에 넘길 warning_metadata. 조회 실패는 unknown(none으로 바꾸지 않는다)."""
+    meta = {"area": settings.warning_area_name, "source": "기상청 기상특보 조회서비스(getPwnStatus)"}
+    if simulate:
+        return "none", {**meta, "source": "시연용(실제 특보 아님)"}
+    if settings.use_mock_kma or not settings.kma_service_key:
+        return "unknown", {**meta, "detail": "기상청 키 없음 또는 mock"}
+    st = await fetch_warning(client)
+    meta.update(detail=st.detail, effective_time=st.tm_ef)
+    if st.level == "unknown":
+        extra = f" ({st.detail})" if st.detail else ""
+        warnings.append(f"호우특보를 확인하지 못했습니다{extra}. 하천 인접 주차장은 안전을 위해 제외될 수 있습니다.")
+    elif st.level in ("advisory", "warning"):
+        label = "호우주의보" if st.level == "advisory" else "호우경보"
+        warnings.append(f"{settings.warning_area_name}에 {label}가 발효 중입니다.")
+    return st.level, meta
+
+
+def _assumptions() -> list[str]:
+    return [
+        "위험 판정 임계값(시간당·누적 강수량)은 임시값이며 전문가 확인 전입니다.",
+        "침수지도 포함 여부는 주차장 대표점 기준이며, 하천 인접 여부는 일부만 확인된 데모 값입니다.",
+        "강수 범위값은 닫힌 범위만 평균으로 환산하고, '미만/이상'은 값을 알 수 없는 것으로 처리합니다.",
+    ]
+
+
 async def _weather_rows(
-    client: httpx.AsyncClient, grids: set[tuple[int, int]], simulate: bool, warnings: list[str]
+    client: httpx.AsyncClient, grids: set[tuple[int, int]], simulate: bool, warnings: list[str],
+    warning_level: str = "unknown", warning_metadata: dict | None = None,
 ) -> tuple[list[dict], bool]:
     """BE 입력 weather_by_grid 행 목록과 degraded 여부."""
     rows: list[dict] = []
@@ -58,10 +97,10 @@ async def _weather_rows(
             rows.append({"nx": nx, "ny": ny, "weather": {
                 "current_mm_h": SIM_CURRENT, "forecast_mm_h": list(SIM_FORECAST),
                 "recent_cum_mm": None, "window_h": None, "degraded": False,
-                "source": "시연용 가상 강수량"}})
+                "warning_level": "none", "source": "시연용 가상 강수량"}})
         return rows, False
     if settings.use_mock_kma or not settings.kma_service_key:
-        warnings.append("기상청 연동이 꺼져 있어 위험 평가를 생략했습니다.")
+        warnings.append("기상청 연동이 꺼져 있어 필요한 기상이 없어 후보가 제외됩니다.")
         return [{"nx": nx, "ny": ny, "weather": None} for nx, ny in sorted(grids)], True
 
     ordered = sorted(grids)
@@ -71,15 +110,15 @@ async def _weather_rows(
         missing = w.current_mm is None or len(w.forecast_mm) < 6 or any(v is None for v in w.forecast_mm)
         if missing:
             degraded = True
-            warnings.append(f"격자 {nx},{ny}: 기상 자료 누락, 위험평가 생략")
+            warnings.append(f"격자 {nx},{ny}: 기상 자료 누락, 필요 기상 누락 시 후보 제외")
         if w.warnings:
             degraded = True
             warnings.append(f"격자 {nx},{ny}: " + " / ".join(w.warnings))
-        if w.notes:
-            warnings.append(f"격자 {nx},{ny}: " + " / ".join(w.notes))
         rows.append({"nx": nx, "ny": ny, "weather": {
             "current_mm_h": w.current_mm, "forecast_mm_h": _pad6(w.forecast_mm),
             "recent_cum_mm": None, "window_h": None, "degraded": bool(w.warnings) or missing,
+            "warning_level": warning_level, "warning_metadata": dict(warning_metadata or {}),
+            "raw_values": w.raw_values,
             "source": "기상청 초단기실황·초단기예보"} if ok else None})
     return rows, degraded
 
@@ -100,6 +139,7 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
     searched, warnings, preexcluded = [], [], {}
     weather_cache = {}
     radius, exhausted, degraded, capped = 600, False, False, False
+    warning_level, warning_metadata = await _warning_status(client, req.simulate_rain, warnings)
     termination = None
     result = await be_backend.score([], [], current, destination, limits)
 
@@ -175,7 +215,8 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
                      if rows[k].get('kma_nx') is not None and rows[k].get('kma_ny') is not None}
             missing = grids - weather_cache.keys()
             if missing:
-                weather_rows, weather_degraded = await _weather_rows(client, missing, req.simulate_rain, warnings)
+                weather_rows, weather_degraded = await _weather_rows(
+                    client, missing, req.simulate_rain, warnings, warning_level, warning_metadata)
                 weather_cache.update({(r['nx'], r['ny']): r for r in weather_rows})
                 degraded = degraded or weather_degraded
             result = await be_backend.score(list(candidates.values()), list(weather_cache.values()), current, destination, limits)
@@ -200,7 +241,8 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
         if code == 'db_unregistered':
             message = 'DB에 등록되지 않은 카카오 ID입니다.'
         excluded.append(ExcludedItem(kakao_id=kid, parking_id=rows.get(kid, {}).get('parking_id'),
-            name=places[kid].name, stage=stage, reason=message, reason_code=code))
+            name=places[kid].name, stage=stage, reason=message, reason_code=code, reason_codes=ex.get("reason_codes",[code]),
+            lat=places[kid].lat, lng=places[kid].lng, risk=ex.get("risk")))
     recs = []
     for rank, r in enumerate(result['recommendations'], 1):
         p, route = places[r['kakao_id']], routes[r['kakao_id']]
@@ -217,4 +259,4 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
         status=result['status'], needs_more_candidates=False, termination_reason=termination,
         excluded_counts=counts, shortfall_reasons=reasons,
         meta=Meta(radius_used_m=radius, degraded=degraded, warnings=list(dict.fromkeys(warnings)),
-                  reason=termination))
+                  reason=termination, warning_level=warning_level, assumptions=_assumptions()))

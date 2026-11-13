@@ -11,4 +11,5 @@ __pycache__/
 *-shm
 data/private/
 backups/
+지도/
 .test_tmp/

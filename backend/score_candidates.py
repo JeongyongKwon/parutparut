@@ -1,4 +1,4 @@
-"""전달된 전체 후보 집합의 중립 수를 확인한 뒤 상위 5개를 반환한다."""
+"""전달된 후보에 지도·특보 필터를 적용한 뒤 점수순 상위 5개를 반환한다."""
 from collections import Counter
 from database import find_parking
 from evaluate_risk import evaluate_risk
@@ -54,7 +54,8 @@ def score_candidates(candidates, weather_by_grid, *, current, destination, limit
 
     def reject(place_id, reason, risk=None):
         counts[reason] += 1
-        excluded.append(dict(kakao_id=place_id, reason=reason, risk=risk))
+        excluded.append(dict(kakao_id=place_id, parking_id=(parking_by_id.get(place_id) or {}).get('parking_id'),
+            reason=reason, reason_code=reason, reason_codes=risk['reason_codes'] if risk else [reason], risk=risk))
 
     for place_id, candidate in unique.items():
         parking = parking_by_id.get(place_id)
@@ -71,8 +72,8 @@ def score_candidates(candidates, weather_by_grid, *, current, destination, limit
             reject(place_id, violated + "_limit")
             continue
         risk = evaluate_risk(parking, weather_by_grid.get((parking["kma_nx"], parking["kma_ny"])))
-        if risk["status"] == "flood_data_unavailable" or risk["grade"] == "very_dangerous":
-            reject(place_id, "flood_data_unavailable" if risk["status"] == "flood_data_unavailable" else "very_dangerous", risk)
+        if risk['excluded']:
+            reject(place_id, risk['reason_code'], risk)
             continue
         eligible.append(dict(parking_id=parking["parking_id"], kakao_id=place_id, kakao_ids=parking['kakao_ids'], name=parking["name"],
                              **values, risk=risk, warning=risk["message"] if risk["grade"] != "neutral" else None))
@@ -92,9 +93,6 @@ def score_candidates(candidates, weather_by_grid, *, current, destination, limit
     neutral_count = sum(row["risk"]["grade"] == "neutral" for row in eligible)
     ranked = []
     for row in eligible:
-        if neutral_count >= 5 and row["risk"]["grade"] == "dangerous":
-            reject(row["kakao_id"], "dangerous_neutral_threshold", row["risk"])
-            continue
         row["score"] = calculate_score(row["fee_per_hour"], row["walking_distance_m"], row["driving_time_min"])
         ranked.append(row)
     ranked.sort(key=ranking_key)

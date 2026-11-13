@@ -1,0 +1,315 @@
+{
+  "checked_on": "2026-11-13T02:40:11.969984",
+  "spatial_analysis_performed": true,
+  "files": [
+    {
+      "filename": "CFM_SGG_41113_030.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "7296b4b3b4251fddbd90f4de095ecdc83bccb59222b0bbc83349371098bfa6a1",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "809e3013e8a5874288d966a41376b3e73ef098471eae69089348bc14576cd9e5",
+        ".shx": "45c7ed637b47311fce0512fdfc2bef222f1486d0ae7d8107fe7bebb33e779376"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41113_050.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "44903540f18bc9b8e338e4a657ea484bbbed254d5ecdb6c14655c40bb026a0c4",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "8cb79eaed45f460160cf56ddf916be8c8d00a1dcf81dc58c5e23750509eb55a2",
+        ".shx": "64c58efe370c3dc5da5e89b47983323aca1332fe649b8ff5d36025d1507bf3b2"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41113_080.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "116a236364fd9ec9e93a0b13ab597daae799f7d3ac7276ed58ba17dc74db167d",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "5a33c43c3c93af3582ea8041ed41473067b17427bdb88075f11c5180ec9b3fd9",
+        ".shx": "492303fd4f0df2a63f8e30376af160c25f1028184a6ff8b9d3f80fcfe3127dcb"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41113_100.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "c440598b851b8be90a457753f6925b18c0d55fa95ff39fbda22cc8267ba882a3",
+        ".png": "70cce4ca3573b55a91269c076322dbc2199bca55c00b5b28927e310974f2f60e",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "b77ff5d8c2474675187ac1dd1fc8c079e8d19cece83b0a8afd4d3bb0ee23d045",
+        ".shx": "e64905cc3d7a760c051390e32e2b8d5abfb1cb0b4217847df836c2637a70e85e"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41113_500.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "2db4e2d67a251d86529d57a53dafb97490a5d445861456bade94598caf3123c7",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "3e9b57679c5dd19c12859cc86b7955bcaad1b9087462b9435f1b530a3d49dd09",
+        ".shx": "f5d9dab792cf3d5895fa7fdb65ec890f52e0e03317f79c0b923c82ebc6bc939e"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41115_030.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "77124ef57877d6a29a12169efc3f4e5bceb711593ebadd75e9e67492ceeca7b7",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "88b707e7de14d03ff3103ae8b6c845151c727e710745d388ac8ef5e0eaed1b1f",
+        ".shx": "3256ecbec7db162870e5e9d39eb7371016761918ad7911d66bbac10939f6d2f6"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41115_050.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "81c1656a0558487830c82b7507c0f9c119f9aed839d3be5880cc6707bc911001",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "dac63439ebf302522b48e39bffe0bb3d564fccad7a02927c4947470ed6e47471",
+        ".shx": "ed32b38041aa34cfad859719707c6bbf2599a6c90c81a0aa25b5673559c8714b"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41115_080.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "9ecf143568f2d2621716120c95764bced9c1401616159bde1c9d2fd320f27bae",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "2f4d8eac0e32743624cdd858106629b0789321e5fffd35691243253bab5486c6",
+        ".shx": "6931a421f2d47644fa9961bd087195581e37a4fb3bb531ca2581c6aebd86c11b"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41115_100.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "f62deda46c9df3132e14ec55c50ec74972b48c65f26e3b7fc276dc7f725633a5",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "c68cf98cbbf6ac82049f4eb24fc194b215b8c543c5ba40d27d676ce365ce47ce",
+        ".shx": "af6c06e27d238680fc4b23ea7c9403faee453f04477fb9cce8986d1f31c1505c"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "CFM_SGG_41115_500.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "cfc2370aba91753fbd1e28b8af309fb03f6b039e23c0fcfa84bd46f4bdb3aa89",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "132030f96cb4a4c518cbad2e4b73e1cc5e48079ea3dbef8fec93d4f1d1b96a34",
+        ".shx": "8b42b1825909814f5c708fdeff09de454d9d971fb08c94acbe3de9d0d289f988"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_NTN_41113_100.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "6464cdb1652157e03d4f9114335c8d734eb7a40435e881d81bc6f533eaf73fdc",
+        ".png": "6cae2334e7c27d30f651544c54944dc4d917779629b45587418ad86facd64c6d",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "b107d040c19962c3c786a142b0c8a1da6f92c07de7c7e37e01391cd731bef97d",
+        ".shx": "5d9eafe9f37fb33975a2557278b84a47c7f8e34c770a0d67cd14e31a9d0eaa92"
+      },
+      "geometry_count": 1
+    },
+    {
+      "filename": "RFM_SGG_NTN_41113_200.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "d4ebcaada6045bc11438ddb1b36405a5d5801c362f30fccb80ca55697557fe2e",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "25a94188703a592dffa93ab1302511bcde93eb0c24405f390ca260678f7c18bc",
+        ".shx": "c6261ce8b7d23159671f01aeb1f4e6c87b26ed69186ce2791ff0329ff9ed7e3b"
+      },
+      "geometry_count": 2
+    },
+    {
+      "filename": "RFM_SGG_NTN_41113_500.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "4d3be2560a1075853bd959c7ef42a5669f0019c5cd346e401aa1393400703d11",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "708bee15b3047e0d3af4ff8dc6609362659efd87ef70e090a4a927bc9bcab4f7",
+        ".shx": "43db67ef65668fc9dcf32269fe4d47c081de625af59651db8aeb4459efebae6c"
+      },
+      "geometry_count": 1
+    },
+    {
+      "filename": "RFM_SGG_RGN_41113_050.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "44903540f18bc9b8e338e4a657ea484bbbed254d5ecdb6c14655c40bb026a0c4",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "099a6ca22eefb8b84796abf24392c4b0d3847a39c8093d8c1756707e92e3a186",
+        ".shx": "29cf845f14e4a0bdd38cc0e7dfde1237fb572f0b8ed820cb6b82e1e95a0a95ac"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_RGN_41113_080.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "116a236364fd9ec9e93a0b13ab597daae799f7d3ac7276ed58ba17dc74db167d",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "38abf710dd38ec4392c9efad986d8e106eb586c7d65bd09a85f2033849cccda7",
+        ".shx": "6d5d46d0c0b9618cdd21570786f5e5c0c6512f2648e983700c3511a14e830355"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_RGN_41113_100.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "c440598b851b8be90a457753f6925b18c0d55fa95ff39fbda22cc8267ba882a3",
+        ".png": "f4d00cb1244756539da7bc6a9749e9bede8f87e5fb360024102053ebfd31571a",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "edc052f377f36aa46f4265696b7337eaaacd16b5412cd8878d50f8532fcdb7ce",
+        ".shx": "3a68e023370e5e9e52439ddaff66b178631de8614dbf231560f9374c229fad1e"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_RGN_41113_200.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "34d3b5b74be36bab0e78c3f5bce5c7aa47a795cd47d48d32c44618bae9d03b62",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "818b8ffa9bcdb7655ef8177c706e5ee66c391597a30854512b7f82cbd16aa6d8",
+        ".shx": "8527f971c0de7ae4ebf40eaccaabef626ebe68801977f6cc61c6d99459ce375b"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_RGN_41113_500.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "2db4e2d67a251d86529d57a53dafb97490a5d445861456bade94598caf3123c7",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "bcc25b1963a44261bc97e07a0bd075671f0bf7ea9f63885084789a47ca3a382d",
+        ".shx": "23b9b3f0d98b0a75b671ff4d9b1ed6beb451d69cb37bfd3c27fccd871b8fc15e"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_RGN_41115_050.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "d1065357a3a45ab00ef1b3a8b9ffefe4c95ed8654e3d223602bd70fad2cfdf3f",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "31326baebba0c57e0736ab8a177fe01de5093abd790616f7efb10dbabae40185",
+        ".shx": "b0f8edf42234040c5892f46f90e96699db8c4d1902978318dd38de7f37dab5d9"
+      },
+      "geometry_count": 4
+    },
+    {
+      "filename": "RFM_SGG_RGN_41115_080.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "39e9fa2a115584cc6ee05b1776f15c8a58915add3d6fbd845e54401957ce38e9",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "c40cd8a93a7197694156adbef6eb568fb0b9d96cfadad17a2f9522f0667c3f64",
+        ".shx": "4805e1f363affb58c2afb8743fc45aa0b72f9274adf6f4cfd52c71039017e994"
+      },
+      "geometry_count": 4
+    },
+    {
+      "filename": "RFM_SGG_RGN_41115_100.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "f62deda46c9df3132e14ec55c50ec74972b48c65f26e3b7fc276dc7f725633a5",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "74e80860392c6a284d3e0e0ba34c70195d920137f426b155e0d22fa266375166",
+        ".shx": "c7b793882881bae568def1833cb84bef219d1e46a325eda3600eecd02528c5b1"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_RGN_41115_200.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "f096a0c8026b255901a709bf024a88bbdb741af2334256b2d5af6df4fb9e7bf9",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "7923880608028986b0ac980818f3ebe79112110b33a46dfe8c023bcea04aed27",
+        ".shx": "7e954ef36b3772cdd5683f66c63605f810be0a0a0e2bb8109d13746111351974"
+      },
+      "geometry_count": 5
+    },
+    {
+      "filename": "RFM_SGG_RGN_41115_500.shp",
+      "crs": "EPSG:5186",
+      "geometry_processing": "GEOS node + build_area: intersections noded, nested rings preserved as holes",
+      "sha256": {
+        ".cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        ".dbf": "cfc2370aba91753fbd1e28b8af309fb03f6b039e23c0fcfa84bd46f4bdb3aa89",
+        ".prj": "d1e193c7d79d44da8888b37d42dbee5d772c92f0af76a4190ea096debcdd99ec",
+        ".shp": "4e4964840b7df52c079b063fa5c9f3ea0c14c77826b8d1b379986325e1571518",
+        ".shx": "542f44272b38a2ed951545a692cb528438c88b91166f6c6efce90129a517b0fe"
+      },
+      "geometry_count": 5
+    }
+  ],
+  "summary": {
+    "outside_polygons_user_coverage_assumption": 347,
+    "user_assumption_no_national_river": 63,
+    "point_in_polygon": 32
+  },
+  "missing_coordinate_ids": [],
+  "depth_storage": "v2_field_evidence.json: original SEG_CODE and provisional interval; no scalar depth columns"
+}

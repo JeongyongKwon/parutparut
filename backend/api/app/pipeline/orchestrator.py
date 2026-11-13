@@ -48,7 +48,7 @@ async def _resolve_destination(req: RecommendRequest, client: httpx.AsyncClient)
 
 
 async def run(
-    req: RecommendRequest, client: httpx.AsyncClient, repo: ParkingRepo | None
+    req: RecommendRequest, client: httpx.AsyncClient, repo: ParkingRepo
 ) -> RecommendResponse:
     warnings: list[str] = []
     degraded = False
@@ -60,9 +60,6 @@ async def run(
         from app.pipeline.be_pipeline import run_be
 
         return await run_be(req, client, dest_lat, dest_lng, PipelineError)
-
-    if repo is None:
-        raise PipelineError("BACKEND_PATH 가 비어 있고 기존 DB 도 없습니다.", status=500)
 
     # 도보거리는 직선거리보다 짧을 수 없으므로, 도보 상한이 곧 탐색 반경의 상한이다.
     max_radius = cfg.MAX_RADIUS_M

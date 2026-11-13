@@ -6,11 +6,14 @@ from contextlib import closing
 from pathlib import Path
 import config
 from validation import location, number
+from risk_rules import MAP_FIELDS, NEW_COLUMNS, FACILITY_TYPES
 
 FIELDS = ["parking_id", "kakao_ids", "name", "address", "latitude", "longitude", "fee_per_hour", "capacity",
-          "roof_type", "kma_nx", "kma_ny", *[f"flood_depth_{year}y_m" for year in (30, 50, 80, 100, 500)]]
+          "roof_type", "kma_nx", "kma_ny"]
 INTEGER_FIELDS = {"parking_id", "fee_per_hour", "capacity", "kma_nx", "kma_ny"}
-REAL_FIELDS = {"latitude", "longitude", *FIELDS[11:]}
+REAL_FIELDS = {"latitude", "longitude"}
+FIELDS += list(NEW_COLUMNS)
+INTEGER_FIELDS.update(["near_river", *MAP_FIELDS])
 
 
 def connect(db=None):
@@ -90,8 +93,12 @@ def import_csv(path, db=None):
             raise ValueError('위경도는 함께 값 또는 함께 NULL')
         if row['longitude'] is not None:
             location({"lon": row["longitude"], "lat": row["latitude"]})
-        for field in ["fee_per_hour", "capacity", "kma_nx", "kma_ny", *FIELDS[11:]]:
+        for field in ["fee_per_hour", "capacity", "kma_nx", "kma_ny"]:
             number(row[field], field, optional=True)
+        if row['facility_type'] not in FACILITY_TYPES:
+            raise ValueError('facility_type 오류')
+        if any(row[f] not in (0,1,None) for f in ['near_river',*MAP_FIELDS]):
+            raise ValueError('포함값은 0/1/빈칸')
         if not row["name"] or row["roof_type"] not in {"ground", "underground", "mixed", "unknown"}:
             raise ValueError("이름/roof_type 오류")
         if (row["kma_nx"] is None) != (row["kma_ny"] is None) or any(row[key] is not None and row[key] <= 0 for key in ("kma_nx", "kma_ny")):

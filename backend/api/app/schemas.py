@@ -90,11 +90,15 @@ class ExcludedItem(BaseModel):
     kakao_id: str | None = None
     parking_id: int | None = None
     name: str
-    stage: Literal["not_in_db", "prefilter", "risk", "limit", "policy", "other"] = Field(
+    stage: Literal["not_in_db", "prefilter", "risk", "limit", "policy", "route", "data_missing", "other"] = Field(
         description="어느 단계에서 제외됐는지"
     )
     reason: str = Field(description="사용자에게 보여줄 제외 사유")
     reason_code: str | None = None
+    reason_codes: list[str] = Field(default_factory=list)
+    lat: float | None = Field(None, description="지도에 회색 마커로 표시할 때 쓰는 카카오 검색 좌표")
+    lng: float | None = None
+    risk: dict[str, Any] | None = None
 
 
 class Meta(BaseModel):
@@ -102,6 +106,12 @@ class Meta(BaseModel):
     degraded: bool = Field(False, description="외부 API 실패 등으로 대체값을 쓴 경우 true")
     warnings: list[str] = Field(default_factory=list)
     reason: str | None = Field(None, description="후보가 부족할 때의 이유 등")
+    warning_level: Literal["none", "advisory", "warning", "unknown"] | None = Field(
+        None, description="수원 호우특보 상태. none=없음, advisory=주의보, warning=경보, unknown=조회 실패"
+    )
+    assumptions: list[str] = Field(
+        default_factory=list, description="전문가 확정 전 임시 규칙·가정 안내 (화면 하단 고지용)"
+    )
 
 
 class Recommendation(BaseModel):
@@ -126,6 +136,7 @@ class Recommendation(BaseModel):
 
 
 class RecommendResponse(BaseModel):
+    schema_version: str = Field("2.0", description="응답 형식 버전")
     searched: list[SearchedItem]
     filtered: list[ParkingRef] = Field(default_factory=list)
     scored: list[ScoredParking] = Field(default_factory=list)
@@ -157,13 +168,24 @@ class FloodRecord(BaseModel):
 
 
 class Parking(BaseModel):
+    near_river: int | None = None
+    facility_type: str = "unknown"
+    urban_flood_30y: int | None = None
+    urban_flood_50y: int | None = None
+    urban_flood_80y: int | None = None
+    urban_flood_100y: int | None = None
+    urban_flood_500y: int | None = None
+    local_river_flood_50y: int | None = None
+    local_river_flood_80y: int | None = None
+    local_river_flood_100y: int | None = None
+    local_river_flood_200y: int | None = None
+    local_river_flood_500y: int | None = None
+    national_river_flood_100y: int | None = None
+    national_river_flood_200y: int | None = None
+    national_river_flood_500y: int | None = None
+
     parking_id: int
     kakao_ids: list[str] = Field(default_factory=list)
-    flood_depth_30y_m: float | None = None
-    flood_depth_50y_m: float | None = None
-    flood_depth_80y_m: float | None = None
-    flood_depth_100y_m: float | None = None
-    flood_depth_500y_m: float | None = None
     kakao_id: str | None = None  # 카카오에서 못 찾은 주차장은 비어 있을 수 있다
     name: str
     address: str | None = None
@@ -177,8 +199,4 @@ class Parking(BaseModel):
 
 
 class ParkingDetail(Parking):
-    """주차장 상세 응답: 기본정보 + 침수 기록 요약."""
-
-    flood_record_count: int = 0
-    max_flood_depth_m: float | None = Field(None, description="기록된 침수심 중 최댓값(m)")
-    flood_records: list[FloodRecord] = Field(default_factory=list)
+    """기본정보와 빈도별 지도 포함값. 폐기한 데모 수심은 반환하지 않는다."""

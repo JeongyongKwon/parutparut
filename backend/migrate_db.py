@@ -27,11 +27,13 @@ def migrate(db):
             for row in rows:
                 row['kakao_ids'] = json.dumps([row.pop('kakao_id')] if row['kakao_id'] is not None else [])
                 row.pop('kakao_id', None)
+                from database import FIELDS
+                row = {key: value for key, value in row.items() if key in FIELDS}
                 connection.execute(f"INSERT INTO parking ({','.join(row)}) VALUES ({','.join('?' for _ in row)})", list(row.values()))
             connection.execute('DROP TABLE parking_v1')
 
 
 if __name__ == '__main__':
-    for path in (config.DB_demo, config.DB_real):
+    for path in (config.DB_demo,):
         if path.exists():
             migrate(path)

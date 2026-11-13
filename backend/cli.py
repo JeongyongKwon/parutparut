@@ -29,6 +29,10 @@ def main():
         print("DB_real schema ready; 기존 행 유지")
     elif args.command == "seed-demo":
         init_db(config.DB_demo)
+        from migrate_v2 import migrate
+        migrate(config.DB_demo)
+        from migrate_v3 import migrate as migrate_current
+        migrate_current(config.DB_demo)
         print(f"DEMO {import_csv(config.ROOT / 'data/demo_parking.csv', config.DB_demo)} rows upserted")
     elif args.command == "import-csv":
         print(f"{import_csv(args.path)} rows upserted into selected DB")
