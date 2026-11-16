@@ -6,13 +6,16 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import parkings, recommend
 from app.core.config import settings
+from mcp_server.server import mcp, set_asgi_app
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # 외부 API 호출용 HTTP 클라이언트를 앱 시작 시 하나만 만들어 재사용한다.
     app.state.http = httpx.AsyncClient(timeout=settings.http_timeout_sec)
-    yield
+    # 붙여 둔 MCP 앱의 세션 관리자도 같이 시작·종료해야 /mcp가 동작한다.
+    async with mcp.session_manager.run():
+        yield
     await app.state.http.aclose()
 
 
@@ -41,3 +44,7 @@ async def health():
             "routes": settings.use_mock_routes,
         },
     }
+
+# MCP 서버(ChatGPT Apps용)를 같은 앱의 /mcp 경로에 붙인다. 다른 경로보다 파일 맨 끝에서 붙여야 /api, /health가 먼저 매칭된다.
+set_asgi_app(app)
+app.mount("/", mcp.streamable_http_app())

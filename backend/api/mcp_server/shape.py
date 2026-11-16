@@ -25,6 +25,10 @@ NOT_EVALUATED_CODES = {
     "warning_unavailable", "weather_unavailable", "flood_map_unavailable",
 }
 
+# 같은 주차장의 다른 입구(별칭)는 이미 추천 목록에 한 곳이 있으므로 '제외된 주차장'으로 알리지 않는다.
+# (알리면 GPT가 추천 1순위 주차장을 '제외됐다'고 말할 수 있다.) 건수는 excluded_counts에 그대로 남는다.
+HIDDEN_FROM_EXCLUDED = {"same_parking_alias"}
+
 
 def _recommendation(r: dict[str, Any]) -> dict[str, Any]:
     risk = r.get("risk") or {}
@@ -57,7 +61,8 @@ def shape_response(resp: dict[str, Any]) -> dict[str, Any]:
     meta = resp.get("meta") or {}
     level = meta.get("warning_level") or "unknown"
     all_ex = resp.get("excluded", [])
-    excluded = [e for e in all_ex if e.get("reason_code") not in NOT_EVALUATED_CODES]
+    excluded = [e for e in all_ex
+                if e.get("reason_code") not in NOT_EVALUATED_CODES and e.get("reason_code") not in HIDDEN_FROM_EXCLUDED]
     not_eval = [e for e in all_ex if e.get("reason_code") in NOT_EVALUATED_CODES]
     return {
         "status": resp.get("status"),

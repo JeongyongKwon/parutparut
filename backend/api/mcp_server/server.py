@@ -1,7 +1,11 @@
 """파릇파릇 침수 위험 반영 주차장 추천 — MCP 서버 (ChatGPT Apps / 다른 MCP 클라이언트용 초안).
 
-FastAPI 서버(API_BASE_URL)를 HTTP로 호출해 결과를 GPT용으로 줄여 돌려준다. 판정 로직은 건드리지 않는다.
-실행(로컬 테스트):  python -m mcp_server.server        → http://127.0.0.1:8001/mcp
+추천 API를 호출해 결과를 GPT용으로 줄여 돌려준다. 판정 로직은 건드리지 않는다.
+두 가지 방식으로 쓴다.
+ 1) FastAPI 앱에 붙여서 같이 실행(배포 방식): app/main.py가 /mcp 경로에 붙이고, 같은 프로세스 안에서 API를 호출한다.
+    실행: uvicorn app.main:app --reload        → http://127.0.0.1:8000/mcp
+ 2) 따로 실행(로컬 테스트): API_BASE_URL의 FastAPI 서버를 HTTP로 호출한다.
+    실행: python -m mcp_server.server          → http://127.0.0.1:8001/mcp
 외부 접속(ChatGPT Apps)은 HTTPS 주소가 필요하다. 배포 방법은 README_MCP.md 참고.
 """
 import os
@@ -9,10 +13,49 @@ import os
 import httpx
 from mcp.server.fastmcp import FastMCP
 
+try:  # mcp 1.10 이상
+    from mcp.server.transport_security import TransportSecuritySettings
+except ImportError:  # 오래된 버전이면 호스트 검사가 없으므로 아래 설정을 쓰지 않는다
+    TransportSecuritySettings = None
+
 from mcp_server.shape import DISCLAIMER, shape_response
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 TIMEOUT = float(os.environ.get("MCP_API_TIMEOUT_SEC", "30"))
+
+# FastAPI 앱에 붙여 쓸 때는 app.main이 앱 객체를 넘겨준다(set_asgi_app). 이때는 네트워크 없이 같은 프로세스 안에서 호출한다.
+_ASGI_APP = None
+
+
+def set_asgi_app(app) -> None:
+    global _ASGI_APP
+    _ASGI_APP = app
+
+
+def _api_client() -> httpx.AsyncClient:
+    if _ASGI_APP is not None:
+        return httpx.AsyncClient(transport=httpx.ASGITransport(app=_ASGI_APP), base_url="http://app", timeout=TIMEOUT)
+    return httpx.AsyncClient(base_url=API_BASE_URL, timeout=TIMEOUT)
+
+
+def _csv_env(name: str) -> list[str]:
+    return [v.strip() for v in os.environ.get(name, "").split(",") if v.strip()]
+
+
+# MCP SDK는 기본으로 localhost 주소(Host 헤더)만 허용한다(DNS 리바인딩 방어).
+# 터널·배포 주소로 접속하려면 그 호스트 이름을 환경변수로 추가해야 한다. 예(PowerShell):
+#   $env:MCP_ALLOWED_HOSTS="abc-def.trycloudflare.com"; python -m mcp_server.server
+# 여러 개는 쉼표로 구분한다. 접속 주소가 바뀔 때마다(임시 터널은 켤 때마다 바뀜) 다시 설정한다.
+_extra_hosts = _csv_env("MCP_ALLOWED_HOSTS")
+_extra_origins = _csv_env("MCP_ALLOWED_ORIGINS")
+_security_kwargs = {}
+if TransportSecuritySettings is not None:
+    _security_kwargs["transport_security"] = TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=["127.0.0.1:*", "localhost:*", "[::1]:*", *_extra_hosts],
+        allowed_origins=["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*",
+                         *[o if o.startswith("http") else f"https://{o}" for o in _extra_hosts], *_extra_origins],
+    )
 
 mcp = FastMCP(
     "parutparut-parking",
@@ -23,6 +66,9 @@ mcp = FastMCP(
     ),
     host=os.environ.get("MCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("MCP_PORT", "8001")),
+    stateless_http=True,   # 서버리스(Vercel)에서는 요청마다 새로 뜨므로 세션을 서버에 저장하지 않는다
+    json_response=True,
+    **_security_kwargs,
 )
 
 
@@ -59,9 +105,9 @@ async def recommend_parking(
             "max_walk_m": max_walk_m}.items() if v is not None},
         "simulate_rain": simulate_rain,
     }
-    async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+    async with _api_client() as client:
         try:
-            r = await client.post(f"{API_BASE_URL}/api/recommend", json=body)
+            r = await client.post("/api/recommend", json=body)
             r.raise_for_status()
         except httpx.HTTPError as e:
             return {"error": f"추천 API 호출에 실패했습니다({type(e).__name__}).", "disclaimer": DISCLAIMER}
@@ -71,9 +117,9 @@ async def recommend_parking(
 @mcp.tool()
 async def get_parking(parking_id: int) -> dict:
     """주차장 1곳의 기본 정보(이름, 주소, 요금, 용량, 지상/지하, 시설 형태)를 조회한다."""
-    async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+    async with _api_client() as client:
         try:
-            r = await client.get(f"{API_BASE_URL}/api/parkings/{parking_id}")
+            r = await client.get(f"/api/parkings/{parking_id}")
             if r.status_code == 404:
                 return {"error": "해당 주차장이 없습니다."}
             r.raise_for_status()
