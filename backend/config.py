@@ -4,4 +4,4 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DB_demo = ROOT / "data" / "DB_demo.db"
 DB_real = ROOT / "data" / "DB_real.db"
-DB = DB_demo
+DB = DB_real
