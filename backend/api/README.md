@@ -1,34 +1,20 @@
-> 2026-11-06 갱신 안내: 아래는 이전 조사/연동 기록을 포함합니다. 현재 기준은 backend/README.md와 TEAM_HANDOFF.md입니다. demo_parking.csv는 연무대를 제외한 21곳이며 실제 ID가 반영됐습니다. reviewed_places.json은 생성 원본이 아닙니다. 구형 sample.db와 임시 추천 분기는 팀원 정리 대상입니다.
+# 파릇파릇 API
 
-# 파릇파릇 API (FastAPI)
+`backend/api`에서 실행합니다.
 
-## 실행 방법 (Windows PowerShell)
-
-```
+```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env      # 그 다음 .env 를 열어 KAKAO_REST_API_KEY 입력
-uvicorn app.main:app --reload
+.venv\Scripts\python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
-- 상태 확인: http://localhost:8000/health
-- API 문서(Swagger): http://localhost:8000/docs
+`.env`에 `KAKAO_REST_API_KEY`와 `KMA_SERVICE_KEY`를 입력합니다. 기본 DB는 상위 백엔드의 `data/DB_demo.db`입니다. 다른 DB를 사용하려면 `BE_DB_PATH`를 설정합니다. 상대 경로는 `backend/api` 기준입니다. `USE_MOCK_ROUTES=false`로 설정하면 실제 경로 API를 호출합니다.
 
-## 폴더 구조
+- `GET /health` 및 `GET /docs`
+- `GET /api/parkings` 및 `GET /api/parkings/{parking_id}`
+- `POST /api/recommend`
 
-```
-app/
-  main.py        FastAPI 앱, CORS, /health
-  core/config.py 환경변수 설정
-  api/           엔드포인트
-  clients/       카카오·기상청 등 외부 API 호출
-  pipeline/      추천 파이프라인 (1~6단계)
-  repo/          DB 접근 (SQLite)
-data/            개발용 샘플 DB
-scripts/         데이터 변환 스크립트
-```
+추천 응답의 `requested_count`는 목표 개수인 5, `recommendations`는 실제 추천 최대 5곳, `top3`는 첫 화면용으로 그중 상위 최대 3곳입니다.
 
-## 주의
-
-- `.env` 는 Git에 올리지 않는다. 키는 채팅·코드에 붙여넣지 않는다.
+추천 규칙과 데이터 근거는 [백엔드 README](../README.md)에 있습니다. MCP 연동은 [MCP README](README_MCP.md)를 참고하세요.

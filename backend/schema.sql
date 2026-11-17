@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS parking (
     kma_nx INTEGER CHECK(kma_nx > 0),
     kma_ny INTEGER CHECK(kma_ny > 0),
     near_river INTEGER CHECK(near_river IN (0,1)),
-    facility_type TEXT NOT NULL DEFAULT 'unknown' CHECK(facility_type IN ('underground','parking_building','outdoor_open','outdoor_covered','unknown')),
+    facility_type TEXT NOT NULL DEFAULT 'unknown' CHECK(facility_type IN ('underground','parking_building','parking_tower','outdoor_open','outdoor_covered','unknown')),
     urban_flood_30y INTEGER CHECK(urban_flood_30y IN (0,1)),
     urban_flood_50y INTEGER CHECK(urban_flood_50y IN (0,1)),
     urban_flood_80y INTEGER CHECK(urban_flood_80y IN (0,1)),

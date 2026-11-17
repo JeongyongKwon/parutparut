@@ -19,7 +19,7 @@ def location(value):
 
 
 def validate_weather(weather):
-    """현재 mm/h 및 미래 1시간 구간 6개를 검증한다. None은 유효한 결측이다."""
+    """현재 mm/h 및 미래 1시간 구간 3개를 검증한다. 기존 6개 입력도 허용한다."""
     if weather is None:
         return
     if not isinstance(weather, dict):
@@ -27,8 +27,8 @@ def validate_weather(weather):
     number(weather.get("current_mm_h"), "current_mm_h", optional=True)
     forecast = weather.get("forecast_mm_h")
     if forecast is not None:
-        if not isinstance(forecast, (list, tuple)) or len(forecast) != 6:
-            raise ValueError("forecast_mm_h는 6개 시간순 값 또는 None")
+        if not isinstance(forecast, (list, tuple)) or len(forecast) not in (3, 6):
+            raise ValueError("forecast_mm_h는 3개 또는 기존 6개 시간순 값이거나 None이어야 합니다")
         for value in forecast:
             number(value, "forecast_mm_h", optional=True)
     if "degraded" in weather and not isinstance(weather["degraded"], bool):

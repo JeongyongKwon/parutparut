@@ -8,7 +8,7 @@ from pathlib import Path
 import config
 from database import init_db, import_csv, FIELDS
 from evaluate_risk import evaluate_risk
-from migrate_v3 import migrate
+from migrate_v4 import migrate
 from risk_rules import MAP_FIELDS, HOURLY_THRESHOLDS, CUMULATIVE_THRESHOLDS
 
 

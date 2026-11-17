@@ -20,7 +20,8 @@ def migrate(db=None, *, backup_dir=None):
         if columns - set(FIELDS) - LEGACY_FIELDS or set(FIELDS) - columns:
             raise ValueError('예상하지 않은 컬럼: 이관 중단, DB 보존')
         rows = [dict(r) for r in c.execute('SELECT * FROM parking ORDER BY parking_id')]
-        if (columns == set(FIELDS) and not any("'" + t + "'" in ddl for t in ('mixed','building_attached','parking_tower'))
+        if (columns == set(FIELDS) and "'parking_tower'" in ddl
+                and not any("'" + t + "'" in ddl for t in ('mixed','building_attached'))
                 and all(r['facility_type'] in FACILITY_TYPES for r in rows)):
             return None
         converted = []

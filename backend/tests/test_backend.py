@@ -44,6 +44,13 @@ class RiskTests(unittest.TestCase):
     def test_warning_priority(self):
         for level in ['advisory','warning']:
             self.assertEqual(evaluate_risk({'near_river':1},{'warning_level':level})['reason_code'],'river_adjacent_warning')
+            for facility, code in [('underground', 'underground_warning'), ('parking_tower', 'parking_tower_warning')]:
+                lot = parking(facility_type=facility)
+                result = evaluate_risk(lot, {'warning_level': level})
+                self.assertEqual(result['reason_codes'], [code])
+                self.assertEqual(result['skipped'], ['weather', 'maps'])
+                self.assertFalse(evaluate_risk(lot, weather())['excluded'])
+            self.assertFalse(evaluate_risk(parking(facility_type='parking_building'), weather(warning=level))['excluded'])
         self.assertEqual(evaluate_risk({'near_river':1},None)['reason_code'],'warning_unavailable')
         self.assertEqual(evaluate_risk({},None)['reason_code'],'near_river_unavailable')
         self.assertFalse(evaluate_risk(parking(),weather(warning='unknown'))['excluded'])
@@ -68,11 +75,12 @@ class DatabaseTests(unittest.TestCase):
           {(r['kma_nx'],r['kma_ny']):weather() if w is None else w for r in rows if r['kma_nx']},
           current={'lon':127,'lat':37},destination={'lon':127.1,'lat':37.1},limits=limits,db=self.db)
     def test_csv_idempotent(self):
-        self.assertEqual(import_csv(config.ROOT/'data/demo_parking.csv',self.db),80)
+        count = import_csv(config.ROOT/'data/demo_parking.csv',self.db)
         with closing(sqlite3.connect(self.db)) as connection:
-            ids = [row[0] for row in connection.execute('SELECT parking_id FROM parking')]
-        rows=get_parking_details(ids,self.db);self.assertEqual(len(rows),80)
-        self.assertNotIn(2,[r['parking_id'] for r in rows])
+            ids = [row[0] for row in connection.execute('SELECT parking_id FROM parking ORDER BY parking_id')]
+        rows=get_parking_details(ids,self.db);self.assertEqual(len(rows),count)
+        self.assertEqual(ids, list(range(1, count + 1)))
+        self.assertEqual([r['parking_id'] for r in get_parking_details([5, 1, 5, 999], self.db)], [5, 1])
         self.assertEqual(find_parking(['834448147','18579189'],self.db)['18579189']['parking_id'],5)
     def test_migration(self):
         db=Path(self.temp.name)/'old.db'
@@ -103,10 +111,17 @@ class DatabaseTests(unittest.TestCase):
             for r in rows:r['kakao_ids']=json.dumps(r['kakao_ids']);w.writerow(r)
         with self.assertRaises(ValueError):import_csv(p,self.db)
     def test_examples(self):
-        from cli import run_example
-        for p in (config.ROOT/'data').glob('v2_*.json'):
-            if p.name=='v2_field_evidence.json':continue
-            r=run_example(p,self.db);self.assertLessEqual(r['count'],5)
-            self.assertTrue(all(not x['risk']['excluded'] for x in r['recommendations']))
+        from demo_example import build_example
+        from validation import parse_request
+
+        for rain, warning in ((0, 'none'), (60, 'none'), (105, 'none'), (120, 'none'),
+                              (135, 'none'), (0, 'advisory'), (None, 'none'), (0, 'unknown')):
+            with self.subTest(rain=rain, warning=warning):
+                result = score_candidates(**parse_request(build_example(rain, warning=warning)), db=self.db)
+                self.assertLessEqual(result['count'], 5)
+                self.assertTrue(all(not row['risk']['excluded'] for row in result['recommendations']))
+                if rain is None:
+                    self.assertEqual(result['count'], 0)
+
 
 if __name__=='__main__':unittest.main()

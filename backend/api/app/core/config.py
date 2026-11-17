@@ -1,6 +1,4 @@
 """환경변수(.env)에서 설정을 읽는다. 키는 코드에 직접 쓰지 않는다."""
-from pathlib import Path
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,16 +27,9 @@ class Settings(BaseSettings):
     use_mock_kakao: bool = False
     use_mock_routes: bool = True
 
-    # 개발용 SQLite 파일 (BE 분 DB로 교체 예정). BACKEND_PATH 가 있으면 쓰지 않는다.
-    db_path: str = "data/sample.db"
-
-    # BE 분 코드(팀 저장소의 backend 폴더)를 연결하는 설정.
-    # 기본으로 이 backend의 추천 코드와 DB_demo를 사용한다.
-    backend_path: str = str(Path(__file__).resolve().parents[3])
-    # 비우면 BE 의 backend/config.py 기본 DB(DB_demo)를 쓴다. 파일 경로를 넣으면 그 DB를 쓴다.
+    # 생략하면 이 프로젝트의 backend와 data/DB_demo.db를 사용한다.
+    backend_path: str = ""
     be_db_path: str = ""
-    # BE 함수가 받는 weather_by_grid 형태. "dict" = {(nx, ny): {...}}, "list" = [{nx, ny, weather}]
-    be_weather_format: str = "dict"
 
 
 settings = Settings()
