@@ -2,15 +2,11 @@
 
 - BE 함수는 모두 동기 함수이므로 asyncio.to_thread 로 부른다.
 - backend 폴더를 sys.path 에 올려 `from score_candidates import score_candidates` 로 가져온다.
-- 함수 인자 이름은 inspect 로 확인해 맞춘다(current / destination / limits / db).
 """
 import asyncio
-import inspect
 import sys
-from pathlib import Path
 
-from app.core.config import settings
-from app.api.deps import resolve_db_path
+from app.api.deps import resolve_backend_path, resolve_db_path
 
 
 class BackendUnavailable(Exception):
@@ -24,10 +20,7 @@ def _load():
     global _fns
     if _fns is not None:
         return _fns
-    path = Path(settings.backend_path).expanduser()
-    if not path.is_absolute():
-        path = Path(__file__).resolve().parents[2] / path
-    path = path.resolve()
+    path = resolve_backend_path()
     if not (path / "score_candidates.py").exists():
         raise BackendUnavailable(f"BACKEND_PATH 에서 score_candidates.py 를 찾지 못했습니다: {path}")
     if str(path) not in sys.path:
@@ -41,15 +34,9 @@ def _load():
     return _fns
 
 
-def _db_kwargs(fn) -> dict:
-    if "db" in inspect.signature(fn).parameters:
-        return {"db": resolve_db_path()}
-    return {}
-
-
 def _find_sync(kakao_ids: list[str]) -> dict:
     _, find_parking = _load()
-    return find_parking(kakao_ids, **_db_kwargs(find_parking))
+    return find_parking(kakao_ids, db=resolve_db_path())
 
 
 async def find_parking(kakao_ids: list[str]) -> dict[str, dict]:
@@ -61,20 +48,9 @@ async def find_parking(kakao_ids: list[str]) -> dict[str, dict]:
 
 def _score_sync(candidates, weather_rows, current, destination, limits):
     fn, _ = _load()
-    params = list(inspect.signature(fn).parameters)
-    kw = {}
-    for name in params[2:]:
-        if name == "current":
-            kw[name] = current
-        elif name == "destination":
-            kw[name] = destination
-        elif name.startswith("limit"):
-            kw[name] = limits
-    kw.update(_db_kwargs(fn))
-
     wbg = {(r["nx"], r["ny"]): r["weather"] for r in weather_rows}
-    return fn(candidates, wbg, **kw)
-
+    return fn(candidates, wbg, current=current, destination=destination,
+              limits=limits, db=resolve_db_path())
 
 
 async def score(candidates, weather_rows, current, destination, limits) -> dict:

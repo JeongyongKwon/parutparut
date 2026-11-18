@@ -2,7 +2,6 @@
 
 흐름: 카카오 PK6 탐색 → BE DB 대조(find_parking) → 요금 사전 필터 → (DB에 있는 후보만) 경로
       → 후보 격자별 기상청 호출 → score_candidates(전체 누적 후보) → 적격 3개 미만이면 후보 보충.
-BACKEND_PATH 가 설정되어 있을 때만 orchestrator.run 이 이 파이프라인을 쓴다.
 """
 import asyncio
 from types import SimpleNamespace
@@ -28,8 +27,8 @@ from app.schemas import (
 )
 
 # 시연용 호우(simulate_rain): 모든 격자에 동일한 가상 강수량
-SIM_CURRENT = 40
-SIM_FORECAST = [20, 40, 60, 70, 80, 90]
+SIM_CURRENT = 105
+SIM_FORECAST = [105, 105, 105]
 
 REASON = {  # BE excluded.reason → (단계, 사용자 문구)
     "db_unregistered": ("not_in_db", "DB에 등록되지 않은 카카오 ID입니다."),
@@ -37,6 +36,8 @@ REASON = {  # BE excluded.reason → (단계, 사용자 문구)
     "local_river_flood_map": ("risk", "해당 빈도의 지방하천 침수지도에 포함되어 제외했습니다."),
     "national_river_flood_map": ("risk", "해당 빈도의 국가하천 침수지도에 포함되어 제외했습니다."),
     "river_adjacent_warning": ("risk", "하천 인접 주차장에 호우특보가 적용되어 제외했습니다."),
+    "underground_warning": ("risk", "지하주차장에 호우특보가 적용되어 제외했습니다."),
+    "parking_tower_warning": ("risk", "주차타워 또는 독립 주차빌딩에 호우특보가 적용되어 제외했습니다."),
     "near_river_unavailable": ("risk", "하천 인접 여부를 확인하지 못해 제외했습니다."),
     "warning_unavailable": ("risk", "하천 인접 주차장의 호우특보 정보를 확인하지 못해 제외했습니다."),
     "weather_unavailable": ("risk", "판정에 필요한 현재 또는 미래 3시간 기상이 누락되어 제외했습니다."),
@@ -44,9 +45,6 @@ REASON = {  # BE excluded.reason → (단계, 사용자 문구)
     "fee_per_hour_missing": ("limit", "시간당 주차요금이 미확인입니다."),
     "driving_time_min_missing": ("route", "운전시간이 누락되었습니다."),
     "walking_distance_m_missing": ("route", "도보거리가 누락되었습니다."),
-    "very_dangerous": ("risk", "침수 위험이 매우 높아 제외했습니다."),
-    "flood_data_unavailable": ("risk", "침수 자료가 없어 위험을 확인할 수 없어 제외했습니다."),
-    "dangerous_neutral_threshold": ("policy", "중립 후보가 충분해 위험 후보는 제외했습니다."),
     "same_parking_alias": ("policy", "같은 주차장의 다른 입구가 있어 한 곳만 남겼습니다."),
     "fee_per_hour_limit": ("limit", "시간당 요금이 상한을 넘습니다."),
     "driving_time_min_limit": ("limit", "운전시간이 상한을 넘습니다."),
@@ -54,8 +52,12 @@ REASON = {  # BE excluded.reason → (단계, 사용자 문구)
 }
 
 
-def _pad6(values: list) -> list:
-    return (list(values) + [None] * 6)[:6]
+def _response_risk(risk: dict | None) -> dict | None:
+    if risk is None or "weather_metadata" not in risk:
+        return risk
+    metadata = {key: value for key, value in risk["weather_metadata"].items()
+                if key != "raw_values"}
+    return {**risk, "weather_metadata": metadata}
 
 
 async def _warning_status(client: httpx.AsyncClient, simulate: bool, warnings: list[str]) -> tuple[str, dict]:
@@ -79,7 +81,7 @@ async def _warning_status(client: httpx.AsyncClient, simulate: bool, warnings: l
 def _assumptions() -> list[str]:
     return [
         "위험 판정 임계값(시간당·누적 강수량)은 임시값이며 전문가 확인 전입니다.",
-        "침수지도 포함 여부는 주차장 대표점 기준이며, 하천 인접 여부는 일부만 확인된 데모 값입니다.",
+        "침수지도 포함 여부는 주차장 대표점을 기준으로 판단하며, 하천 인접 여부는 DB의 검토값을 사용합니다.",
         "1mm 미만은 계산용 대표값 0.5mm를 사용하고, 닫힌 범위는 평균으로 환산합니다. 그 밖의 단측 범위는 결측으로 처리합니다.",
     ]
 
@@ -106,8 +108,7 @@ async def _weather_rows(
     ordered = sorted(grids)
     results = await asyncio.gather(*(fetch_weather_grid(client, nx, ny) for nx, ny in ordered))
     for (nx, ny), w in zip(ordered, results):
-        ok = True
-        missing = w.current_mm is None or len(w.forecast_mm) < 6 or any(v is None for v in w.forecast_mm)
+        missing = w.current_mm is None or any(v is None for v in w.forecast_mm)
         if missing:
             degraded = True
             warnings.append(f"격자 {nx},{ny}: 기상 자료 누락, 필요 기상 누락 시 후보 제외")
@@ -115,17 +116,18 @@ async def _weather_rows(
             degraded = True
             warnings.append(f"격자 {nx},{ny}: " + " / ".join(w.warnings))
         rows.append({"nx": nx, "ny": ny, "weather": {
-            "current_mm_h": w.current_mm, "forecast_mm_h": _pad6(w.forecast_mm),
+            "current_mm_h": w.current_mm, "forecast_mm_h": w.forecast_mm,
             "recent_cum_mm": None, "window_h": None, "degraded": bool(w.warnings) or missing,
             "warning_level": warning_level, "warning_metadata": dict(warning_metadata or {}),
             "raw_values": w.raw_values,
-            "source": "기상청 초단기실황·초단기예보"} if ok else None})
+            "source": "기상청 초단기실황·초단기예보"}})
     return rows, degraded
 
 
-async def run_be(req, client, dest_lat, dest_lng, PipelineError):
+async def run_be(req: RecommendRequest, client: httpx.AsyncClient, dest_lat: float,
+                 dest_lng: float) -> RecommendResponse:
     """600~2000m에서 신규 시설 10곳씩 평가, 누적 적격 3곳이면 최대 5곳 반환."""
-    from collections import Counter, deque
+    from collections import Counter
     from app.core.geo import haversine_m
     limits = {key: value for key, value in {
         'fee_per_hour': req.preferences.max_fee_per_hour,
@@ -134,11 +136,10 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
     current = {'lon': req.origin.lng, 'lat': req.origin.lat}
     destination = {'lon': dest_lng, 'lat': dest_lat}
     places, rows, candidates, routes = {}, {}, {}, {}
-    seen_ids, claimed = set(), set()
-    pending = deque()
+    pending: dict[int, list[KakaoPlace]] = {}
     searched, warnings, preexcluded = [], [], {}
     weather_cache = {}
-    radius, exhausted, degraded, capped = 600, False, False, False
+    radius, exhausted, degraded, capped = cfg.INITIAL_RADIUS_M, False, False, False
     warning_level, warning_metadata = await _warning_status(client, req.simulate_rain, warnings)
     termination = None
     result = await be_backend.score([], [], current, destination, limits)
@@ -163,8 +164,7 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
                        haversine_m(dest_lat, dest_lng, p.lat, p.lng), p.kakao_id))
         fresh = []
         for p in found:
-            if p.kakao_id not in seen_ids:
-                seen_ids.add(p.kakao_id)
+            if p.kakao_id not in places:
                 places[p.kakao_id] = p
                 fresh.append(p)
         matched = await be_backend.find_parking([p.kakao_id for p in fresh])
@@ -176,9 +176,6 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
                 reject(p, 'db_unregistered')
                 continue
             rows[p.kakao_id] = row
-            if row['parking_id'] in claimed:
-                reject(p, 'same_parking_alias', row)
-                continue
             fee = row.get('fee_per_hour')
             if fee is None:
                 reject(p, 'fee_per_hour_missing', row)
@@ -186,21 +183,23 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
             if limits.get('fee_per_hour') is not None and fee > limits['fee_per_hour']:
                 reject(p, 'fee_per_hour_limit', row)
                 continue
-            claimed.add(row['parking_id'])
-            pending.append(p)
-        if radius == 2000:
+            pending.setdefault(row['parking_id'], []).append(p)
+        if radius >= cfg.MAX_RADIUS_M:
             exhausted = True
 
     await search()
     while True:
+        facilities = set()
         batch = []
-        # 이미 확보한 미처리 후보를 보존하며 시설 10곳을 보충한다.
-        while len(batch) < 10:
-            while pending and len(batch) < 10:
-                batch.append(pending.popleft())
-            if len(batch) == 10 or exhausted:
+        # 한 시설의 검색된 입구를 함께 평가하며, 순위 결정 때 시설당 한 곳을 선택한다.
+        while len(facilities) < 10:
+            while pending and len(facilities) < 10:
+                parking_id = next(iter(pending))
+                facilities.add(parking_id)
+                batch.extend(pending.pop(parking_id))
+            if len(facilities) == 10 or exhausted:
                 break
-            radius += 200
+            radius = min(radius + cfg.RADIUS_STEP_M, cfg.MAX_RADIUS_M)
             await search()
         if batch:
             lots = [SimpleNamespace(parking_id=p.kakao_id, latitude=p.lat, longitude=p.lng) for p in batch]
@@ -238,15 +237,15 @@ async def run_be(req, client, dest_lat, dest_lng, PipelineError):
     for kid, ex in sorted(merged.items()):
         code = ex['reason']
         stage, message = REASON.get(code, ('other', code))
-        if code == 'db_unregistered':
-            message = 'DB에 등록되지 않은 카카오 ID입니다.'
         excluded.append(ExcludedItem(kakao_id=kid, parking_id=rows.get(kid, {}).get('parking_id'),
             name=places[kid].name, stage=stage, reason=message, reason_code=code, reason_codes=ex.get("reason_codes",[code]),
-            lat=places[kid].lat, lng=places[kid].lng, risk=ex.get("risk")))
+            lat=places[kid].lat, lng=places[kid].lng, risk=_response_risk(ex.get("risk"))))
     recs = []
     for rank, r in enumerate(result['recommendations'], 1):
         p, route = places[r['kakao_id']], routes[r['kakao_id']]
-        recs.append(Recommendation(rank=rank, **{k:v for k,v in r.items() if k in Recommendation.model_fields},
+        fields = {k: v for k, v in r.items() if k in Recommendation.model_fields}
+        fields["risk"] = _response_risk(r["risk"])
+        recs.append(Recommendation(rank=rank, **fields,
             lat=p.lat, lng=p.lng, route_source=route.source,
             driving_source=route.driving_source, walking_source=route.walking_source))
     scored = [ScoredParking(parking_id=r.parking_id, name=r.name, score=r.score,

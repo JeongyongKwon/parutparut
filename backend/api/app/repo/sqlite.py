@@ -11,7 +11,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from app.schemas import FloodRecord, Parking
+from app.schemas import Parking
 
 PARKING_COLS = "*"
 CHUNK = 500  # SQLite 변수 개수 한도 보호
@@ -26,6 +26,8 @@ def _row_to_parking(r: sqlite3.Row) -> Parking:
     data = dict(r)
     data['kakao_ids'] = json.loads(data['kakao_ids'])
     data['kakao_id'] = next(iter(data['kakao_ids']), None)  # 이전 응답 호환용 대표 ID
+    if data['facility_type'] == 'parking_tower':
+        data['facility_type'] = 'parking_building'  # 목록·상세 API는 지상건물로 표시한다.
     return Parking(**data)
 
 
@@ -68,11 +70,6 @@ class SqliteRepo:
     def _list(self, limit: int, offset: int) -> list[Parking]:
         return self._query_parkings("ORDER BY parking_id LIMIT ? OFFSET ?", [limit, offset])
 
-    def _flood(self, ids: list[int]) -> dict[int, list[FloodRecord]]:
-        # 구형 추천 인터페이스만 유지한다. 포함값을 가짜 수심으로 변환하지 않는다.
-        # 새 목록/상세는 Parking의 빈도별 포함 필드를 직접 반환한다.
-        return {i: [] for i in ids}
-
     # ── ParkingRepo 인터페이스 ──
     async def get_by_kakao_ids(self, kakao_ids: list[str]) -> list[Parking]:
         if not kakao_ids:
@@ -87,7 +84,3 @@ class SqliteRepo:
     async def list_all(self, limit: int, offset: int) -> list[Parking]:
         return await asyncio.to_thread(self._list, limit, offset)
 
-    async def get_flood_records(self, parking_ids: list[int]) -> dict[int, list[FloodRecord]]:
-        if not parking_ids:
-            return {}
-        return await asyncio.to_thread(self._flood, parking_ids)

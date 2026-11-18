@@ -1,4 +1,4 @@
-"""5단계: 경로 값 확보 + 운전시간·도보거리 상한 필터.
+"""운전시간과 도보거리 확보 및 추정.
 
 - USE_MOCK_ROUTES=true 이면 호출 없이 직선거리 기반 추정값을 쓴다 (쿼터 절약).
 - 실제 호출이 실패한 값은 추정값으로 대신하고 source="estimate" 로 표시한다.
@@ -15,7 +15,7 @@ from app.clients.kakao_local import KakaoError
 from app.core import rules
 from app.core.config import settings
 from app.core.geo import haversine_m
-from app.schemas import Parking, Preferences
+from app.schemas import Parking
 
 CONCURRENCY = 5
 CACHE_TTL_SEC = 300
@@ -93,21 +93,3 @@ async def fetch_many(
 
     results = dict(await asyncio.gather(*(one(l) for l in lots)))
     return results, errors
-
-
-def limit_filter(
-    cands: list[tuple[Parking, object]],
-    routes: dict[int, RouteResult],
-    prefs: Preferences,
-) -> tuple[list[tuple[Parking, object]], list[tuple[Parking, str]]]:
-    """운전시간·도보거리 상한 필터. (통과, [(제외, 사유)])"""
-    within, over = [], []
-    for lot, risk in cands:
-        r = routes[lot.parking_id]
-        if prefs.max_drive_min is not None and r.drive_min > prefs.max_drive_min:
-            over.append((lot, f"운전 {r.drive_min:g}분이 상한 {prefs.max_drive_min}분을 넘습니다."))
-        elif prefs.max_walk_m is not None and r.walk_m > prefs.max_walk_m:
-            over.append((lot, f"도보 {r.walk_m:,}m가 상한 {prefs.max_walk_m:,}m를 넘습니다."))
-        else:
-            within.append((lot, risk))
-    return within, over

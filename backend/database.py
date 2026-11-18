@@ -16,10 +16,11 @@ FIELDS += list(NEW_COLUMNS)
 INTEGER_FIELDS.update(["near_river", *MAP_FIELDS])
 
 
-def connect(db=None):
+def connect(db=None, *, read_only=False):
     """선택한 기존 DB에 연결한다. 미생성 파일을 빈 DB로 자동 대체하지 않는다."""
     path = Path(config.DB if db is None else db).resolve()
-    connection = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True)
+    mode = "ro" if read_only else "rw"
+    connection = sqlite3.connect(path.as_uri() + f"?mode={mode}", uri=True)
     connection.row_factory = sqlite3.Row
     return connection
 
@@ -35,15 +36,23 @@ def init_db(db=None):
 
 def find_parking(kakao_ids, db=None):
     """카카오 문자열 ID 목록 → ID별 주차장 dict. DB 미등록은 결과에서 빠진다."""
-    with closing(connect(db)) as connection:
-        index = {}
+    requested = dict.fromkeys(kakao_ids)
+    if not requested:
+        return {}
+    found = {}
+    seen = set()
+    with closing(connect(db, read_only=True)) as connection:
         for row in connection.execute("SELECT * FROM parking"):
-            item = decode_row(row)
-            for alias in item['kakao_ids']:
-                if alias in index:
+            aliases = parse_aliases(row["kakao_ids"])
+            for alias in aliases:
+                if alias in seen:
                     raise ValueError(f"서로 다른 주차장에 중복 카카오 ID: {alias}")
-                index[alias] = item
-        return {key: index[key] for key in dict.fromkeys(kakao_ids) if key in index}
+                seen.add(alias)
+            matches = [alias for alias in aliases if alias in requested]
+            if matches:
+                item = dict(row, kakao_ids=aliases)
+                found.update(dict.fromkeys(matches, item))
+    return {key: found[key] for key in requested if key in found}
 
 
 def parse_aliases(value):
@@ -64,11 +73,21 @@ def decode_row(row):
 
 def get_parking_details(parking_ids, db=None):
     """내부 정수 ID 목록 → 상세정보 목록. 입력 순서 유지, 중복 제거, 미등록 생략."""
-    ids = list(dict.fromkeys(parking_ids))
+    ids = list(parking_ids)
     if any(type(value) is not int or value <= 0 for value in ids):
         raise ValueError("parking_id는 양수 정수")
-    with closing(connect(db)) as connection:
-        return [decode_row(row) for value in ids if (row := connection.execute("SELECT * FROM parking WHERE parking_id=?", (value,)).fetchone()) is not None]
+    ids = list(dict.fromkeys(ids))
+    if not ids:
+        return []
+    found = {}
+    with closing(connect(db, read_only=True)) as connection:
+        chunk_size = connection.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)
+        for start in range(0, len(ids), chunk_size):
+            chunk = ids[start:start + chunk_size]
+            marks = ",".join("?" for _ in chunk)
+            for row in connection.execute(f"SELECT * FROM parking WHERE parking_id IN ({marks})", chunk):
+                found[row["parking_id"]] = decode_row(row)
+    return [found[pid] for pid in ids if pid in found]
 
 
 def import_csv(path, db=None, *, replace_demo=False):
@@ -120,14 +139,14 @@ def import_csv(path, db=None, *, replace_demo=False):
                 if not rows:
                     raise ValueError('빈 CSV로 DB_demo를 교체할 수 없습니다')
                 connection.execute('DELETE FROM parking')
-            owners = {}
-            merged = {row['parking_id']: dict(row) for row in connection.execute('SELECT * FROM parking')}
-            merged.update({row['parking_id']: row for row in rows})
-            for item in merged.values():
-                for alias in parse_aliases(item['kakao_ids']):
+            aliases_by_parking = dict(connection.execute('SELECT parking_id, kakao_ids FROM parking'))
+            aliases_by_parking.update((row['parking_id'], row['kakao_ids']) for row in rows)
+            owners = set()
+            for aliases in aliases_by_parking.values():
+                for alias in parse_aliases(aliases):
                     if alias in owners:
                         raise ValueError(f'카카오 ID가 여러 주차장에 중복됨: {alias}')
-                    owners[alias] = item['parking_id']
+                    owners.add(alias)
             connection.executemany(f"INSERT INTO parking ({','.join(FIELDS)}) VALUES ({','.join('?' for _ in FIELDS)}) ON CONFLICT(parking_id) DO UPDATE SET {updates}",
                                    [[row[field] for field in FIELDS] for row in rows])
     return len(rows)

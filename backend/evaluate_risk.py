@@ -1,19 +1,25 @@
-"""지도 포함 여부 OR 및 하천변 특보 우선 제외. 외부 API 호출 없음."""
+"""호우특보 우선 제외 및 침수지도 포함 여부 판정."""
 from validation import number, validate_weather
 from risk_rules import YEARS, HOURLY_THRESHOLDS, CUMULATIVE_THRESHOLDS, MAP_YEARS
+
+WARNING_FACILITY_CODES = {
+    'underground': 'underground_warning',
+    'parking_tower': 'parking_tower_warning',
+}
 
 
 def select_scenario(rainfall, cumulative=False):
     """강수량 mm → 임시 빈도 년. 기준 미만 None."""
     number(rainfall,'rainfall')
     thresholds = CUMULATIVE_THRESHOLDS if cumulative else HOURLY_THRESHOLDS
-    return next((y for t,y in reversed(list(zip(thresholds,YEARS))) if rainfall>=t),None)
+    return next((year for threshold, year in zip(reversed(thresholds), reversed(YEARS))
+                 if rainfall >= threshold), None)
 
 
 def evaluate_risk(parking, weather):
-    """주차장 포함값/특보/현재+6시간 기상 → 제외 여부·복수 사유·지도 적용 근거.
+    """주차장 포함값/특보/현재+3시간 기상 → 제외 여부·복수 사유·지도 적용 근거.
 
-    실제 사용 창은 현재와 미래 3시간. 하천변 특보는 강수량 결측보다 우선한다.
+    실제 사용 창은 현재와 미래 3시간. 호우특보 제외는 강수량과 지도 판정보다 우선한다.
     """
     w = weather or {}
     warning = w.get('warning_level','unknown')
@@ -26,11 +32,17 @@ def evaluate_risk(parking, weather):
                       reason_codes=codes,message='추천 제외: '+', '.join(codes),skipped=list(skipped))
         return result
     near = parking.get('near_river')
+    if warning in ('advisory', 'warning'):
+        codes = ['river_adjacent_warning'] if near == 1 else []
+        facility_code = WARNING_FACILITY_CODES.get(parking.get('facility_type'))
+        if facility_code:
+            codes.append(facility_code)
+        if codes:
+            return reject(codes, ['weather', 'maps'])
     if near not in (0,1): return reject(['near_river_unavailable'],['weather','maps'])
-    if near and warning in ('advisory','warning'): return reject(['river_adjacent_warning'],['weather','maps'])
     if near and warning not in ('none',): return reject(['warning_unavailable'],['weather','maps'])
     validate_weather(weather)
-    forecast = w.get('forecast_mm_h') or [None]*6
+    forecast = w.get('forecast_mm_h') or [None]*3
     values = [w.get('current_mm_h'), *forecast[:3]]
     if any(v is None for v in values):
         result['missing_kind']='all' if all(v is None for v in values) else 'partial'

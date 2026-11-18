@@ -3,13 +3,14 @@ import argparse
 import json
 import config
 from database import init_db, import_csv
+from demo_example import build_example
 from score_candidates import score_candidates
 from validation import parse_request
 
 
 def run_example(path=None, db=None):
     """고정 JSON 후보·기상 입력과 선택 DB로 전체 추천 흐름을 실행한다."""
-    payload = json.loads((config.ROOT / "data/demo_request.json" if path is None else path).read_text(encoding="utf-8"))
+    payload = build_example() if path is None else json.loads(path.read_text(encoding="utf-8"))
     return score_candidates(**parse_request(payload), db=db)
 
 

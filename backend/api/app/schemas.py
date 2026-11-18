@@ -1,7 +1,4 @@
-"""API 요청·응답 모델 (프론트·BE와 맞출 계약).
-
-DB 스키마가 확정되기 전이므로 FloodRecord 는 모든 필드를 선택값으로 둔다.
-"""
+"""API 요청·응답 모델."""
 from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -155,18 +152,7 @@ class RecommendResponse(BaseModel):
     shortfall_reasons: list[str] = Field(default_factory=list)
 
 
-# ───────────── DB 모델 (BE 컬럼 기준, 스키마 확정 전) ─────────────
-class FloodRecord(BaseModel):
-    """침수정보 1건. 형식이 확정되지 않아 전부 선택값."""
-
-    kind: str | None = Field(None, description="침수자료 종류 (침수흔적도/도시침수지도 등)")
-    return_period_years: int | None = Field(None, description="시나리오 재현빈도(년)")
-    duration_min: int | None = Field(None, description="강우 지속시간(분)")
-    event_year: int | None = Field(None, description="발생연도")
-    depth_m: float | None = Field(None, description="침수심(m)")
-    risk_grade: str | None = Field(None, description="위험등급")
-
-
+# ───────────── DB 모델 ─────────────
 class Parking(BaseModel):
     near_river: int | None = None
     facility_type: Literal["underground", "parking_building", "outdoor_open", "outdoor_covered", "unknown"] = "unknown"

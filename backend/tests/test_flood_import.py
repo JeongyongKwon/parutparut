@@ -21,6 +21,15 @@ class MapImportTests(unittest.TestCase):
         self.assertEqual(result['value'], 1)
         self.assertEqual(result['depth_intervals'], ['0.5m 이하'])
 
+    def test_projected_map_boundary(self):
+        transformer = Transformer.from_crs(4326, 3857, always_xy=True)
+        polygon = box(*transformer.transform(127, 37), *transformer.transform(128, 38))
+        self.maps['41113', self.field] = (
+            transformer, [('N330', prep(polygon))], {'filename': 'projected.shp'})
+        self.assertEqual(evaluate_point(self.row, self.field, self.maps)['value'], 1)
+        self.row['longitude'] = 126.5
+        self.assertEqual(evaluate_point(self.row, self.field, self.maps)['value'], 0)
+
     def test_outside_and_missing(self):
         self.row['longitude'] = 126
         self.assertEqual(evaluate_point(self.row, self.field, self.maps)['value'], 0)

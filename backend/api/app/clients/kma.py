@@ -1,7 +1,7 @@
 """기상청 단기예보 API (공공데이터포털 VilageFcstInfoService_2.0).
 
 - 초단기실황 getUltraSrtNcst : 현재 1시간 강수량(RN1)
-- 초단기예보 getUltraSrtFcst : 이후 6시간 시간별 강수량(RN1)
+- 초단기예보 getUltraSrtFcst : 다음 정시부터 3시간의 시간별 강수량(RN1)을 판정에 사용
 BE 합의: 누적 강수량은 생략(recent_cum_mm=None), 범위 문자열은 평균값, 모르면 None(0 아님).
 격자(nx, ny)별로 10분 캐시한다.
 """
@@ -19,7 +19,8 @@ from app.core.geo import to_kma_grid
 BASE = "http://apis.data.go.kr/1360000/VilageFcstInfoService_2.0"
 KST = timezone(timedelta(hours=9))
 CACHE_TTL = 600
-_cache: dict[tuple[int, int], tuple[float, "Weather"]] = {}
+FORECAST_HOURS = 3
+_cache: dict[tuple[int, int], tuple[float, datetime, "Weather"]] = {}
 
 
 class KmaError(Exception):
@@ -34,7 +35,7 @@ class Weather:
     warning_metadata: dict = field(default_factory=dict)
     raw_values: dict = field(default_factory=dict)
     current_mm: float | None = None            # 현재 1시간 강수량(mm)
-    forecast_mm: list[float | None] = field(default_factory=list)  # 이후 6시간
+    forecast_mm: list[float | None] = field(default_factory=lambda: [None] * FORECAST_HOURS)
     recent_cum_mm: float | None = None         # 누적: 생략 합의 → 항상 None
     simulate_rain: bool = False
     warnings: list[str] = field(default_factory=list)
@@ -126,19 +127,21 @@ def to_spec(w: Weather) -> dict:
 
 
 def forecast_slots(rows, now):
-    """기준 시각 다음 정시부터 6시간을 맞추고 누락 시간은 None으로 보존한다."""
+    """다음 정시부터 3시간을 맞추고 누락 시간은 None으로 보존한다."""
     first = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
-    indexed = {(r['fcstDate'], r['fcstTime']): parse_rn1(r.get('fcstValue')) for r in rows}
-    return [indexed.get(((first+timedelta(hours=i)).strftime('%Y%m%d'),
-                         (first+timedelta(hours=i)).strftime('%H%M'))) for i in range(6)]
+    indexed = {(row["fcstDate"], row["fcstTime"]): row.get("fcstValue") for row in rows}
+    hours = [first + timedelta(hours=i) for i in range(FORECAST_HOURS)]
+    return [parse_rn1(indexed.get((hour.strftime("%Y%m%d"), hour.strftime("%H%M"))))
+            for hour in hours]
 
 
 async def fetch_weather_grid(client: httpx.AsyncClient, nx: int, ny: int) -> Weather:
-    hit = _cache.get((nx, ny))
-    if hit and time.monotonic() - hit[0] < CACHE_TTL:
-        return hit[1]
-
     now = datetime.now(KST)
+    current_hour = now.replace(minute=0, second=0, microsecond=0)
+    hit = _cache.get((nx, ny))
+    if hit and hit[1] == current_hour and time.monotonic() - hit[0] < CACHE_TTL:
+        return hit[2]
+
     w = Weather(nx, ny)
     try:
         d, t = _ncst_base(now)
@@ -155,10 +158,10 @@ async def fetch_weather_grid(client: httpx.AsyncClient, nx: int, ny: int) -> Wea
         w.raw_values["forecast"] = rows
         w.forecast_mm = forecast_slots(rows, now)
         if any(v is None for v in w.forecast_mm):
-            w.warnings.append("향후 6시간 예보 일부 또는 전체 누락")
+            w.warnings.append(f"향후 {FORECAST_HOURS}시간 예보 일부 또는 전체 누락")
     except KmaError as e:
         w.warnings.append(f"강수 예보를 가져오지 못했습니다: {e}")
 
-    if not w.warnings:  # 실패 결과는 캐시하지 않는다
-        _cache[(nx, ny)] = (time.monotonic(), w)
+    if w.current_mm is not None and not w.warnings:
+        _cache[(nx, ny)] = (time.monotonic(), current_hour, w)
     return w

@@ -29,10 +29,11 @@ class FacilityContractTests(unittest.TestCase):
             db=Path(tmp)/'legacy.db'
             schema=(config.ROOT/'schema.sql').read_text(encoding='utf-8')
             schema=schema.replace('    kma_nx INTEGER', "    roof_type TEXT,\n    kma_nx INTEGER")
-            schema=schema.replace("'outdoor_covered','unknown'", "'outdoor_covered','mixed','building_attached','parking_tower','unknown'")
+            schema=schema.replace("'outdoor_covered','unknown'", "'outdoor_covered','mixed','building_attached','unknown'")
             with closing(sqlite3.connect(db)) as c,c:
                 c.executescript(schema)
                 c.execute("INSERT INTO parking(parking_id,name,roof_type,facility_type,capacity,urban_flood_30y) VALUES(1,'mixed lot','mixed','mixed',81,1)")
+                c.execute("INSERT INTO parking(parking_id,name,facility_type) VALUES(3,'parking tower','parking_tower')")
                 c.execute("INSERT INTO parking(parking_id,name,roof_type,facility_type) VALUES(2,'unconfirmed','ground','building_attached')")
                 c.execute('CREATE INDEX parking_name_idx ON parking(name)')
             self.assertTrue(migrate(db, backup_dir=Path(tmp)/'backups').exists())
@@ -41,6 +42,8 @@ class FacilityContractTests(unittest.TestCase):
                 self.assertEqual(c.execute('SELECT capacity,urban_flood_30y,facility_type FROM parking WHERE parking_id=1').fetchone(),(81,1,'underground'))
                 self.assertEqual(c.execute('SELECT facility_type FROM parking WHERE parking_id=2').fetchone()[0],'unknown')
                 self.assertNotIn('roof_type',[r[1] for r in c.execute('PRAGMA table_info(parking)')])
+                self.assertEqual(c.execute('SELECT facility_type FROM parking WHERE parking_id=3').fetchone(),
+                                 ('parking_tower',))
                 self.assertTrue(c.execute("SELECT 1 FROM sqlite_master WHERE name='parking_name_idx'").fetchone())
                 with self.assertRaises(sqlite3.IntegrityError): c.execute("UPDATE parking SET facility_type='mixed'")
 
@@ -59,11 +62,11 @@ class FacilityContractTests(unittest.TestCase):
     def test_review_evidence_matches_database(self):
         review=json.loads((config.ROOT/'data/facility_capacity_review.json').read_text(encoding='utf-8'))
         with closing(sqlite3.connect(config.DB_demo)) as c:
-            selected_ids = {row[0] for row in c.execute('SELECT parking_id FROM parking')}
+            expected = {pid: (name, address, capacity, facility_type) for pid, name, address, capacity, facility_type
+                        in c.execute('SELECT parking_id,name,address,capacity,facility_type FROM parking')}
+            self.assertCountEqual([entry['parking_id'] for entry in review['parkings']], expected)
             for entry in review['parkings']:
-                if entry['parking_id'] not in selected_ids:
-                    continue
-                self.assertEqual(c.execute('SELECT capacity,facility_type FROM parking WHERE parking_id=?',(entry['parking_id'],)).fetchone(),
-                                 (entry['capacity'],entry['facility_type']))
+                self.assertEqual(expected[entry['parking_id']],
+                                 (entry['name'], entry['address'], entry['capacity'], entry['facility_type']))
                 if entry['capacity'] is not None: self.assertTrue(entry['capacity_sources'])
                 if entry['facility_type']!='unknown': self.assertTrue(entry['facility_sources'])
