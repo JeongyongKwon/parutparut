@@ -21,7 +21,7 @@ def resolve_db_path() -> Path:
     if settings.be_db_path:
         path = Path(settings.be_db_path).expanduser()
         return (path if path.is_absolute() else ROOT / path).resolve()
-    return resolve_backend_path() / "data" / "DB_demo.db"
+    return resolve_backend_path() / "data" / "DB_real.db"
 
 
 @lru_cache

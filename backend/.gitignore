@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 *.db
 !data/DB_demo.db
+!data/DB_real.db
 *.sqlite*
 *-journal
 *-wal
