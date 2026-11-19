@@ -62,7 +62,9 @@ mcp = FastMCP(
     instructions=(
         "수원시 주차장을 침수 위험을 반영해 추천한다. 결과를 전달할 때는 추천된 주차장뿐 아니라 "
         "제외된 주차장과 그 사유, 호우특보 상태, notes의 임시 가정과 disclaimer를 함께 알려준다. "
-        "'안전하다'고 단정하지 않는다."
+        "'안전하다'고 단정하지 않는다. "
+        "운전시간은 현재 위치에서 주차장까지의 시간이므로, 사용자의 현재 위치를 모르면 추측하지 말고 "
+        "먼저 현재 위치를 물어본 뒤 origin_lat, origin_lng에 넣는다."
     ),
     host=os.environ.get("MCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("MCP_PORT", "8001")),
@@ -88,8 +90,8 @@ async def recommend_parking(
     Args:
         destination_lat: 목적지 위도(WGS84)
         destination_lng: 목적지 경도(WGS84)
-        origin_lat: 현재 위치 위도. 없으면 목적지를 쓴다.
-        origin_lng: 현재 위치 경도. 없으면 목적지를 쓴다.
+        origin_lat: 현재 위치 위도. 사용자에게 현재 위치를 물어보고 넣는다. 비우면 목적지를 대신 쓰며, 이때 운전시간은 목적지 기준 값이 된다.
+        origin_lng: 현재 위치 경도. origin_lat과 함께 넣는다.
         max_fee_per_hour: 시간당 요금 상한(원)
         max_drive_min: 현재 위치→주차장 운전시간 상한(분)
         max_walk_m: 주차장→목적지 도보거리 상한(m)
@@ -111,7 +113,11 @@ async def recommend_parking(
             r.raise_for_status()
         except httpx.HTTPError as e:
             return {"error": f"추천 API 호출에 실패했습니다({type(e).__name__}).", "disclaimer": DISCLAIMER}
-    return shape_response(r.json())
+    result = shape_response(r.json())
+    if origin_lat is None or origin_lng is None:
+        result.setdefault("notes", []).append(
+            "현재 위치를 입력하지 않아 운전시간은 목적지를 기준으로 계산한 값입니다.")
+    return result
 
 
 @mcp.tool()
