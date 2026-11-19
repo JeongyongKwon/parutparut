@@ -6,7 +6,7 @@
     실행: uvicorn app.main:app --reload        → http://127.0.0.1:8000/mcp
  2) 따로 실행(로컬 테스트): API_BASE_URL의 FastAPI 서버를 HTTP로 호출한다.
     실행: python -m mcp_server.server          → http://127.0.0.1:8001/mcp
-외부 접속(ChatGPT Apps)은 HTTPS 주소가 필요하다. 배포 방법은 README_MCP.md 참고.
+외부 접속(ChatGPT Apps)은 HTTPS 주소가 필요하다. 배포 방법은 루트 README.md 참고.
 """
 import os
 
