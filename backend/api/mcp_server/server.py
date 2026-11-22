@@ -78,7 +78,7 @@ mcp = FastMCP(
 
 # ChatGPT Apps 위젯: recommend_parking 결과를 카드 UI로 보여준다(Apps SDK의 outputTemplate).
 # HTML을 고치면 URI의 버전(v1)을 올린다. ChatGPT가 위젯을 캐시하기 때문이다.
-WIDGET_URI = "ui://widget/parking-v1.html"
+WIDGET_URI = "ui://widget/parking-v2.html"
 WIDGET_HTML = (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
 
 
@@ -90,8 +90,9 @@ WIDGET_HTML = (Path(__file__).parent / "widget" / "parking.html").read_text(enco
     meta={
         "openai/widgetDescription": "추천 주차장 카드(요금·운전시간·도보거리), 호우특보 상태, 제외된 주차장과 사유를 보여준다.",
         "openai/widgetPrefersBorder": True,
-        # 외부 리소스를 불러오지 않는다. 길찾기는 openExternal로 카카오맵을 연다.
-        "openai/widgetCSP": {"connect_domains": [], "resource_domains": []},
+        # 지도(전체화면)에서만 외부 리소스를 쓴다: Leaflet(unpkg.com), OSM 타일(tile.openstreetmap.org)
+        "openai/widgetCSP": {"connect_domains": [],
+                             "resource_domains": ["https://unpkg.com", "https://tile.openstreetmap.org"]},
     },
 )
 def parking_widget() -> str:
@@ -116,6 +117,7 @@ async def recommend_parking(
     max_drive_min: int | None = None,
     max_walk_m: int | None = None,
     simulate_rain: bool = False,
+    destination_name: str | None = None,
 ) -> dict[str, Any]:
     """목적지 주변 주차장을 침수 위험을 반영해 최대 5곳 추천한다(제외된 주차장과 사유 포함).
 
@@ -128,6 +130,7 @@ async def recommend_parking(
         max_drive_min: 현재 위치→주차장 운전시간 상한(분)
         max_walk_m: 주차장→목적지 도보거리 상한(m)
         simulate_rain: 시연용. true면 호우 상황을 가정한다(실제 기상 아님).
+        destination_name: 목적지 이름(예: "화서시장"). 위젯 제목("OO 인근 주차장")에만 쓴다.
     """
     body = {
         "origin": {"lat": origin_lat if origin_lat is not None else destination_lat,
@@ -146,14 +149,20 @@ async def recommend_parking(
         except httpx.HTTPError as e:
             return {"error": f"추천 API 호출에 실패했습니다({type(e).__name__}).", "disclaimer": DISCLAIMER}
     result = shape_response(r.json())
+    # 위젯 표시용: 목적지(제목·지도 표시)와 시연용 호우 여부
+    result["destination"] = {"name": destination_name, "lat": destination_lat, "lng": destination_lng}
+    result["simulated_rain"] = simulate_rain
     if origin_lat is None or origin_lng is None:
         result.setdefault("notes", []).append(
             "현재 위치를 입력하지 않아 운전시간은 목적지를 기준으로 계산한 값입니다.")
     return result
 
 
-@mcp.tool()
-async def get_parking(parking_id: int) -> dict:
+@mcp.tool(
+    meta={"openai/widgetAccessible": True},  # 위젯의 추천 상세 화면이 callTool로 부른다
+    structured_output=True,
+)
+async def get_parking(parking_id: int) -> dict[str, Any]:
     """주차장 1곳의 기본 정보(이름, 주소, 요금, 용량, 지상/지하, 시설 형태)를 조회한다."""
     async with _api_client() as client:
         try:

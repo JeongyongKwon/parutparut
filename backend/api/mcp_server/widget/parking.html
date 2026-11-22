@@ -5,288 +5,463 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>파릇파릇 주차 추천</title>
 <!--
-  ChatGPT Apps(Apps SDK) 위젯. recommend_parking 도구 결과(window.openai.toolOutput)를 카드로 보여준다.
-  외부 파일·폰트·지도를 불러오지 않는다(위젯 CSP 설정 없이 동작하도록).
-  브라우저에서 이 파일을 바로 열면 window.openai가 없으므로 아래 SAMPLE 데이터로 미리보기를 그린다.
+  ChatGPT Apps(Apps SDK) 위젯. 기준 디자인: Figma "침수위험 주차 추천 ChatGPT App 와이어프레임"(Widget-ready v3).
+  - 인라인: 추천 카드(기본 3곳, 더보기 5곳) · 제외 · 평가하지 못함 · 참고·가정 · 고지문
+  - 지도에서 비교: 전체화면(requestDisplayMode)으로 Leaflet + OSM 지도와 목록
+  - 추천 항목 선택: get_parking 도구로 상세(주소·시설 형태·수용 대수) 조회
+  데이터는 window.openai.toolOutput(recommend_parking 결과). 브라우저에서 바로 열면 SAMPLE로 미리보기를 그린다.
+  외부 리소스는 지도에서만 쓴다(unpkg.com의 Leaflet, tile.openstreetmap.org 타일). server.py의 widgetCSP와 맞춘다.
 -->
 <style>
   :root {
+    --page: #f7f7f5;
     --bg: #ffffff;
-    --surface: #f6f8f6;
-    --border: #e3e8e3;
-    --text: #1a1f1b;
-    --muted: #5f6b62;
-    --brand: #2f9e5b;
-    --brand-weak: #e6f5ec;
-    --on-brand: #ffffff;
-    --caution: #b26a00;
-    --caution-weak: #fff4e0;
-    --danger: #c23b30;
-    --danger-weak: #fdecea;
-    --info-weak: #eef2f7;
+    --surface: #f3f4f6;
+    --border: #dde1e6;
+    --divider: #e8eaed;
+    --text: #17191c;
+    --muted: #6b7280;
+    --rank-bg: #eaf3fe;
+    --rank-fg: #1f2937;
+    --ink: #17191c;
+    --on-ink: #ffffff;
+    --ex-bg: #fdf0ef;
+    --ex-fg: #c2332b;
+    --ne-bg: #eef2f6;
+    --ne-fg: #3f4a59;
+    --wa-bg: #fbf1d9;
+    --wa-fg: #8a5a00;
+    --map-bg: #e0e8e5;
     --radius: 14px;
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #1b1b1b; --bg: #232323; --surface: #2d2e30; --border: #3a3d41; --divider: #333639;
+      --text: #ececec; --muted: #a1a7b0; --rank-bg: #24364d; --rank-fg: #dbe7f7; --ink: #ececec; --on-ink: #17191c;
+      --ex-bg: #3a2322; --ex-fg: #f28b82; --ne-bg: #2b3138; --ne-fg: #c3ccd8; --wa-bg: #3a301b; --wa-fg: #f1c46b; --map-bg: #2b3330;
+    }
+  }
   :root[data-theme="dark"] {
-    --bg: #1f1f1f;
-    --surface: #2a2b2a;
-    --border: #3a3d3a;
-    --text: #ececec;
-    --muted: #a3ada6;
-    --brand: #5cc887;
-    --brand-weak: #23382b;
-    --on-brand: #0f2417;
-    --caution: #f0b351;
-    --caution-weak: #3a2f1c;
-    --danger: #f0786d;
-    --danger-weak: #3d2422;
-    --info-weak: #2b3038;
+    --page: #1b1b1b; --bg: #232323; --surface: #2d2e30; --border: #3a3d41; --divider: #333639;
+    --text: #ececec; --muted: #a1a7b0; --rank-bg: #24364d; --rank-fg: #dbe7f7; --ink: #ececec; --on-ink: #17191c;
+    --ex-bg: #3a2322; --ex-fg: #f28b82; --ne-bg: #2b3138; --ne-fg: #c3ccd8; --wa-bg: #3a301b; --wa-fg: #f1c46b; --map-bg: #2b3330;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
     font-size: 14px;
     line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+  button { font-family: inherit; color: inherit; }
 
-  /* 상단: 제목 + 호우특보 */
-  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
-  .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--brand); display: grid; place-items: center; color: var(--on-brand); font-size: 13px; }
-  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .lv-none { background: var(--brand-weak); color: var(--brand); }
-  .lv-advisory { background: var(--caution-weak); color: var(--caution); }
-  .lv-warning { background: var(--danger-weak); color: var(--danger); }
-  .lv-unknown { background: var(--info-weak); color: var(--muted); }
+  .panel { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 
-  .summary { color: var(--muted); font-size: 13px; }
+  /* 헤더 */
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .h-title { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; word-break: keep-all; }
+  .h-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .head-right { display: flex; align-items: center; gap: 8px; flex: none; }
+  .badge { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--surface); color: var(--ne-fg); }
+  .badge.lv-advisory, .badge.lv-warning { background: var(--wa-bg); color: var(--wa-fg); }
+  .rule { font-size: 12px; color: var(--muted); }
+  .rule.box { background: var(--ne-bg); color: var(--ne-fg); padding: 8px 12px; border-radius: 10px; font-weight: 600; }
 
-  /* 추천 카드 */
-  .cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 2px; scrollbar-width: none; }
-  .cards::-webkit-scrollbar { display: none; }
-  .card {
-    flex: 0 0 min(260px, 82%);
-    scroll-snap-align: start;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px;
-    display: flex; flex-direction: column; gap: 8px;
+  /* 추천 항목 */
+  .items { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .item {
+    width: 100%; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
   }
-  .card.top { border-color: var(--brand); }
-  .card-head { display: flex; align-items: flex-start; gap: 8px; }
-  .rank { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
-  .card.top .rank { background: var(--brand); color: var(--on-brand); }
-  .name { font-weight: 700; font-size: 14px; word-break: keep-all; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .stat { background: var(--bg); border-radius: 10px; padding: 6px 8px; }
-  .stat .k { font-size: 11px; color: var(--muted); }
-  .stat .v { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-  .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--info-weak); color: var(--muted); }
-  .tag.caution { background: var(--caution-weak); color: var(--caution); }
-  .caution-text { font-size: 12px; color: var(--caution); }
-  .actions { display: flex; gap: 6px; margin-top: auto; }
-  .btn {
-    flex: 1; border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    border-radius: 10px; padding: 7px 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  .item:hover { border-color: var(--muted); }
+  .item.sel { border-color: var(--ink); }
+  .rank { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--rank-bg); color: var(--rank-fg); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .i-name { font-weight: 700; font-size: 14px; word-break: keep-all; }
+  .i-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* 줄(더보기·펼치기) */
+  .row {
+    width: 100%; border: 0; border-radius: 10px; background: var(--surface);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
   }
-  .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-  .btn:active { opacity: .8; }
+  .row.static { cursor: default; }
+  .row .act { font-size: 12px; font-weight: 600; color: var(--text); }
+  .drawer { background: var(--surface); border-radius: 10px; margin-top: -6px; padding: 0 14px 10px; font-size: 12.5px; }
+  .drawer ul { margin: 0; padding-left: 16px; }
+  .drawer li { margin: 4px 0; }
+  .drawer .more { margin-top: 6px; border: 0; background: none; padding: 0; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
 
-  /* 접히는 섹션 */
-  details { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
-  summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 13px; }
-  summary::-webkit-details-marker { display: none; }
-  summary .count { color: var(--muted); font-weight: 500; }
-  summary .chev { transition: transform .15s; color: var(--muted); }
-  details[open] summary .chev { transform: rotate(180deg); }
-  .list { margin: 0; padding: 0 12px 10px; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  .list li { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 10px; background: var(--surface); }
-  .list .n { font-weight: 600; font-size: 13px; }
-  .list .r { font-size: 12px; color: var(--muted); }
-  .list.ex .r { color: var(--danger); }
+  /* 제외 */
+  .ex { background: var(--ex-bg); color: var(--ex-fg); border-radius: 10px; padding: 10px 14px; }
+  .ex-title { font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+  .ex-title button { border: 0; background: none; color: inherit; font-weight: 600; font-size: 12px; cursor: pointer; padding: 0; }
+  .ex-reason { font-size: 12px; margin-top: 2px; }
+  .ex ul { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .ex li b { font-weight: 700; }
 
-  .notes { margin: 0; padding: 0 12px 10px 28px; color: var(--muted); font-size: 12px; }
-  .disclaimer { font-size: 11.5px; color: var(--muted); background: var(--surface); border-radius: 10px; padding: 8px 10px; }
-
-  .empty, .error { padding: 18px 12px; text-align: center; color: var(--muted); background: var(--surface); border-radius: var(--radius); }
-  .error { color: var(--danger); background: var(--danger-weak); }
-  .skeleton { height: 150px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface), var(--border), var(--surface)); background-size: 200% 100%; animation: sh 1.2s infinite; }
+  .pill { align-self: flex-start; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: 700; font-size: 13px; padding: 9px 16px; cursor: pointer; margin-top: 4px; }
+  .pill.small { padding: 7px 14px; font-size: 12px; margin: 0; }
+  .disclaimer { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .empty { background: var(--surface); border-radius: 12px; padding: 16px; font-size: 13px; color: var(--muted); }
+  .empty b { color: var(--text); display: block; margin-bottom: 4px; }
+  .error { background: var(--ex-bg); color: var(--ex-fg); border-radius: 12px; padding: 14px; font-size: 13px; }
+  .skeleton { height: 220px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface), var(--divider), var(--surface)); background-size: 200% 100%; animation: sh 1.2s infinite; }
   @keyframes sh { to { background-position: -200% 0; } }
+
+  /* 상세 */
+  .dl { background: var(--surface); border-radius: 12px; padding: 4px 14px; margin-top: 4px; }
+  .dl > div { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--divider); font-size: 13px; }
+  .dl > div:last-child { border-bottom: 0; }
+  .dl > div.full { grid-template-columns: 1fr; gap: 2px; }
+  .dl dt { color: var(--muted); font-size: 12px; }
+  .dl dd { margin: 0; }
+  .tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+
+  /* 지도 비교(전체화면) */
+  .fs { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; height: 100vh; }
+  .fs-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; }
+  .map-wrap { position: relative; border-radius: 12px; overflow: hidden; background: var(--map-bg); min-height: 320px; }
+  #map { position: absolute; inset: 0; }
+  .map-label { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 500; background: var(--bg); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.12); white-space: nowrap; }
+  .map-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; padding: 20px; text-align: center; }
+  .side { border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .side-title { font-size: 16px; font-weight: 700; }
+  .pin { width: 26px; height: 26px; border-radius: 50%; background: #3b4352; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .pin.sel { background: #111; transform: scale(1.15); }
+  .pin.x { background: #fff; color: #c2332b; border: 2px solid #c2332b; font-size: 13px; }
+  .pin.dest { background: #fff; color: #111; border: 2px solid #111; width: 14px; height: 14px; }
+  @media (max-width: 720px) {
+    .fs { height: auto; padding: 16px; }
+    .fs-body { grid-template-columns: 1fr; }
+    .map-wrap { height: 46vh; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap" id="root">
-  <div class="skeleton"></div>
-</div>
+<div id="root"><div class="panel"><div class="skeleton"></div></div></div>
 
 <script>
 (function () {
   "use strict";
 
-  // 브라우저에서 직접 열었을 때의 미리보기용 데이터(실제 응답 형식과 같다)
+  // ── 브라우저 미리보기용(실제 recommend_parking 응답 형식) ──
   var SAMPLE = {
-    status: "ok", count: 3, requested_count: 5,
+    status: "ok", count: 5, requested_count: 5,
+    destination: { name: "화서시장", lat: 37.2858, lng: 126.9964 },
+    simulated_rain: true,
     recommendations: [
-      { rank: 1, parking_id: 12, name: "수원역 공영주차장", fee_per_hour_won: 1200, driving_time_min: 9, walking_distance_m: 320, risk_grade: "neutral", caution: null, lat: 37.2656, lng: 127.0003, route_is_estimate: false },
-      { rank: 2, parking_id: 41, name: "매산로 노외주차장", fee_per_hour_won: 1000, driving_time_min: 11, walking_distance_m: 540, risk_grade: "caution", caution: "향후 3시간 강수가 예보되어 있습니다.", lat: 37.2672, lng: 127.0041, route_is_estimate: true },
-      { rank: 3, parking_id: 77, name: "팔달문 공영주차장", fee_per_hour_won: 1500, driving_time_min: 14, walking_distance_m: 690, risk_grade: "neutral", caution: null, lat: 37.2778, lng: 127.0166, route_is_estimate: false }
+      { rank: 1, parking_id: 14, name: "선경도서관 주차장", fee_per_hour_won: 1800, driving_time_min: 5.1, walking_distance_m: 1192, lat: 37.2805, lng: 127.0031, route_is_estimate: true },
+      { rank: 2, parking_id: 21, name: "역마주차장", fee_per_hour_won: 2000, driving_time_min: 5.7, walking_distance_m: 1417, lat: 37.2741, lng: 126.9990, route_is_estimate: true },
+      { rank: 3, parking_id: 33, name: "고등동공영주차장", fee_per_hour_won: 3000, driving_time_min: 4.4, walking_distance_m: 920, lat: 37.2790, lng: 127.0000, route_is_estimate: true },
+      { rank: 4, parking_id: 41, name: "이룸주차장", fee_per_hour_won: 3000, driving_time_min: 5.5, walking_distance_m: 1360, lat: 37.2925, lng: 127.0050, route_is_estimate: true },
+      { rank: 5, parking_id: 52, name: "삼성민영유료주차장", fee_per_hour_won: 3000, driving_time_min: 5.7, walking_distance_m: 1414, lat: 37.2950, lng: 126.9900, route_is_estimate: true }
     ],
     excluded: [
-      { name: "수원천 둔치주차장", reason: "하천 인접 주차장이라 호우특보 중 제외했습니다.", reason_code: "warning_near_river" },
-      { name: "세류동 지하주차장", reason: "지하 주차장이라 호우특보 중 제외했습니다.", reason_code: "warning_underground" }
+      { name: "화서시장 공영주차장", reason: "해당 빈도의 도시침수지도에 포함되어 제외했습니다.", reason_code: "flood_map_urban", lat: 37.2861, lng: 126.9958 }
     ],
-    not_evaluated: { count: 2, names: ["OO빌딩 부설주차장", "△△마트 주차장"], reasons: { db_unregistered: 2 }, note: "자료가 없어 평가하지 못한 주차장(위험 판정 아님)" },
+    not_evaluated: { count: 35, names: ["OO빌딩 부설주차장", "△△마트 주차장"], reasons: { db_unregistered: 35 }, note: "자료가 없어 평가하지 못한 주차장(위험 판정 아님)" },
     excluded_counts: {},
-    rain_warning: { level: "advisory", text: "수원 호우주의보 발효 중" },
-    notes: ["위험 판정 임계값은 임시값입니다.", "현재 위치를 입력하지 않아 운전시간은 목적지를 기준으로 계산한 값입니다."],
-    disclaimer: "이 결과는 임시 판정 규칙과 예보를 반영한 참고 정보이며, 주차장의 안전을 보증하지 않습니다. 실제 호우 시에는 기상청 특보와 현장 안내를 우선하세요."
+    rain_warning: { level: "none", text: "현재 수원 호우특보 없음" },
+    notes: [
+      "위험 판정 임계값(시간당·누적 강수량)은 임시값이며 전문가 확인 전입니다.",
+      "침수지도 포함 여부는 주차장 대표점을 기준으로 판단하며, 하천 인접 여부는 DB의 검토값을 사용합니다.",
+      "1mm 미만은 계산용 대표값 0.5mm를 사용하고, 닫힌 범위는 평균으로 환산합니다.",
+      "검색 반환 한도에 도달하여 주변 전체 후보를 확인하지 못했을 수 있습니다.",
+      "일부 경로는 위치 기반 추정값입니다."
+    ],
+    disclaimer: "이 결과는 임시 판정 규칙과 예보를 반영한 참고 정보이며, 주차장의 안전을 보증하지 않습니다. '제외'는 표시된 사유로 추천에서 뺀 주차장이고, '평가하지 못함'은 자료가 아직 없어 평가하지 못한 주차장입니다 (위험하다는 뜻이 아닙니다). 실제 호우 시에는 기상청 특보와 현장 안내를 우선하세요."
   };
+  var SAMPLE_DETAIL = { parking_id: 14, name: "선경도서관 주차장", address: "경기도 수원시 팔달구 (예시 주소)", fee_per_hour: 1800, capacity: 153, facility_type: "outdoor_open" };
 
-  var GRADE_LABEL = { neutral: null, caution: "주의", unknown: "확인 필요" };
+  // 상세 시설 유형: 지하·지상건물·야외·지붕이 있는 야외. 주차타워도 지상건물로 표시(Figma 규칙).
+  var FACILITY = { underground: "지하", parking_building: "지상건물", parking_tower: "지상건물", outdoor_open: "야외", outdoor_covered: "지붕이 있는 야외" };
+  var LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  var LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+
   var root = document.getElementById("root");
   var oa = window.openai;
+  var data = null;
+  var ui = { view: "list", showAll: false, exOpen: false, neOpen: false, notesOpen: false, notesAll: false, selected: null, detail: null, detailState: null, fullscreenFallback: false };
 
+  // ── 포맷 ──
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function fmtWon(v) { return v == null ? "-" : (v === 0 ? "무료" : v.toLocaleString("ko-KR") + "원"); }
-  function fmtMin(v) { return v == null ? "-" : Math.round(v) + "분"; }
-  function fmtM(v) {
-    if (v == null) return "-";
-    return v >= 1000 ? (v / 1000).toFixed(1) + "km" : Math.round(v) + "m";
+  function num(v) { return Number(v).toLocaleString("ko-KR"); }
+  function fee(v) { return v == null ? "요금 정보 없음" : (v === 0 ? "무료" : num(v) + "원/시간"); }
+  function minutes(v) { return v == null ? null : (Math.round(v * 10) / 10) + "분"; }
+  function meters(v) { return v == null ? null : num(Math.round(v)) + "m"; }
+  function metaLine(r) {
+    var est = r.route_is_estimate ? " 추정" : "";
+    var parts = [fee(r.fee_per_hour_won)];
+    var d = minutes(r.driving_time_min); if (d) parts.push("운전 " + d + est);
+    var w = meters(r.walking_distance_m); if (w) parts.push("도보 " + w + est);
+    return parts.join(" · ");
   }
 
+  function isFullscreen() {
+    if (oa && oa.displayMode) return oa.displayMode === "fullscreen";
+    return ui.fullscreenFallback;
+  }
   function applyTheme() {
-    var t = (oa && oa.theme) || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    var t = oa && oa.theme;
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    else document.documentElement.removeAttribute("data-theme");
   }
 
-  function card(r, i) {
-    var tags = [];
-    var g = GRADE_LABEL[r.risk_grade];
-    if (g) tags.push('<span class="tag caution">' + esc(g) + "</span>");
-    if (r.route_is_estimate) tags.push('<span class="tag">경로 추정값</span>');
-    return (
-      '<article class="card' + (i === 0 ? " top" : "") + '">' +
-        '<div class="card-head"><span class="rank">' + esc(r.rank || i + 1) + '</span><span class="name">' + esc(r.name) + "</span></div>" +
-        '<div class="stats">' +
-          '<div class="stat"><div class="k">시간당</div><div class="v">' + fmtWon(r.fee_per_hour_won) + "</div></div>" +
-          '<div class="stat"><div class="k">운전</div><div class="v">' + fmtMin(r.driving_time_min) + "</div></div>" +
-          '<div class="stat"><div class="k">도보</div><div class="v">' + fmtM(r.walking_distance_m) + "</div></div>" +
-        "</div>" +
-        (tags.length ? '<div class="tags">' + tags.join("") + "</div>" : "") +
-        (r.caution ? '<div class="caution-text">' + esc(r.caution) + "</div>" : "") +
-        '<div class="actions">' +
-          (r.lat != null && r.lng != null ? '<button class="btn primary" data-act="route" data-i="' + i + '">길찾기</button>' : "") +
-          (r.parking_id != null ? '<button class="btn" data-act="detail" data-i="' + i + '">자세히</button>' : "") +
-        "</div>" +
-      "</article>"
-    );
-  }
-
-  function section(title, count, body, open) {
-    return '<details' + (open ? " open" : "") + '><summary><span>' + esc(title) + ' <span class="count">' + count +
-      '</span></span><span class="chev">▾</span></summary>' + body + "</details>";
-  }
-
-  var current = null;
-
-  function render(data) {
-    applyTheme();
-    if (!data) { root.innerHTML = '<div class="skeleton"></div>'; return; }
-    current = data;
-    if (data.error) {
-      root.innerHTML = '<div class="error">' + esc(data.error) + "</div>" +
-        (data.disclaimer ? '<div class="disclaimer">' + esc(data.disclaimer) + "</div>" : "");
-      notifyHeight();
-      return;
+  // ── 조각 ──
+  function header(titleOverride, right, noBadge) {
+    var dest = data.destination && data.destination.name;
+    var title = titleOverride || ((dest ? dest + " 인근" : "목적지 인근") + " 주차장");
+    var subs = [];
+    if (titleOverride) { /* 상세 화면은 부제 없음 */ }
+    else if (data.simulated_rain) subs.push("시연용 호우 · 실제 기상 아님");
+    else {
+      var n = (data.recommendations || []).length;
+      if (n) subs.push("추천 " + n + "곳");
+      if ((data.recommendations || []).some(function (r) { return r.route_is_estimate; })) subs.push("거리·시간은 추정값 포함");
     }
-
     var w = data.rain_warning || { level: "unknown", text: "호우특보 상태를 확인하지 못함" };
-    var recs = data.recommendations || [];
+    var badgeText = w.level === "none" ? "호우특보 없음" : w.text;
+    return '<div class="head"><div><div class="h-title">' + esc(title) + "</div>" +
+      (subs.length ? '<div class="h-sub">' + esc(subs.join(" · ")) + "</div>" : "") + "</div>" +
+      '<div class="head-right">' + (right || "") + (noBadge ? "" : '<span class="badge lv-' + esc(w.level) + '">' + esc(badgeText) + "</span>") + "</div></div>";
+  }
+
+  function items(recs, limit) {
+    return '<div class="items">' + recs.slice(0, limit).map(function (r, i) {
+      return '<button class="item' + (ui.selected === r.parking_id ? " sel" : "") + '" data-act="detail" data-id="' + esc(r.parking_id) + '">' +
+        '<span class="rank">' + esc(r.rank || i + 1) + "</span>" +
+        '<span><div class="i-name">' + esc(r.name) + '</div><div class="i-meta">' + esc(metaLine(r)) + "</div></span></button>";
+    }).join("") + "</div>";
+  }
+
+  function moreRow(recs) {
+    if (recs.length <= 3) return "";
+    return ui.showAll
+      ? '<button class="row" data-act="toggle" data-k="showAll">접기</button>'
+      : '<button class="row" data-act="toggle" data-k="showAll">더보기 · 추천 ' + recs.length + "곳</button>";
+  }
+
+  // 제외: 1곳이면 이름과 사유를 바로, 여러 곳이면 건수와 전체 보기(서버 순서대로 이름과 reason 전문)
+  function excludedBlock() {
     var ex = data.excluded || [];
+    if (!ex.length) return "";
+    if (ex.length === 1) {
+      return '<div class="ex"><div class="ex-title"><span>제외 1곳 · ' + esc(ex[0].name) + '</span></div><div class="ex-reason">' + esc(ex[0].reason) + "</div></div>";
+    }
+    var body = ui.exOpen
+      ? "<ul>" + ex.map(function (e) { return "<li><b>" + esc(e.name) + '</b><div class="ex-reason">' + esc(e.reason) + "</div></li>"; }).join("") + "</ul>"
+      : "";
+    return '<div class="ex"><div class="ex-title"><span>제외 ' + ex.length + "곳</span>" +
+      '<button data-act="toggle" data-k="exOpen">' + (ui.exOpen ? "접기" : "전체 보기") + "</button></div>" + body + "</div>";
+  }
+
+  // 평가하지 못함: 0곳이면 펼치기 없이, 1곳 이상이면 names 목록
+  function notEvaluatedBlock() {
     var ne = data.not_evaluated || { count: 0, names: [] };
+    var c = ne.count || 0;
+    if (!c) return '<div class="row static">평가하지 못함 0곳</div>';
+    var h = '<button class="row" data-act="toggle" data-k="neOpen">평가하지 못함 ' + c + '곳<span class="act">' + (ui.neOpen ? "접기" : "펼치기") + "</span></button>";
+    if (ui.neOpen) {
+      h += '<div class="drawer"><ul>' + (ne.names || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
+        '<div style="margin-top:6px;color:var(--muted)">' + esc(ne.note || "자료가 없어 평가하지 못한 주차장입니다(위험 판정 아님).") + "</div></div>";
+    }
+    return h;
+  }
+
+  // 참고·가정: 비어 있으면 숨김. 서버 순서대로, 2개 초과면 전체 보기
+  function notesBlock() {
     var notes = data.notes || [];
-
-    var html = "";
-    html += '<div class="head"><div class="title"><span class="logo">P</span>침수 위험 반영 주차 추천</div>' +
-      '<span class="badge lv-' + esc(w.level) + '"><span class="dot"></span>' + esc(w.text) + "</span></div>";
-
-    var exCount = ex.length;
-    html += '<div class="summary">추천 ' + recs.length + "곳" + (exCount ? " · 침수 위험 등으로 제외 " + exCount + "곳" : "") +
-      (ne.count ? " · 평가하지 못함 " + ne.count + "곳" : "") + "</div>";
-
-    html += recs.length
-      ? '<div class="cards">' + recs.map(card).join("") + "</div>"
-      : '<div class="empty">조건에 맞는 추천 주차장이 없습니다.<br/>요금·거리 조건을 넓혀 보세요.</div>';
-
-    if (exCount) {
-      html += section("제외된 주차장", exCount,
-        '<ul class="list ex">' + ex.map(function (e) {
-          return '<li><span class="n">' + esc(e.name) + '</span><span class="r">' + esc(e.reason) + "</span></li>";
-        }).join("") + "</ul>", recs.length === 0);
+    if (!notes.length) return "";
+    var h = '<button class="row" data-act="toggle" data-k="notesOpen">참고·가정<span class="act">' + (ui.notesOpen ? "접기" : "펼치기") + "</span></button>";
+    if (ui.notesOpen) {
+      var shown = ui.notesAll ? notes : notes.slice(0, 2);
+      h += '<div class="drawer"><ul>' + shown.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
+        (notes.length > 2 ? '<button class="more" data-act="toggle" data-k="notesAll">' + (ui.notesAll ? "접기" : "전체 " + notes.length + "개 보기") + "</button>" : "") + "</div>";
     }
-    if (ne.count) {
-      html += section("평가하지 못한 주차장", ne.count,
-        '<ul class="list">' + (ne.names || []).map(function (n) {
-          return '<li><span class="n">' + esc(n) + "</span></li>";
-        }).join("") + '<li><span class="r">' + esc(ne.note || "자료가 없어 평가하지 못했습니다(위험 판정 아님).") + "</span></li></ul>", false);
-    }
-    if (notes.length) {
-      html += section("임시 가정·안내", notes.length,
-        '<ul class="notes">' + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>", false);
-    }
-    if (data.disclaimer) html += '<div class="disclaimer">' + esc(data.disclaimer) + "</div>";
+    return h;
+  }
 
-    root.innerHTML = html;
+  function disclaimer() { return data.disclaimer ? '<div class="disclaimer">' + esc(data.disclaimer) + "</div>" : ""; }
+
+  function emptyRecs() {
+    var counts = data.excluded_counts || {};
+    var hasEx = (data.excluded || []).length > 0;
+    return '<div class="empty"><b>조건에 맞는 추천 주차장이 없습니다.</b>' +
+      (hasEx ? "아래 제외 사유를 확인해 주세요." : "요금·운전시간·도보거리 조건을 넓혀 다시 요청해 보세요.") + "</div>";
+  }
+
+  // ── 화면 ──
+  function viewList() {
+    var recs = data.recommendations || [];
+    var h = '<div class="panel">' + header();
+    if (recs.length) {
+      h += '<div class="rule' + (data.simulated_rain ? " box" : "") + '">이번 규칙의 제외 조건에 해당하지 않음</div>';
+      h += items(recs, ui.showAll ? 5 : 3) + moreRow(recs);
+    } else {
+      h += emptyRecs();
+    }
+    h += excludedBlock() + notEvaluatedBlock() + notesBlock();
+    if (recs.length || (data.excluded || []).length) h += '<button class="pill" data-act="map">지도에서 비교</button>';
+    h += disclaimer() + "</div>";
+    return h;
+  }
+
+  function viewDetail() {
+    var r = (data.recommendations || []).filter(function (x) { return x.parking_id === ui.selected; })[0] || {};
+    var d = ui.detail || {};
+    var loading = ui.detailState === "loading";
+    function val(v) { return loading ? '<span style="color:var(--muted)">불러오는 중…</span>' : (v == null || v === "" ? "정보 없음" : esc(v)); }
+    var h = '<div class="panel">' + header("추천 주차장 상세", '<span class="tag">추천 결과</span>', true);
+    h += '<div style="margin-top:6px"><div class="h-title" style="font-size:16px">' + esc(r.name || d.name) + '</div><div class="h-sub">이번 규칙의 제외 조건에 해당하지 않음</div></div>';
+    if (ui.detailState === "error") h += '<div class="error">상세 정보를 불러오지 못했습니다.</div>';
+    h += '<dl class="dl">' +
+      '<div class="full"><dt>주소</dt><dd>' + val(d.address) + "</dd></div>" +
+      "<div><dt>시설 형태</dt><dd>" + val(d.facility_type ? (FACILITY[d.facility_type] || null) : null) + "</dd></div>" +
+      "<div><dt>수용 대수</dt><dd>" + val(d.capacity != null ? num(d.capacity) + "대" : null) + "</dd></div></dl>";
+    h += '<div class="i-meta" style="margin-top:4px">' + esc(metaLine(r)) + "</div>";
+    h += '<button class="pill" data-act="back">이전 화면으로</button>' + disclaimer() + "</div>";
+    return h;
+  }
+
+  function viewMap() {
+    var recs = data.recommendations || [];
+    var dest = data.destination && data.destination.name;
+    var sub = (dest ? dest + " 인근" : "목적지 인근") + " · " + (data.simulated_rain ? "시연용 호우 · 실제 기상 아님" : ((data.rain_warning || {}).level === "none" ? "호우특보 없음" : (data.rain_warning || {}).text || ""));
+    var w = data.rain_warning || { level: "unknown", text: "" };
+    var h = '<div class="fs"><div class="head"><div><div class="h-title">주차장 비교</div><div class="h-sub">' + esc(sub) + "</div></div>" +
+      '<div class="head-right"><button class="pill small" data-act="exitmap">이전 화면</button><span class="badge lv-' + esc(w.level) + '">' +
+      esc(w.level === "none" ? "호우특보 없음" : w.text) + "</span></div></div>";
+    h += '<div class="fs-body"><div class="map-wrap"><div id="map"></div>' +
+      '<div class="map-label">목적지 · ' + esc(dest || "입력 위치") + "</div></div>";
+    h += '<div class="side"><div><div class="side-title">추천 ' + recs.length + '곳</div><div class="h-sub">이번 규칙의 제외 조건에 해당하지 않음</div></div>';
+    h += recs.length ? items(recs, ui.showAll ? 5 : 3) + moreRow(recs) : emptyRecs();
+    h += excludedBlock() + notEvaluatedBlock() + disclaimer() + "</div></div></div>";
+    return h;
+  }
+
+  // ── 지도(Leaflet, 전체화면에서만 불러온다) ──
+  var leafletPromise = null, map = null, markers = {};
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise(function (resolve, reject) {
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = LEAFLET_CSS; document.head.appendChild(css);
+      var s = document.createElement("script"); s.src = LEAFLET_JS;
+      s.onload = function () { resolve(window.L); };
+      s.onerror = function () { leafletPromise = null; reject(new Error("leaflet")); };
+      document.head.appendChild(s);
+    });
+    return leafletPromise;
+  }
+  function drawMap() {
+    var el = document.getElementById("map");
+    if (!el) return;
+    loadLeaflet().then(function (L) {
+      if (map) { map.remove(); map = null; }
+      markers = {};
+      map = L.map(el, { zoomControl: true, attributionControl: true });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+      var pts = [];
+      function icon(cls, label) { return L.divIcon({ className: "", html: '<div class="pin ' + cls + '">' + label + "</div>", iconSize: [26, 26], iconAnchor: [13, 13] }); }
+      var d = data.destination;
+      if (d && d.lat != null) { L.marker([d.lat, d.lng], { icon: icon("dest", ""), interactive: false }).addTo(map); pts.push([d.lat, d.lng]); }
+      var recs = (data.recommendations || []).slice(0, ui.showAll ? 5 : 3);
+      recs.forEach(function (r, i) {
+        if (r.lat == null || r.lng == null) return;
+        var m = L.marker([r.lat, r.lng], { icon: icon(ui.selected === r.parking_id ? "sel" : "", r.rank || i + 1), title: r.name }).addTo(map);
+        m.on("click", function () { openDetail(r.parking_id); });
+        markers[r.parking_id] = m; pts.push([r.lat, r.lng]);
+      });
+      (data.excluded || []).forEach(function (e) {
+        if (e.lat == null || e.lng == null) return;
+        L.marker([e.lat, e.lng], { icon: icon("x", "×"), title: "제외 · " + e.name }).bindTooltip("제외 · " + e.name + "<br>" + esc(e.reason)).addTo(map);
+        pts.push([e.lat, e.lng]);
+      });
+      if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+      else if (pts.length === 1) map.setView(pts[0], 16);
+      else map.setView([37.2636, 127.0286], 13); // 수원시청 부근
+    }).catch(function () {
+      el.innerHTML = '<div class="map-fallback">지도를 불러오지 못했습니다. 오른쪽 목록으로 비교해 주세요.</div>';
+    });
+  }
+
+  // ── 렌더 ──
+  function render() {
+    applyTheme();
+    if (!data) { root.innerHTML = '<div class="panel"><div class="skeleton"></div></div>'; return; }
+    if (data.error) {
+      root.innerHTML = '<div class="panel"><div class="error">' + esc(data.error) + "</div>" + disclaimer() + "</div>";
+      return notifyHeight();
+    }
+    if (ui.view === "detail" && ui.selected != null) root.innerHTML = viewDetail();
+    else if (isFullscreen()) { root.innerHTML = viewMap(); drawMap(); }
+    else { if (map) { map.remove(); map = null; } root.innerHTML = viewList(); }
     notifyHeight();
   }
-
   function notifyHeight() {
-    if (oa && typeof oa.notifyIntrinsicHeight === "function") {
+    if (oa && typeof oa.notifyIntrinsicHeight === "function" && !isFullscreen()) {
       try { oa.notifyIntrinsicHeight(document.body.scrollHeight); } catch (e) {}
     }
   }
 
-  // 길찾기·자세히 버튼
-  root.addEventListener("click", function (ev) {
-    var b = ev.target.closest("button[data-act]");
-    if (!b || !current) return;
-    var r = (current.recommendations || [])[Number(b.getAttribute("data-i"))];
-    if (!r) return;
-    if (b.getAttribute("data-act") === "route") {
-      var href = "https://map.kakao.com/link/to/" + encodeURIComponent(r.name) + "," + r.lat + "," + r.lng;
-      if (oa && typeof oa.openExternal === "function") oa.openExternal({ href: href });
-      else window.open(href, "_blank", "noopener");
-    } else {
-      var prompt = "'" + r.name + "'(parking_id " + r.parking_id + ") 주차장 정보를 자세히 알려줘.";
-      if (oa && typeof oa.sendFollowUpMessage === "function") oa.sendFollowUpMessage({ prompt: prompt });
-      else console.log("[parutparut] follow-up:", prompt);
-    }
-  });
-
-  function readOutput() {
-    if (!oa) return SAMPLE;  // 로컬 미리보기
-    return oa.toolOutput || null;
+  // ── 동작 ──
+  function openDetail(id) {
+    ui.view = "detail"; ui.selected = id; ui.detail = null; ui.detailState = "loading";
+    render();
+    var call = oa && typeof oa.callTool === "function"
+      ? oa.callTool("get_parking", { parking_id: id })
+      : new Promise(function (res) { setTimeout(function () { res({ structuredContent: Object.assign({}, SAMPLE_DETAIL, { parking_id: id }) }); }, 300); });
+    call.then(function (res) {
+      if (ui.selected !== id) return;
+      var d = (res && (res.structuredContent || res.result || res)) || {};
+      if (d.error) { ui.detailState = "error"; ui.detail = null; }
+      else { ui.detailState = "ok"; ui.detail = d; }
+      render();
+    }).catch(function () {
+      if (ui.selected !== id) return;
+      ui.detailState = "error"; render();
+    });
   }
 
-  // ChatGPT가 toolOutput·theme 등을 갱신하면 이 이벤트가 온다
+  function setDisplay(mode) {
+    if (oa && typeof oa.requestDisplayMode === "function") {
+      Promise.resolve(oa.requestDisplayMode({ mode: mode })).then(render, render);
+    } else { ui.fullscreenFallback = mode === "fullscreen"; render(); }
+  }
+
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-act]");
+    if (!b) return;
+    var act = b.getAttribute("data-act");
+    if (act === "toggle") { var k = b.getAttribute("data-k"); ui[k] = !ui[k]; render(); }
+    else if (act === "detail") openDetail(Number(b.getAttribute("data-id")));
+    else if (act === "back") { ui.view = "list"; ui.detail = null; ui.detailState = null; render(); }
+    else if (act === "map") { ui.view = "list"; setDisplay("fullscreen"); }
+    else if (act === "exitmap") setDisplay("inline");
+  });
+
+  // ChatGPT가 toolOutput·theme·displayMode를 바꾸면 이 이벤트가 온다
   window.addEventListener("openai:set_globals", function (ev) {
     oa = window.openai;
-    var g = ev && ev.detail && ev.detail.globals;
-    if (g && "toolOutput" in g) render(g.toolOutput);
-    else render(readOutput());
+    var g = (ev && ev.detail && ev.detail.globals) || {};
+    if ("toolOutput" in g && g.toolOutput !== data) data = g.toolOutput;
+    else if (oa && oa.toolOutput && oa.toolOutput !== data) data = oa.toolOutput;
+    render();
   }, { passive: true });
 
-  render(readOutput());
+  data = oa ? (oa.toolOutput || null) : SAMPLE;
+  render();
 })();
 </script>
 </body>
