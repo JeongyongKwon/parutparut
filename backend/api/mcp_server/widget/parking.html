@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ChatGPT Apps 위젯. 디자인: Figma 와이어프레임 Widget-ready v3. 테스트: parking.test.mjs -->
 <style>
-  body { margin: 0; font: 14px/1.45 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #17191c; background: #fff; }
+  :root { --bg: #fff; --text: #17191c; --muted: #6b7280; --line: #dde1e6; --soft: #f3f4f6; --rank: #eaf3fe; --ex-bg: #fdf0ef; --ex: #c2332b; --map: #e0e8e5; }
+  [data-theme="dark"] { --bg: #212121; --text: #ececec; --muted: #a1a7b0; --line: #3a3d41; --soft: #2d2e30; --rank: #24364d; --ex-bg: #3a2322; --ex: #f28b82; --map: #2b3330; }
+  body { margin: 0; font: 14px/1.45 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--text); background: var(--bg); }
   button { font: inherit; color: inherit; cursor: pointer; }
   .panel { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
   .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .title { font-size: 17px; font-weight: 700; }
-  .sub, .meta, .disclaimer { font-size: 12px; color: #6b7280; }
-  .badge { padding: 5px 10px; border-radius: 999px; background: #f3f4f6; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid #dde1e6; border-radius: 12px; background: #fff; text-align: left; }
-  .rank { width: 26px; height: 26px; flex: none; border-radius: 50%; background: #eaf3fe; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .sub, .meta, .disclaimer { font-size: 12px; color: var(--muted); }
+  .badge { padding: 5px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-align: left; }
+  .rank { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--rank); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
   .name { font-weight: 700; }
-  .row { display: flex; justify-content: space-between; padding: 10px 14px; border: 0; border-radius: 10px; background: #f3f4f6; font-size: 13px; font-weight: 600; text-align: left; }
-  .drawer { margin: -6px 0 0; padding: 4px 14px 10px 30px; border-radius: 10px; background: #f3f4f6; font-size: 12.5px; }
-  .ex { padding: 10px 14px; border-radius: 10px; background: #fdf0ef; color: #c2332b; font-size: 12px; }
+  .row { display: flex; justify-content: space-between; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--soft); font-size: 13px; font-weight: 600; text-align: left; }
+  .drawer { margin: -6px 0 0; padding: 4px 14px 10px 30px; border-radius: 10px; background: var(--soft); font-size: 12.5px; }
+  .ex { padding: 10px 14px; border-radius: 10px; background: var(--ex-bg); color: var(--ex); font-size: 12px; }
   .ex b { font-size: 13px; }
   .ex button { border: 0; background: none; color: inherit; font-weight: 600; float: right; padding: 0; }
-  .pill { align-self: flex-start; padding: 9px 16px; border: 0; border-radius: 999px; background: #17191c; color: #fff; font-weight: 700; }
-  .box { padding: 12px 14px; border-radius: 12px; background: #f3f4f6; }
+  .pill { align-self: flex-start; padding: 9px 16px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 700; }
+  .box { padding: 12px 14px; border-radius: 12px; background: var(--soft); }
   .fs { display: grid; grid-template-columns: 1fr 360px; gap: 16px; height: 640px; }
-  #map { border-radius: 12px; background: #e0e8e5; }
+  #map { border-radius: 12px; background: var(--map); }
   .side { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
   .pin { width: 24px; height: 24px; border-radius: 50%; background: #3b4352; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
   .pin.x { background: #fff; color: #c2332b; border: 2px solid #c2332b; box-sizing: border-box; }
@@ -127,6 +129,7 @@ if (typeof document !== "undefined") {
   function data() { return (window.openai && window.openai.toolOutput) || null; }
 
   function render() {
+    if (window.openai) document.documentElement.dataset.theme = window.openai.theme;
     var d = data();
     root.innerHTML = d ? view(d, ui) : '<div class="panel">불러오는 중…</div>';
     if (d && ui.mode === "map") drawMap(d);

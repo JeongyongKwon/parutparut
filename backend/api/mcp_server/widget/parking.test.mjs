@@ -123,6 +123,11 @@ test("지도 비교: 지도 영역과 이전 화면 버튼", () => {
   assert.match(out, /이전 화면/);
 });
 
+test("다크 모드 색상이 있고, ChatGPT의 theme 값을 따른다", () => {
+  assert.match(html, /\[data-theme="dark"\]\s*\{[^}]*--bg:/);
+  assert.match(script, /dataset\.theme\s*=\s*window\.openai\.theme/);
+});
+
 test("응답 문자열은 HTML로 해석하지 않음", () => {
   const out = view(base({ recommendations: [rec(1, { name: "<b>x</b>" })] }), ui());
   assert.match(out, /&lt;b&gt;x&lt;\/b&gt;/);
