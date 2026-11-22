@@ -2,4 +2,4 @@ fastapi
 uvicorn[standard]
 httpx
 pydantic-settings
-mcp>=1.2,<2
+mcp>=1.20,<2   # tool/resource meta(ChatGPT Apps 위젯)에 필요

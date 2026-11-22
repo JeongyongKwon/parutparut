@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>파릇파릇 주차 추천</title>
+<!--
+  ChatGPT Apps(Apps SDK) 위젯. recommend_parking 도구 결과(window.openai.toolOutput)를 카드로 보여준다.
+  외부 파일·폰트·지도를 불러오지 않는다(위젯 CSP 설정 없이 동작하도록).
+  브라우저에서 이 파일을 바로 열면 window.openai가 없으므로 아래 SAMPLE 데이터로 미리보기를 그린다.
+-->
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f8f6;
+    --border: #e3e8e3;
+    --text: #1a1f1b;
+    --muted: #5f6b62;
+    --brand: #2f9e5b;
+    --brand-weak: #e6f5ec;
+    --on-brand: #ffffff;
+    --caution: #b26a00;
+    --caution-weak: #fff4e0;
+    --danger: #c23b30;
+    --danger-weak: #fdecea;
+    --info-weak: #eef2f7;
+    --radius: 14px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #1f1f1f;
+    --surface: #2a2b2a;
+    --border: #3a3d3a;
+    --text: #ececec;
+    --muted: #a3ada6;
+    --brand: #5cc887;
+    --brand-weak: #23382b;
+    --on-brand: #0f2417;
+    --caution: #f0b351;
+    --caution-weak: #3a2f1c;
+    --danger: #f0786d;
+    --danger-weak: #3d2422;
+    --info-weak: #2b3038;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .wrap { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* 상단: 제목 + 호우특보 */
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+  .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--brand); display: grid; place-items: center; color: var(--on-brand); font-size: 13px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .lv-none { background: var(--brand-weak); color: var(--brand); }
+  .lv-advisory { background: var(--caution-weak); color: var(--caution); }
+  .lv-warning { background: var(--danger-weak); color: var(--danger); }
+  .lv-unknown { background: var(--info-weak); color: var(--muted); }
+
+  .summary { color: var(--muted); font-size: 13px; }
+
+  /* 추천 카드 */
+  .cards { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 2px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card {
+    flex: 0 0 min(260px, 82%);
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card.top { border-color: var(--brand); }
+  .card-head { display: flex; align-items: flex-start; gap: 8px; }
+  .rank { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .card.top .rank { background: var(--brand); color: var(--on-brand); }
+  .name { font-weight: 700; font-size: 14px; word-break: keep-all; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .stat { background: var(--bg); border-radius: 10px; padding: 6px 8px; }
+  .stat .k { font-size: 11px; color: var(--muted); }
+  .stat .v { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--info-weak); color: var(--muted); }
+  .tag.caution { background: var(--caution-weak); color: var(--caution); }
+  .caution-text { font-size: 12px; color: var(--caution); }
+  .actions { display: flex; gap: 6px; margin-top: auto; }
+  .btn {
+    flex: 1; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: 10px; padding: 7px 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .btn:active { opacity: .8; }
+
+  /* 접히는 섹션 */
+  details { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+  summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 13px; }
+  summary::-webkit-details-marker { display: none; }
+  summary .count { color: var(--muted); font-weight: 500; }
+  summary .chev { transition: transform .15s; color: var(--muted); }
+  details[open] summary .chev { transform: rotate(180deg); }
+  .list { margin: 0; padding: 0 12px 10px; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .list li { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 10px; background: var(--surface); }
+  .list .n { font-weight: 600; font-size: 13px; }
+  .list .r { font-size: 12px; color: var(--muted); }
+  .list.ex .r { color: var(--danger); }
+
+  .notes { margin: 0; padding: 0 12px 10px 28px; color: var(--muted); font-size: 12px; }
+  .disclaimer { font-size: 11.5px; color: var(--muted); background: var(--surface); border-radius: 10px; padding: 8px 10px; }
+
+  .empty, .error { padding: 18px 12px; text-align: center; color: var(--muted); background: var(--surface); border-radius: var(--radius); }
+  .error { color: var(--danger); background: var(--danger-weak); }
+  .skeleton { height: 150px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface), var(--border), var(--surface)); background-size: 200% 100%; animation: sh 1.2s infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <div class="skeleton"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // 브라우저에서 직접 열었을 때의 미리보기용 데이터(실제 응답 형식과 같다)
+  var SAMPLE = {
+    status: "ok", count: 3, requested_count: 5,
+    recommendations: [
+      { rank: 1, parking_id: 12, name: "수원역 공영주차장", fee_per_hour_won: 1200, driving_time_min: 9, walking_distance_m: 320, risk_grade: "neutral", caution: null, lat: 37.2656, lng: 127.0003, route_is_estimate: false },
+      { rank: 2, parking_id: 41, name: "매산로 노외주차장", fee_per_hour_won: 1000, driving_time_min: 11, walking_distance_m: 540, risk_grade: "caution", caution: "향후 3시간 강수가 예보되어 있습니다.", lat: 37.2672, lng: 127.0041, route_is_estimate: true },
+      { rank: 3, parking_id: 77, name: "팔달문 공영주차장", fee_per_hour_won: 1500, driving_time_min: 14, walking_distance_m: 690, risk_grade: "neutral", caution: null, lat: 37.2778, lng: 127.0166, route_is_estimate: false }
+    ],
+    excluded: [
+      { name: "수원천 둔치주차장", reason: "하천 인접 주차장이라 호우특보 중 제외했습니다.", reason_code: "warning_near_river" },
+      { name: "세류동 지하주차장", reason: "지하 주차장이라 호우특보 중 제외했습니다.", reason_code: "warning_underground" }
+    ],
+    not_evaluated: { count: 2, names: ["OO빌딩 부설주차장", "△△마트 주차장"], reasons: { db_unregistered: 2 }, note: "자료가 없어 평가하지 못한 주차장(위험 판정 아님)" },
+    excluded_counts: {},
+    rain_warning: { level: "advisory", text: "수원 호우주의보 발효 중" },
+    notes: ["위험 판정 임계값은 임시값입니다.", "현재 위치를 입력하지 않아 운전시간은 목적지를 기준으로 계산한 값입니다."],
+    disclaimer: "이 결과는 임시 판정 규칙과 예보를 반영한 참고 정보이며, 주차장의 안전을 보증하지 않습니다. 실제 호우 시에는 기상청 특보와 현장 안내를 우선하세요."
+  };
+
+  var GRADE_LABEL = { neutral: null, caution: "주의", unknown: "확인 필요" };
+  var root = document.getElementById("root");
+  var oa = window.openai;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtWon(v) { return v == null ? "-" : (v === 0 ? "무료" : v.toLocaleString("ko-KR") + "원"); }
+  function fmtMin(v) { return v == null ? "-" : Math.round(v) + "분"; }
+  function fmtM(v) {
+    if (v == null) return "-";
+    return v >= 1000 ? (v / 1000).toFixed(1) + "km" : Math.round(v) + "m";
+  }
+
+  function applyTheme() {
+    var t = (oa && oa.theme) || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+  }
+
+  function card(r, i) {
+    var tags = [];
+    var g = GRADE_LABEL[r.risk_grade];
+    if (g) tags.push('<span class="tag caution">' + esc(g) + "</span>");
+    if (r.route_is_estimate) tags.push('<span class="tag">경로 추정값</span>');
+    return (
+      '<article class="card' + (i === 0 ? " top" : "") + '">' +
+        '<div class="card-head"><span class="rank">' + esc(r.rank || i + 1) + '</span><span class="name">' + esc(r.name) + "</span></div>" +
+        '<div class="stats">' +
+          '<div class="stat"><div class="k">시간당</div><div class="v">' + fmtWon(r.fee_per_hour_won) + "</div></div>" +
+          '<div class="stat"><div class="k">운전</div><div class="v">' + fmtMin(r.driving_time_min) + "</div></div>" +
+          '<div class="stat"><div class="k">도보</div><div class="v">' + fmtM(r.walking_distance_m) + "</div></div>" +
+        "</div>" +
+        (tags.length ? '<div class="tags">' + tags.join("") + "</div>" : "") +
+        (r.caution ? '<div class="caution-text">' + esc(r.caution) + "</div>" : "") +
+        '<div class="actions">' +
+          (r.lat != null && r.lng != null ? '<button class="btn primary" data-act="route" data-i="' + i + '">길찾기</button>' : "") +
+          (r.parking_id != null ? '<button class="btn" data-act="detail" data-i="' + i + '">자세히</button>' : "") +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function section(title, count, body, open) {
+    return '<details' + (open ? " open" : "") + '><summary><span>' + esc(title) + ' <span class="count">' + count +
+      '</span></span><span class="chev">▾</span></summary>' + body + "</details>";
+  }
+
+  var current = null;
+
+  function render(data) {
+    applyTheme();
+    if (!data) { root.innerHTML = '<div class="skeleton"></div>'; return; }
+    current = data;
+    if (data.error) {
+      root.innerHTML = '<div class="error">' + esc(data.error) + "</div>" +
+        (data.disclaimer ? '<div class="disclaimer">' + esc(data.disclaimer) + "</div>" : "");
+      notifyHeight();
+      return;
+    }
+
+    var w = data.rain_warning || { level: "unknown", text: "호우특보 상태를 확인하지 못함" };
+    var recs = data.recommendations || [];
+    var ex = data.excluded || [];
+    var ne = data.not_evaluated || { count: 0, names: [] };
+    var notes = data.notes || [];
+
+    var html = "";
+    html += '<div class="head"><div class="title"><span class="logo">P</span>침수 위험 반영 주차 추천</div>' +
+      '<span class="badge lv-' + esc(w.level) + '"><span class="dot"></span>' + esc(w.text) + "</span></div>";
+
+    var exCount = ex.length;
+    html += '<div class="summary">추천 ' + recs.length + "곳" + (exCount ? " · 침수 위험 등으로 제외 " + exCount + "곳" : "") +
+      (ne.count ? " · 평가하지 못함 " + ne.count + "곳" : "") + "</div>";
+
+    html += recs.length
+      ? '<div class="cards">' + recs.map(card).join("") + "</div>"
+      : '<div class="empty">조건에 맞는 추천 주차장이 없습니다.<br/>요금·거리 조건을 넓혀 보세요.</div>';
+
+    if (exCount) {
+      html += section("제외된 주차장", exCount,
+        '<ul class="list ex">' + ex.map(function (e) {
+          return '<li><span class="n">' + esc(e.name) + '</span><span class="r">' + esc(e.reason) + "</span></li>";
+        }).join("") + "</ul>", recs.length === 0);
+    }
+    if (ne.count) {
+      html += section("평가하지 못한 주차장", ne.count,
+        '<ul class="list">' + (ne.names || []).map(function (n) {
+          return '<li><span class="n">' + esc(n) + "</span></li>";
+        }).join("") + '<li><span class="r">' + esc(ne.note || "자료가 없어 평가하지 못했습니다(위험 판정 아님).") + "</span></li></ul>", false);
+    }
+    if (notes.length) {
+      html += section("임시 가정·안내", notes.length,
+        '<ul class="notes">' + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>", false);
+    }
+    if (data.disclaimer) html += '<div class="disclaimer">' + esc(data.disclaimer) + "</div>";
+
+    root.innerHTML = html;
+    notifyHeight();
+  }
+
+  function notifyHeight() {
+    if (oa && typeof oa.notifyIntrinsicHeight === "function") {
+      try { oa.notifyIntrinsicHeight(document.body.scrollHeight); } catch (e) {}
+    }
+  }
+
+  // 길찾기·자세히 버튼
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-act]");
+    if (!b || !current) return;
+    var r = (current.recommendations || [])[Number(b.getAttribute("data-i"))];
+    if (!r) return;
+    if (b.getAttribute("data-act") === "route") {
+      var href = "https://map.kakao.com/link/to/" + encodeURIComponent(r.name) + "," + r.lat + "," + r.lng;
+      if (oa && typeof oa.openExternal === "function") oa.openExternal({ href: href });
+      else window.open(href, "_blank", "noopener");
+    } else {
+      var prompt = "'" + r.name + "'(parking_id " + r.parking_id + ") 주차장 정보를 자세히 알려줘.";
+      if (oa && typeof oa.sendFollowUpMessage === "function") oa.sendFollowUpMessage({ prompt: prompt });
+      else console.log("[parutparut] follow-up:", prompt);
+    }
+  });
+
+  function readOutput() {
+    if (!oa) return SAMPLE;  // 로컬 미리보기
+    return oa.toolOutput || null;
+  }
+
+  // ChatGPT가 toolOutput·theme 등을 갱신하면 이 이벤트가 온다
+  window.addEventListener("openai:set_globals", function (ev) {
+    oa = window.openai;
+    var g = ev && ev.detail && ev.detail.globals;
+    if (g && "toolOutput" in g) render(g.toolOutput);
+    else render(readOutput());
+  }, { passive: true });
+
+  render(readOutput());
+})();
+</script>
+</body>
+</html>

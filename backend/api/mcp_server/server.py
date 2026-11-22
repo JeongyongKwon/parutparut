@@ -9,6 +9,8 @@
 외부 접속(ChatGPT Apps)은 HTTPS 주소가 필요하다. 배포 방법은 루트 README.md 참고.
 """
 import os
+from pathlib import Path
+from typing import Any
 
 import httpx
 from mcp.server.fastmcp import FastMCP
@@ -74,7 +76,37 @@ mcp = FastMCP(
 )
 
 
-@mcp.tool()
+# ChatGPT Apps 위젯: recommend_parking 결과를 카드 UI로 보여준다(Apps SDK의 outputTemplate).
+# HTML을 고치면 URI의 버전(v1)을 올린다. ChatGPT가 위젯을 캐시하기 때문이다.
+WIDGET_URI = "ui://widget/parking-v1.html"
+WIDGET_HTML = (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
+
+
+@mcp.resource(
+    WIDGET_URI,
+    name="parking-widget",
+    title="파릇파릇 주차 추천 카드",
+    mime_type="text/html+skybridge",
+    meta={
+        "openai/widgetDescription": "추천 주차장 카드(요금·운전시간·도보거리), 호우특보 상태, 제외된 주차장과 사유를 보여준다.",
+        "openai/widgetPrefersBorder": True,
+        # 외부 리소스를 불러오지 않는다. 길찾기는 openExternal로 카카오맵을 연다.
+        "openai/widgetCSP": {"connect_domains": [], "resource_domains": []},
+    },
+)
+def parking_widget() -> str:
+    return WIDGET_HTML
+
+
+@mcp.tool(
+    meta={
+        "openai/outputTemplate": WIDGET_URI,
+        "openai/toolInvocation/invoking": "침수 위험을 확인하며 주차장을 찾는 중…",
+        "openai/toolInvocation/invoked": "주차장 추천 완료",
+        "openai/widgetAccessible": True,
+    },
+    structured_output=True,  # 결과를 structuredContent로도 보내야 위젯(window.openai.toolOutput)이 받는다(반환 타입은 dict[str, Any])
+)
 async def recommend_parking(
     destination_lat: float,
     destination_lng: float,
@@ -84,7 +116,7 @@ async def recommend_parking(
     max_drive_min: int | None = None,
     max_walk_m: int | None = None,
     simulate_rain: bool = False,
-) -> dict:
+) -> dict[str, Any]:
     """목적지 주변 주차장을 침수 위험을 반영해 최대 5곳 추천한다(제외된 주차장과 사유 포함).
 
     Args:
