@@ -76,38 +76,22 @@ mcp = FastMCP(
 )
 
 
-# ChatGPT Apps 위젯: recommend_parking 결과를 카드 UI로 보여준다(Apps SDK의 outputTemplate).
-# HTML을 고치면 URI의 버전(v1)을 올린다. ChatGPT가 위젯을 캐시하기 때문이다.
-WIDGET_URI = "ui://widget/parking-v2.html"
-WIDGET_HTML = (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
+# ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
+WIDGET_URI = "ui://widget/parking-v1.html"
 
 
 @mcp.resource(
     WIDGET_URI,
-    name="parking-widget",
-    title="파릇파릇 주차 추천 카드",
     mime_type="text/html+skybridge",
-    meta={
-        "openai/widgetDescription": "추천 주차장 카드(요금·운전시간·도보거리), 호우특보 상태, 제외된 주차장과 사유를 보여준다.",
-        "openai/widgetPrefersBorder": True,
-        # 지도(전체화면)에서만 외부 리소스를 쓴다: Leaflet(unpkg.com), OSM 타일(tile.openstreetmap.org)
-        "openai/widgetCSP": {"connect_domains": [],
-                             "resource_domains": ["https://unpkg.com", "https://tile.openstreetmap.org"]},
-    },
+    # 지도에서 비교 화면이 Leaflet(unpkg.com)과 OSM 타일을 불러온다
+    meta={"openai/widgetCSP": {"connect_domains": [],
+                               "resource_domains": ["https://unpkg.com", "https://tile.openstreetmap.org"]}},
 )
 def parking_widget() -> str:
-    return WIDGET_HTML
+    return (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
 
 
-@mcp.tool(
-    meta={
-        "openai/outputTemplate": WIDGET_URI,
-        "openai/toolInvocation/invoking": "침수 위험을 확인하며 주차장을 찾는 중…",
-        "openai/toolInvocation/invoked": "주차장 추천 완료",
-        "openai/widgetAccessible": True,
-    },
-    structured_output=True,  # 결과를 structuredContent로도 보내야 위젯(window.openai.toolOutput)이 받는다(반환 타입은 dict[str, Any])
-)
+@mcp.tool(meta={"openai/outputTemplate": WIDGET_URI}, structured_output=True)
 async def recommend_parking(
     destination_lat: float,
     destination_lng: float,
@@ -130,7 +114,7 @@ async def recommend_parking(
         max_drive_min: 현재 위치→주차장 운전시간 상한(분)
         max_walk_m: 주차장→목적지 도보거리 상한(m)
         simulate_rain: 시연용. true면 호우 상황을 가정한다(실제 기상 아님).
-        destination_name: 목적지 이름(예: "화서시장"). 위젯 제목("OO 인근 주차장")에만 쓴다.
+        destination_name: 목적지 이름(예: 화서시장). 위젯 제목에 쓴다.
     """
     body = {
         "origin": {"lat": origin_lat if origin_lat is not None else destination_lat,
@@ -149,7 +133,6 @@ async def recommend_parking(
         except httpx.HTTPError as e:
             return {"error": f"추천 API 호출에 실패했습니다({type(e).__name__}).", "disclaimer": DISCLAIMER}
     result = shape_response(r.json())
-    # 위젯 표시용: 목적지(제목·지도 표시)와 시연용 호우 여부
     result["destination"] = {"name": destination_name, "lat": destination_lat, "lng": destination_lng}
     result["simulated_rain"] = simulate_rain
     if origin_lat is None or origin_lng is None:
@@ -158,10 +141,8 @@ async def recommend_parking(
     return result
 
 
-@mcp.tool(
-    meta={"openai/widgetAccessible": True},  # 위젯의 추천 상세 화면이 callTool로 부른다
-    structured_output=True,
-)
+# 위젯의 추천 상세 화면이 callTool로 부른다
+@mcp.tool(meta={"openai/widgetAccessible": True}, structured_output=True)
 async def get_parking(parking_id: int) -> dict[str, Any]:
     """주차장 1곳의 기본 정보(이름, 주소, 요금, 용량, 지상/지하, 시설 형태)를 조회한다."""
     async with _api_client() as client:
