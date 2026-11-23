@@ -20,6 +20,7 @@ try:  # mcp 1.10 이상
 except ImportError:  # 오래된 버전이면 호스트 검사가 없으므로 아래 설정을 쓰지 않는다
     TransportSecuritySettings = None
 
+from app.core.config import settings
 from mcp_server.shape import DISCLAIMER, shape_response
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -77,7 +78,7 @@ mcp = FastMCP(
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v1.html"
+WIDGET_URI = "ui://widget/parking-v2.html"
 
 
 @mcp.resource(
@@ -85,10 +86,11 @@ WIDGET_URI = "ui://widget/parking-v1.html"
     mime_type="text/html+skybridge",
     # 지도에서 비교 화면이 Leaflet(unpkg.com)과 OSM 타일을 불러온다
     meta={"openai/widgetCSP": {"connect_domains": [],
-                               "resource_domains": ["https://unpkg.com", "https://tile.openstreetmap.org"]}},
+                               "resource_domains": ["https://dapi.kakao.com", "https://*.daumcdn.net"]}},
 )
 def parking_widget() -> str:
-    return (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
+    html = (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
+    return html.replace("__KAKAO_JS_KEY__", settings.kakao_js_key)
 
 
 @mcp.tool(meta={"openai/outputTemplate": WIDGET_URI}, structured_output=True)

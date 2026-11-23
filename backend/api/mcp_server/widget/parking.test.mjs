@@ -123,6 +123,12 @@ test("지도 비교: 지도 영역과 이전 화면 버튼", () => {
   assert.match(out, /이전 화면/);
 });
 
+test("지도는 카카오맵 SDK, 키는 서버가 채운다", () => {
+  assert.match(script, /dapi\.kakao\.com\/v2\/maps\/sdk\.js/);
+  assert.match(script, /__KAKAO_JS_KEY__/);
+  assert.doesNotMatch(html, /leaflet|openstreetmap/i);
+});
+
 test("다크 모드 색상이 있고, ChatGPT의 theme 값을 따른다", () => {
   assert.match(html, /\[data-theme="dark"\]\s*\{[^}]*--bg:/);
   assert.match(script, /dataset\.theme\s*=\s*window\.openai\.theme/);

@@ -34,15 +34,17 @@ def run(coro_fn):
 
 
 class WidgetTests(unittest.TestCase):
-    def test_widget_resource_serves_html_file(self):
+    def test_widget_resource_serves_html_with_kakao_key(self):
         async def f(s):
             res = (await s.list_resources()).resources
             r = next(r for r in res if str(r.uri) == server.WIDGET_URI)
             body = await s.read_resource(r.uri)
-            return r.mimeType, body.contents[0].text
-        mime, text = run(f)
+            return r.mimeType, body.contents[0].text, (r.meta or {}).get("openai/widgetCSP")
+        with patch.object(server.settings, "kakao_js_key", "TESTKEY", create=True):
+            mime, text, csp = run(f)
         self.assertEqual(mime, "text/html+skybridge")
-        self.assertEqual(text, WIDGET_FILE.read_text(encoding="utf-8"))
+        self.assertEqual(text, WIDGET_FILE.read_text(encoding="utf-8").replace("__KAKAO_JS_KEY__", "TESTKEY"))
+        self.assertIn("https://dapi.kakao.com", csp["resource_domains"])
 
     def test_tools_are_linked_to_widget(self):
         async def f(s):

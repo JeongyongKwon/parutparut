@@ -39,6 +39,7 @@ uvicorn app.main:app --reload
 | 이름 | 용도 |
 |---|---|
 | `KAKAO_REST_API_KEY` | 카카오 로컬·길찾기 (서버 전용) |
+| `KAKAO_JS_KEY` | 카카오맵 JavaScript 키 (ChatGPT 위젯 지도. 브라우저에 노출되므로 카카오 콘솔에서 Web 도메인 제한) |
 | `KMA_SERVICE_KEY` | 기상청 예보·특보 (공공데이터포털 Decoding 키, 서버 전용) |
 | `USE_MOCK_KAKAO`, `USE_MOCK_ROUTES`, `USE_MOCK_KMA`, `USE_MOCK_WARNING` | 외부 API 대신 가짜 응답 사용 |
 | `WARNING_AREA_NAME` | 호우특보 조회 지역 (`수원`) |
@@ -95,7 +96,7 @@ uvicorn app.main:app --reload
 | `recommend_parking` | `destination_lat`, `destination_lng`(필수), `origin_lat`, `origin_lng`, `max_fee_per_hour`, `max_drive_min`, `max_walk_m`, `simulate_rain`, `destination_name` | 침수 위험을 반영한 추천. 추천, 제외와 사유, 평가하지 못한 주차장(`not_evaluated`), 호우특보 상태(`rain_warning`), 임시 가정(`notes`), `disclaimer`를 함께 돌려줍니다 |
 | `get_parking` | `parking_id` | 주차장 1곳의 기본 정보 |
 
-- `recommend_parking` 결과는 ChatGPT 안에서 위젯(`backend/api/mcp_server/widget/parking.html`, 리소스 `ui://widget/parking-v1.html`)으로 표시됩니다. 디자인은 Figma 와이어프레임 Widget-ready v3를 따릅니다. HTML을 고치면 `server.py`의 `WIDGET_URI` 버전을 올립니다(ChatGPT 캐시). 위젯 테스트: `node --test backend/api/mcp_server/widget/parking.test.mjs`
+- `recommend_parking` 결과는 ChatGPT 안에서 위젯(`backend/api/mcp_server/widget/parking.html`, 리소스 `ui://widget/parking-v2.html`)으로 표시됩니다. 디자인은 Figma 와이어프레임 Widget-ready v3를 따릅니다. HTML을 고치면 `server.py`의 `WIDGET_URI` 버전을 올립니다(ChatGPT 캐시). 위젯 테스트: `node --test backend/api/mcp_server/widget/parking.test.mjs`
 - 로컬 시험은 Inspector(`npx @modelcontextprotocol/inspector`)에서 Streamable HTTP, `http://127.0.0.1:8000/mcp`로 연결합니다.
 - ChatGPT에서 쓰려면 공개 HTTPS 주소가 필요합니다(배포 후). 배포한 주소의 호스트 이름을 `MCP_ALLOWED_HOSTS`에 넣어야 합니다.
 - 응답에서 "안전하다"고 단정하지 않도록 서버 지침과 `disclaimer`에 명시되어 있습니다.

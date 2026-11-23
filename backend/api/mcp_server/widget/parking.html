@@ -135,26 +135,30 @@ if (typeof document !== "undefined") {
     if (d && ui.mode === "map") drawMap(d);
   }
 
+  // 카카오맵 JavaScript 키. 서버가 리소스를 내보낼 때 채운다(server.py).
+  var KAKAO_KEY = "__KAKAO_JS_KEY__";
+
   function drawMap(d) {
-    var css = document.createElement("link");
-    css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-    document.head.appendChild(css);
+    function draw() {
+      var km = kakao.maps, pts = [];
+      (d.recommendations || []).slice(0, ui.showAll ? 5 : 3).forEach(function (r) { pts.push([r.lat, r.lng, "", r.rank]); });
+      (d.excluded || []).forEach(function (e) { pts.push([e.lat, e.lng, "x", "×"]); });
+      pts = pts.filter(function (p) { return p[0] != null && p[1] != null; });
+      if (!pts.length) return;
+      var map = new km.Map(document.getElementById("map"), { center: new km.LatLng(pts[0][0], pts[0][1]) });
+      var bounds = new km.LatLngBounds();
+      pts.forEach(function (p) {
+        var pos = new km.LatLng(p[0], p[1]);
+        new km.CustomOverlay({ map: map, position: pos, content: '<div class="pin ' + p[2] + '">' + p[3] + "</div>" });
+        bounds.extend(pos);
+      });
+      if (d.destination) bounds.extend(new km.LatLng(d.destination.lat, d.destination.lng));
+      map.setBounds(bounds);
+    }
+    if (window.kakao && kakao.maps) return kakao.maps.load(draw);
     var s = document.createElement("script");
-    s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-    s.onload = function () {
-      var map = L.map("map");
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
-      var pts = [];
-      function pin(lat, lng, cls, label) {
-        if (lat == null || lng == null) return;
-        L.marker([lat, lng], { icon: L.divIcon({ className: "", html: '<div class="pin ' + cls + '">' + label + "</div>", iconSize: [24, 24] }) }).addTo(map);
-        pts.push([lat, lng]);
-      }
-      (d.recommendations || []).slice(0, ui.showAll ? 5 : 3).forEach(function (r) { pin(r.lat, r.lng, "", r.rank); });
-      (d.excluded || []).forEach(function (e) { pin(e.lat, e.lng, "x", "×"); });
-      if (d.destination) pts.push([d.destination.lat, d.destination.lng]);
-      map.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
-    };
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=" + encodeURIComponent(KAKAO_KEY);
+    s.onload = function () { kakao.maps.load(draw); };
     document.head.appendChild(s);
   }
 
