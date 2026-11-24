@@ -14,6 +14,7 @@ from typing import Any
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 try:  # mcp 1.10 이상
     from mcp.server.transport_security import TransportSecuritySettings
@@ -93,7 +94,11 @@ def parking_widget() -> str:
     return html.replace("__KAKAO_JS_KEY__", settings.kakao_js_key)
 
 
-@mcp.tool(meta={"openai/outputTemplate": WIDGET_URI}, structured_output=True)
+# 조회만 하고 데이터를 바꾸지 않는 도구라는 표시(없으면 ChatGPT가 매번 승인 확인을 띄울 수 있다)
+_READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True)
+
+
+@mcp.tool(meta={"openai/outputTemplate": WIDGET_URI}, structured_output=True, annotations=_READ_ONLY)
 async def recommend_parking(
     destination_lat: float,
     destination_lng: float,
@@ -144,7 +149,7 @@ async def recommend_parking(
 
 
 # 위젯의 추천 상세 화면이 callTool로 부른다
-@mcp.tool(meta={"openai/widgetAccessible": True}, structured_output=True)
+@mcp.tool(meta={"openai/widgetAccessible": True}, structured_output=True, annotations=_READ_ONLY)
 async def get_parking(parking_id: int) -> dict[str, Any]:
     """주차장 1곳의 기본 정보(이름, 주소, 요금, 용량, 지상/지하, 시설 형태)를 조회한다."""
     async with _api_client() as client:
