@@ -90,10 +90,8 @@ def get_parking_details(parking_ids, db=None):
     return [found[pid] for pid in ids if pid in found]
 
 
-def import_csv(path, db=None, *, replace_demo=False):
-    """CSV를 검증한 뒤 저장한다. replace_demo는 DB_demo의 목록 전체를 동기화한다."""
-    if replace_demo and Path(config.DB if db is None else db).resolve() != config.DB_demo.resolve():
-        raise ValueError('전체 목록 교체는 DB_demo에서만 가능합니다')
+def import_csv(path, db=None):
+    """CSV를 검증한 뒤 주차장 ID 기준으로 행을 추가하거나 갱신한다."""
     with open(path, encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames != FIELDS:
@@ -135,10 +133,6 @@ def import_csv(path, db=None, *, replace_demo=False):
     with closing(connect(db)) as connection:
         with connection:
             connection.execute('BEGIN IMMEDIATE')
-            if replace_demo:
-                if not rows:
-                    raise ValueError('빈 CSV로 DB_demo를 교체할 수 없습니다')
-                connection.execute('DELETE FROM parking')
             aliases_by_parking = dict(connection.execute('SELECT parking_id, kakao_ids FROM parking'))
             aliases_by_parking.update((row['parking_id'], row['kakao_ids']) for row in rows)
             owners = set()

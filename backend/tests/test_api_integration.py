@@ -1,7 +1,5 @@
 """외부 통신 및 .env 로딩 없이 실행하는 API/DB 통합 테스트."""
 import asyncio
-import csv
-import json
 import sys
 import types
 import unittest
@@ -11,8 +9,10 @@ from datetime import datetime
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/'api'))
+from config import DB_real
+
 # 실제 Settings 생성은 .env를 읽으므로 모듈 자체를 테스트 전용 값으로 교체한다.
-settings = types.SimpleNamespace(backend_path=str(ROOT), be_db_path=str(ROOT/'data/DB_demo.db'),
+settings = types.SimpleNamespace(backend_path=str(ROOT), be_db_path=str(DB_real),
     use_mock_routes=False, use_mock_kma=False, kma_service_key='test', use_mock_kakao=False,
     kakao_rest_api_key='test', warning_area_name='수원시', use_mock_warning=True)
 module = types.ModuleType('app.core.config'); module.settings=settings
@@ -24,7 +24,7 @@ from app.pipeline import route
 from app.clients.kakao_local import KakaoPlace, KakaoError, search_pk6
 from app.clients.kma import forecast_slots, KST
 from app.clients import be_backend, kma
-from database import find_parking
+from database import get_parking_details
 
 class NoSocketLoop(asyncio.SelectorEventLoop):
     """모의 공급처 테스트 전용: 제한 환경에서 로컬 소켓도 열지 않는다."""
@@ -46,7 +46,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(self.thread_patch.stop)
 
     async def test_repo_and_details(self):
-        repo=SqliteRepo(ROOT/'data/DB_demo.db')
+        repo=SqliteRepo(DB_real)
         rows=await repo.list_all(100,0) + await repo.list_all(100,100)
         self.assertEqual(len({r.parking_id for r in rows}), len(rows))
         self.assertEqual(next(r for r in rows if r.parking_id == 2).kakao_id, "17122359")
@@ -58,20 +58,10 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('flood_depth_30y_m',detail.model_dump())
         self.assertNotIn('max_flood_depth_m',detail.model_dump())
         self.assertEqual(detail.urban_flood_30y,0)
+        self.assertEqual((await get_parking(50, repo)).facility_type, 'parking_building')
         self.assertEqual(len(await list_parkings('5,5',100,0,repo)),1)
         from fastapi import HTTPException
         with self.assertRaises(HTTPException): await get_parking(999,repo)
-        with (ROOT/'data/demo_parking.csv').open(encoding='utf-8-sig') as f:
-            for raw,row in zip(csv.DictReader(f),rows,strict=True):
-                for key,value in row.model_dump().items():
-                    if key=='kakao_id':continue
-                    if value is None:
-                        self.assertEqual(raw[key],'NULL');continue
-                    expected=raw[key]
-                    if key == "facility_type" and expected == "parking_tower":
-                        expected = "parking_building"
-                    self.assertEqual(json.loads(expected) if key=='kakao_ids' else str(value),
-                                     value if key=='kakao_ids' else str(type(value)(expected)))
 
     async def test_pipeline_batches_remaining_alias_and_counts(self):
         req=RecommendRequest(origin={'lat':37.26,'lng':127.03},destination={'lat':37.28,'lng':127.01})
@@ -107,9 +97,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_real_scoring_warning_and_three_stop(self):
         req=RecommendRequest(origin={'lat':37.26,'lng':127.03},destination={'lat':37.28,'lng':127.01})
-        data=list(find_parking(["1530033100", "1445166892", "834448147", "18188204",
-                               "14967975", "1194784629"],
-                               ROOT/'data/DB_demo.db').values())
+        data = get_parking_details([1, 3, 5, 50, 93, 17], DB_real)
         places=[KakaoPlace(kakao_id=r['kakao_ids'][0],name=r['name'],lat=r['latitude'],lng=r['longitude'],distance_m=i) for i,r in enumerate(data)]
         async def routes(client, origin, destination, lots):
             return {lot.parking_id: route.RouteResult(10, 100, "kakao", "kakao", "kakao")

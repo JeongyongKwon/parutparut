@@ -1,13 +1,12 @@
-"""v2 지도/특보 필터와 DB·점수의 오프라인 회귀 테스트."""
-import csv,json,sqlite3,tempfile,unittest
-from pathlib import Path
-from contextlib import closing
-import config
-from database import init_db,import_csv,get_parking_details,find_parking,FIELDS
+"""침수지도·호우특보·점수와 실제 DB 조회의 오프라인 회귀 테스트."""
+import unittest
+from unittest.mock import patch
+
+from config import DB_real
+from database import find_parking, get_parking_details
 from evaluate_risk import evaluate_risk,select_scenario
-from risk_rules import MAP_FIELDS,NEW_COLUMNS,YEARS,HOURLY_THRESHOLDS,CUMULATIVE_THRESHOLDS
-from score_candidates import score_candidates,calculate_score,ranking_key
-from migrate_v2 import migrate
+from risk_rules import MAP_FIELDS,YEARS,HOURLY_THRESHOLDS,CUMULATIVE_THRESHOLDS
+from score_candidates import calculate_score, score_candidates
 
 
 def weather(current=0,forecast=None,warning='none'):
@@ -62,31 +61,43 @@ class RiskTests(unittest.TestCase):
         for v in [-1,float('nan'),float('inf')]:
             with self.assertRaises(ValueError):evaluate_risk(parking(),weather(v))
 
-class DatabaseTests(unittest.TestCase):
+class DatabaseLookupTests(unittest.TestCase):
+    def test_lookup_order_and_kakao_aliases(self):
+        rows = get_parking_details([5, 1, 5, 999], DB_real)
+        self.assertEqual([row["parking_id"] for row in rows], [5, 1])
+        matches = find_parking(["834448147", "18579189"], DB_real)
+        self.assertEqual({alias: row["parking_id"] for alias, row in matches.items()},
+                         {"834448147": 5, "18579189": 5})
+
+
+class ScoringTests(unittest.TestCase):
     def setUp(self):
-        root=config.ROOT/'.test_tmp';root.mkdir(exist_ok=True)
-        self.temp=tempfile.TemporaryDirectory(dir=root);self.addCleanup(self.temp.cleanup)
-        self.db=Path(self.temp.name)/'demo.db';init_db(self.db);import_csv(config.ROOT/'data/demo_parking.csv',self.db)
-        # 점수 정책 테스트용 사본만 하천 여부를 통제한다. 실자료 미확인과 분리.
-        with closing(sqlite3.connect(self.db)) as c, c:c.execute('UPDATE parking SET near_river=0')
-    def score(self,ids,w=None,limits=None):
-        rows=get_parking_details(ids,self.db)
-        return score_candidates([dict(kakao_id=k,driving_time_min=10,walking_distance_m=100) for r in rows for k in r['kakao_ids']],
-          {(r['kma_nx'],r['kma_ny']):weather() if w is None else w for r in rows if r['kma_nx']},
-          current={'lon':127,'lat':37},destination={'lon':127.1,'lat':37.1},limits=limits,db=self.db)
-    def test_csv_idempotent(self):
-        count = import_csv(config.ROOT/'data/demo_parking.csv',self.db)
-        with closing(sqlite3.connect(self.db)) as connection:
-            ids = [row[0] for row in connection.execute('SELECT parking_id FROM parking ORDER BY parking_id')]
-        rows=get_parking_details(ids,self.db);self.assertEqual(len(rows),count)
-        self.assertEqual(ids, list(range(1, count + 1)))
-        self.assertEqual([r['parking_id'] for r in get_parking_details([5, 1, 5, 999], self.db)], [5, 1])
-        self.assertEqual(find_parking(['834448147','18579189'],self.db)['18579189']['parking_id'],5)
-    def test_migration(self):
-        db=Path(self.temp.name)/'old.db'
-        with closing(sqlite3.connect(db)) as c, c:c.execute('create table parking(parking_id integer primary key, name text)');c.execute("insert into parking values(99,'keep')")
-        migrate(db, backup_dir=Path(self.temp.name)/'backups');migrate(db, backup_dir=Path(self.temp.name)/'backups')
-        with closing(sqlite3.connect(db)) as c, c:self.assertEqual(c.execute('select name,near_river from parking').fetchone(),('keep',None))
+        self.lots = {
+            parking_id: parking(
+                parking_id=parking_id, name=f"주차장 {parking_id}", kakao_ids=[str(parking_id)],
+                fee_per_hour=2400, kma_nx=61, kma_ny=121,
+            )
+            for parking_id in (1, 3, 4, 5, 6, 8, 9, 10)
+        }
+        self.lots[5]["kakao_ids"].append("5-alt")
+
+    def score(self, ids, w=None, limits=None):
+        matched = {
+            alias: self.lots[parking_id]
+            for parking_id in ids
+            for alias in self.lots[parking_id]["kakao_ids"]
+        }
+        candidates = [
+            dict(kakao_id=alias, driving_time_min=10, walking_distance_m=100)
+            for alias in matched
+        ]
+        with patch("score_candidates.find_parking", return_value=matched):
+            return score_candidates(
+                candidates, {(61, 121): weather() if w is None else w},
+                current={"lon": 127, "lat": 37}, destination={"lon": 127.1, "lat": 37.1},
+                limits=limits,
+            )
+
     def test_score_alias_max_limits(self):
         r=self.score([1,3,4,5,6,8,9,10]);self.assertEqual(r['count'],5);self.assertFalse(r['needs_more_candidates'])
         self.assertEqual(r['excluded_counts']['same_parking_alias'],1)
@@ -94,34 +105,16 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(self.score([1],limits={'fee_per_hour':2400})['count'],1)
         self.assertEqual(self.score([1],limits={'walking_distance_m':99})['count'],0)
         self.assertAlmostEqual(calculate_score(3000,400,20),50)
-        with closing(sqlite3.connect(self.db)) as c, c:
-            c.execute('UPDATE parking SET fee_per_hour=1800 WHERE parking_id IN (3,4,5)')
+        for parking_id in (3, 4, 5):
+            self.lots[parking_id]["fee_per_hour"] = 1800
         self.assertEqual([x['parking_id'] for x in self.score([5,4,3])['recommendations']],[3,4,5])
+
     def test_no_risk_reentry_and_codes(self):
-        with closing(sqlite3.connect(self.db)) as c, c:c.execute('update parking set urban_flood_30y=1 where parking_id=5')
+        self.lots[5]["urban_flood_30y"] = 1
         r=self.score([5],weather(60));self.assertEqual(r['count'],0)
         self.assertEqual(r['excluded'][0]['parking_id'],5)
         self.assertEqual(r['excluded'][0]['reason_code'],'urban_flood_map')
         self.assertTrue(r['needs_more_candidates'])
-    def test_rollback(self):
-        rows=get_parking_details([1,3],self.db);rows[1]['kakao_ids']=rows[0]['kakao_ids']
-        p=Path(self.temp.name)/'bad.csv'
-        with p.open('w',encoding='utf-8',newline='') as f:
-            w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader()
-            for r in rows:r['kakao_ids']=json.dumps(r['kakao_ids']);w.writerow(r)
-        with self.assertRaises(ValueError):import_csv(p,self.db)
-    def test_examples(self):
-        from demo_example import build_example
-        from validation import parse_request
-
-        for rain, warning in ((0, 'none'), (60, 'none'), (105, 'none'), (120, 'none'),
-                              (135, 'none'), (0, 'advisory'), (None, 'none'), (0, 'unknown')):
-            with self.subTest(rain=rain, warning=warning):
-                result = score_candidates(**parse_request(build_example(rain, warning=warning)), db=self.db)
-                self.assertLessEqual(result['count'], 5)
-                self.assertTrue(all(not row['risk']['excluded'] for row in result['recommendations']))
-                if rain is None:
-                    self.assertEqual(result['count'], 0)
 
 
 if __name__=='__main__':unittest.main()

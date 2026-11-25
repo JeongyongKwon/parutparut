@@ -2,7 +2,7 @@
 
 파릇파릇은 현재 위치와 목적지를 받아 주변 주차장을 검색하고, 이용 조건과 침수 관련 규칙을 통과한 시설을 **최대 5곳** 추천합니다. FastAPI가 지도·경로·기상 조회를 담당하고, SQLite에 저장된 주차장 정보와 침수지도 판정값으로 제외 여부와 순위를 계산합니다.
 
-기본 데이터는 **수원 데모 주차장 132곳**입니다. 조사 대상은 36개 행정동이며, 현재 등록 시설은 34개 행정동에 분포합니다. 강수량에 따른 시나리오 선택에는 프로젝트의 임시 기준을 사용합니다.
+기본 데이터는 `data/DB_real.db`에 저장된 **수원 주차장 132곳**입니다. 조사 대상은 36개 행정동이며, 등록 시설은 그중 34개 행정동에 분포합니다. 강수량에 따른 시나리오 선택에는 프로젝트의 임시 기준을 사용합니다.
 
 - [실행 및 배포](#실행-및-배포)
 - [API 입출력](#api-입출력)
@@ -23,11 +23,10 @@ cd backend/api
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
-.venv\Scripts\python ../cli.py seed-demo
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
-기존 `.env`가 있으면 해당 파일의 설정을 사용합니다. `seed-demo`는 동봉된 CSV로 데모 DB 전체를 동기화합니다. 동봉된 최신 `DB_demo.db`를 그대로 실행할 때는 이 단계를 생략할 수 있습니다.
+기존 `.env`가 있으면 해당 파일의 설정을 사용합니다. API는 `backend/data/DB_real.db`를 기본으로 읽습니다.
 
 ### 환경변수
 
@@ -44,8 +43,8 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 | `USE_MOCK_ROUTES` | `true` | `true`이면 위치 기반 경로 추정값을 사용합니다. `false`이면 외부 경로 조회를 시도하고 실패한 항목을 추정값으로 채웁니다. |
 | `USE_MOCK_KMA` | `false` | `true`이면 실황·예보와 특보 조회를 건너뜁니다. 평시 요청에서는 기상이 결측으로 처리됩니다. |
 | `USE_MOCK_WARNING` | `false` | `true`이면 특보 조회의 응답을 `none`으로 고정합니다. 기상 연동이 켜져 있고 기상청 키가 설정된 경우에 적용됩니다. |
-| `BACKEND_PATH` | 상위 `backend` | 추천 계산 모듈의 위치입니다. `BE_DB_PATH`가 비어 있으면 이 경로 아래 `data/DB_demo.db`를 사용합니다. |
-| `BE_DB_PATH` | `BACKEND_PATH/data/DB_demo.db` | 상세·목록 조회와 추천이 함께 사용하는 SQLite 파일을 지정합니다. |
+| `BACKEND_PATH` | 상위 `backend` | 추천 계산 모듈의 위치입니다. `BE_DB_PATH`가 비어 있으면 이 경로 아래 `data/DB_real.db`를 사용합니다. |
+| `BE_DB_PATH` | `BACKEND_PATH/data/DB_real.db` | 상세·목록 조회와 추천이 함께 사용하는 SQLite 파일을 지정합니다. |
 
 ### 서버 배포
 
@@ -63,7 +62,9 @@ python3 -m venv .venv
 3. 공개 환경에서는 HTTPS와 접근 제어를 프록시나 API 게이트웨이에 설정합니다. FastAPI 라우트 자체에는 인증이 구성되어 있지 않으며, CORS는 브라우저 오리진을 제어합니다.
 4. 배포마다 `GET /health`, `GET /api/parkings/1`, 실제 목적지의 `POST /api/recommend` 순서로 확인합니다. `/health`는 프로세스와 일부 설정만 확인하므로, DB 연결은 주차장 상세에서, 외부 연동은 추천 응답의 `meta.warnings`와 경로 출처에서 확인합니다.
 
-API 접속 및 MCP 연동의 추가 설정은 [API README](api/README.md)와 [MCP README](api/README_MCP.md)를 참고하세요.
+이 저장소의 Vercel 배포 진입점은 `backend/index.py`입니다. `backend`를 배포 루트로 사용하는 구성에서는 `backend/requirements.txt`와 실제 DB 파일을 함께 포함합니다.
+
+API와 MCP 접속 경로는 [API README](api/README.md)를 참고하세요. MCP는 같은 앱의 `/mcp`에서 Streamable HTTP를 지원합니다.
 
 ## API 입출력
 
@@ -74,6 +75,7 @@ API 접속 및 MCP 연동의 추가 설정은 [API README](api/README.md)와 [MC
 | `GET /api/parkings` | `limit` 기본 20, 범위 1~100. `offset` 기본 0, 최소 0. 또는 `ids=1,9,50`. | `parking_id` 오름차순 목록입니다. `ids`를 지정하면 최대 100개 ID를 받고, 요청 순서대로 존재하는 시설만 중복 없이 반환합니다. |
 | `GET /api/parkings/{parking_id}` | 내부 주차장 ID | 주차장 1곳의 기본 정보, 시설 유형과 지도 포함값. 존재하지 않는 ID는 `404`. |
 | `POST /api/recommend` | 출발지, 목적지, 선택 조건, 시연 모드 | 추천 목록, 검색·제외 후보, 판정 근거, 기상·경로 경고 |
+| `/mcp` | Streamable HTTP | 추천 및 주차장 상세 조회 도구 |
 
 목록·상세 API는 아래 DB 필드와 `kakao_ids`의 첫 번째 원소인 `kakao_id`를 반환합니다. 배열이 비어 있으면 `kakao_id`는 `null`입니다. 상세 좌표 이름은 `latitude`와 `longitude`이고, 추천 항목은 선택한 카카오 입구의 `lat`와 `lng`를 사용합니다.
 
@@ -129,7 +131,7 @@ curl -fsS -H 'Content-Type: application/json' --data-binary @recommend_request.j
     {
       "rank": 1,
       "parking_id": 1,
-      "kakao_id": "1530033100",
+      "kakao_id": "20589054",
       "name": "화성행궁 주차장",
       "fee_per_hour": 2400,
       "driving_time_min": 10.3,
@@ -170,19 +172,23 @@ curl -fsS -H 'Content-Type: application/json' --data-binary @recommend_request.j
 ## 추천 및 침수 판정
 
 ```mermaid
-flowchart LR
-    A["현재 위치와 목적지"] --> B["후보 검색과 DB 대조"]
-    B --> C["요금과 경로 조건"]
-    C --> D["특보와 침수지도 판정"]
-    D --> E["시설별 점수 순위"]
+flowchart TD
+    A["목적지 확정과 호우특보 조회"] --> B["카카오 검색 · DB 대조 · 요금 필터"]
+    B --> C{"시설 10곳 확보 또는 검색 종료?"}
+    C -->|"아니오"| D["반경 200m 확대"]
+    D --> B
+    C -->|"예"| E["후보가 있으면 경로·기상 조회와 누적 평가"]
+    E --> F{"적격 3곳 이상 또는 추가 후보 없음?"}
+    F -->|"예"| G["시설별 최대 5곳 반환"]
+    F -->|"아니오"| C
 ```
 
 ### 후보 검색과 점수
 
-1. 카카오 주차장 카테고리 `PK6`를 목적지 반경 **600m**에서 검색합니다. 카카오 장소 ID를 DB의 `kakao_ids`에 대조하고, 미등록·요금 결측·요금 상한 초과 후보를 경로 조회 전에 제외합니다.
+1. 목적지 좌표를 확정한 뒤 호우특보 상태를 확인합니다. 카카오 주차장 카테고리 `PK6`를 목적지 반경 **600m**에서 검색합니다. 카카오 장소 ID를 DB의 `kakao_ids`에 대조하고, 미등록·요금 결측·요금 상한 초과 후보를 경로 조회 전에 제외합니다.
 2. 후보를 시설 기준 최대 10곳씩 모아 검색된 입구별 운전시간과 도보거리를 조회합니다. 배치가 부족하면 반경을 **200m**씩 최대 **2,000m**까지 확대합니다. 이미 확보한 미평가 후보가 있으면 먼저 사용합니다. 누적 적격 시설이 **3곳 이상**이면 탐색을 마치고, 그중 최대 **5곳**을 반환합니다. 특정 반경의 검색 응답이 45건 이상이면 검색 한도에 도달했을 가능성을 경고합니다.
 3. 실제 경로 조회가 꺼져 있거나 해당 항목의 조회가 실패하면 직선거리를 바탕으로 추정합니다. 도보는 직선거리 × 1.3이고, 운전은 직선거리 × 1.4를 25 km/h로 환산한 뒤 2분을 더합니다. `driving_source`와 `walking_source`는 각각 `kakao` 또는 `estimate`를 반환합니다. 둘 중 하나라도 추정값이면 `route_source`는 `estimate`입니다.
-4. 요금·경로 조건과 침수 판정을 통과한 입구마다 아래 점수를 계산합니다. 같은 시설에서 적격 입구가 여러 개면 점수가 가장 높은 입구를 사용합니다. 전체 순위는 점수 내림차순이며 동점이면 요금, 도보거리, 운전시간, 내부 ID 오름차순을 적용합니다. 같은 시설에서 완전히 동점인 입구는 카카오 ID 문자열 오름차순으로 정합니다.
+4. 경로 조회 뒤 후보 격자별 기상을 확보합니다. 누적 후보에 운전시간·도보거리 상한과 침수 관련 제외 조건을 적용한 뒤, 통과한 입구마다 아래 점수를 계산합니다. 같은 시설에서 적격 입구가 여러 개면 점수가 가장 높은 입구를 사용합니다. 전체 순위는 점수 내림차순이며 동점이면 요금, 도보거리, 운전시간, 내부 ID 오름차순을 적용합니다. 같은 시설에서 완전히 동점인 입구는 카카오 ID 문자열 오름차순으로 정합니다.
 
 ```text
 P = 시간당 요금(원), W = 도보거리(m), D = 운전시간(분)
@@ -242,13 +248,13 @@ score = (100 / 63.9) × (
 
 ## 주차장 DB
 
-SQLite의 `parking` 테이블은 **시설 한 곳당 한 행, 25개 컬럼**으로 구성됩니다. 같은 시설의 여러 카카오 장소 ID는 `kakao_ids` 배열에 저장합니다. CSV를 가져올 때는 UTF-8과 고정된 헤더 순서를 사용합니다. 결측을 허용하는 컬럼은 CSV에서 빈칸이나 `NULL`로, HTTP JSON에서는 `null`로 나타냅니다. [SQLite 스키마](schema.sql) · [입력 CSV](data/demo_parking.csv) · [데모 DB](data/DB_demo.db)
+SQLite의 `parking` 테이블은 **시설 한 곳당 한 행, 25개 컬럼**으로 구성됩니다. 같은 시설의 여러 카카오 장소 ID는 `kakao_ids` 배열에 저장합니다. `real_parking.csv`는 사람이 데이터를 열람할 수 있도록 둔 참고 파일입니다. CLI로 CSV를 가져올 때는 UTF-8과 고정된 헤더 순서를 사용합니다. 결측을 허용하는 컬럼은 CSV에서 빈칸이나 `NULL`로, HTTP JSON에서는 `null`로 나타냅니다. [SQLite 스키마](schema.sql) · [참고 CSV](data/real_parking.csv) · [실제 DB](data/DB_real.db)
 
 ### 식별·위치·운영 컬럼
 
 | 컬럼 | SQLite 타입 | 값과 해석 |
 | --- | --- | --- |
-| `parking_id` | `INTEGER PRIMARY KEY` | 양의 내부 시설 ID. 현재 데모는 1~132를 사용합니다. |
+| `parking_id` | `INTEGER PRIMARY KEY` | 양의 내부 시설 ID. 현재 DB는 1~132를 사용합니다. |
 | `kakao_ids` | `TEXT NOT NULL` | 카카오 장소 ID를 문자열로 담은 JSON 배열. 기본값 `[]`는 확인된 ID가 없음을 뜻합니다. CSV 가져오기에서 행 안과 시설 간의 중복 ID를 검사합니다. |
 | `name` | `TEXT NOT NULL` | DB에 등록한 시설명. 빈 이름은 허용하지 않습니다. |
 | `address` | `TEXT` | 등록 주소. `NULL`은 미확인입니다. |
@@ -258,7 +264,7 @@ SQLite의 `parking` 테이블은 **시설 한 곳당 한 행, 25개 컬럼**으�
 | `capacity` | `INTEGER` | 등록·공개된 총 주차면 수. `NULL`은 미확인입니다. 조회 시각에 관계없이 같은 값을 반환합니다. |
 | `kma_nx` | `INTEGER` | 대표점에 대응하는 기상청 격자 X, 양의 정수. |
 | `kma_ny` | `INTEGER` | 대표점에 대응하는 기상청 격자 Y, 양의 정수. |
-| `near_river` | `INTEGER` | `1`은 하천 인접으로 검토된 시설, `0`은 데모 DB에서 인접으로 표시하지 않은 시설, `NULL`은 판단 자료가 없는 시설입니다. |
+| `near_river` | `INTEGER` | `1`은 하천 인접으로 검토된 시설, `0`은 인접으로 표시하지 않은 시설, `NULL`은 판단 자료가 없는 시설입니다. |
 | `facility_type` | `TEXT NOT NULL` | 주차공간의 구조 분류. 확인 전 기본값은 `unknown`입니다. |
 
 좌표와 기상 격자는 각각 두 값을 함께 저장하거나 둘 다 `NULL`로 둡니다. 요금은 추가 요율을 시간당 금액으로 환산한 값입니다. 최초 무료시간·기본요금 등은 대조표에서 확인할 수 있습니다. 개방 시간이 지정된 무료 시설의 `0`은 해당 개방 시간 기준이며, 추천은 그 시간대의 운영 여부를 확인하는 절차 없이 저장된 요금으로 계산합니다. [조사 및 요금 근거](data/FINAL_DB_REVIEW.md)
@@ -266,7 +272,7 @@ SQLite의 `parking` 테이블은 **시설 한 곳당 한 행, 25개 컬럼**으�
 | `facility_type` 값 | DB에서의 의미 |
 | --- | --- |
 | `underground` | 지하 주차공간이 확인된 시설. |
-| `parking_tower` | 주차타워 또는 주차 전용 독립 다층 건물. 현재 데모 10곳. 목록·상세 API에서는 호환용 값 `parking_building`으로 반환합니다. |
+| `parking_tower` | 주차타워 또는 주차 전용 독립 다층 건물. 현재 DB에 10곳이 등록돼 있습니다. 목록·상세 API에서는 호환용 값 `parking_building`으로 반환합니다. |
 | `parking_building` | 일반 지상건물에 부설된 주차공간. |
 | `outdoor_open` | 지붕 없는 야외 주차공간. |
 | `outdoor_covered` | 지붕 있는 야외 주차공간. |
@@ -295,12 +301,12 @@ SQLite의 `parking` 테이블은 **시설 한 곳당 한 행, 25개 컬럼**으�
 | `national_river_flood_500y` | 국가하천 홍수위험 | 500년 |
 
 - **`1`**은 주차장 대표점이 해당 빈도의 침수 도형 내부 또는 경계에 포함됨을 뜻합니다.
-- **`0`**은 적용한 범위 가정에서 대표점이 도형에 포함되지 않았거나, 해당 구의 국가하천 지도를 0으로 처리한 데모 가정을 뜻합니다. 장안구·팔달구·영통구의 국가하천 100·200·500년 값에는 이 가정이 적용됐습니다.
+- **`0`**은 적용한 범위 가정에서 대표점이 도형에 포함되지 않았거나, 해당 구의 국가하천 지도를 0으로 처리한 프로젝트 가정을 뜻합니다. 장안구·팔달구·영통구의 국가하천 100·200·500년 값에는 이 가정이 적용됐습니다.
 - **`NULL`**은 대표점·지도 자료 미확보 등으로 값을 확인할 수 없음을 뜻합니다. 추천 시 해당 판정값이 필요한 경우 `flood_map_unavailable`로 제외합니다.
 
-침수 관련 DB 값은 **지도상 대표점 포함 여부**입니다. 침수심 코드와 임시 구간의 대응 근거는 별도 근거 파일에 보존합니다. [필드별 근거](data/v2_field_evidence.json) · [공간 자료 목록](data/map_manifest.json)
+침수 관련 DB 값은 **지도상 대표점 포함 여부**입니다. 분석에 사용한 원본 지도 압축파일은 `backend/지도/`에 있습니다.
 
-### 데모 데이터 현황
+### 등록 데이터 현황
 
 | 구 | 등록 주차장 | 등록 행정동 |
 | --- | ---: | ---: |
@@ -317,11 +323,10 @@ SQLite의 `parking` 테이블은 **시설 한 곳당 한 행, 25개 컬럼**으�
 코어 계산은 `backend`에서 외부 API 키 없이 실행할 수 있습니다.
 
 ```bash
-python cli.py example
 python cli.py example --input my_request.json
 ```
 
-기본 예제는 데모 CSV를 바탕으로 후보와 기상 격자를 구성합니다. 사용자 정의 JSON의 좌표 키는 `lon`·`lat`이며, 후보 경로와 격자별 기상을 직접 제공합니다. 다음 예제는 화성행궁 주차장 하나를 평가합니다.
+입력 JSON의 좌표 키는 `lon`·`lat`이며, 후보 경로와 격자별 기상을 직접 제공합니다. 다음 예제는 `DB_real.db`의 화성행궁 주차장 하나를 평가합니다.
 
 ```json
 {
@@ -333,7 +338,7 @@ python cli.py example --input my_request.json
     "walking_distance_m": 1200
   },
   "candidates": [
-    { "kakao_id": "1530033100", "driving_time_min": 10.3, "walking_distance_m": 426 }
+    { "kakao_id": "20589054", "driving_time_min": 10.3, "walking_distance_m": 426 }
   ],
   "weather_by_grid": [
     {
@@ -349,20 +354,17 @@ python cli.py example --input my_request.json
 
 | 명령 | 실행 시 효과 |
 | --- | --- |
-| `python cli.py seed-demo` | 데모 DB를 준비하고 CSV의 전체 시설 목록으로 동기화합니다. 필요한 경우 구 스키마를 백업하고 이관합니다. |
 | `python cli.py init-real` | `data/DB_real.db`가 없으면 생성합니다. 신규 DB에 테이블을 준비하는 명령입니다. |
-| `python cli.py import-csv my_parking.csv` | `config.py`의 `DB`가 지정하는 파일에 CSV 행을 `parking_id` 기준으로 추가하거나 갱신합니다. 기본 대상은 데모 DB입니다. 사용자 정의 DB로 가져오려면 CLI 설정의 `DB` 경로를 지정합니다. |
-| `python import_flood_maps.py` | 데모 DB 좌표를 SHP 43종과 대조합니다. 기본 입력은 `지도/` 아래 원본 ZIP이며, 분석에 필요한 파일은 임시 폴더에 풉니다. `data/private/flood_maps/extracted/`에 기존 해제본이 있으면 그 파일을 사용합니다. 필수 지도가 빠져 있으면 중단하며, 판정 후 데모 DB·CSV·필드 근거·지도 목록을 갱신합니다. |
+| `python cli.py import-csv my_parking.csv` | CSV 행을 `DB_real.db`에 `parking_id` 기준으로 추가하거나 갱신합니다. |
 
-서버의 `BE_DB_PATH`는 HTTP 요청이 읽는 파일을 바꿉니다. CSV 가져오기 대상인 CLI의 `config.py`와 별도로 설정합니다. 이관이나 시설 ID가 바뀐 데이터를 배포할 때는 코드·CSV·DB를 같은 버전으로 맞춥니다.
+서버의 `BE_DB_PATH`는 HTTP 요청이 읽는 파일을 바꿉니다. CLI는 `config.py`의 `DB_real` 경로를 사용합니다.
 
-`seed-demo`는 CSV 동기화 전에 `migrate_v2.py`와 `migrate_v4.py`를 순서대로 호출합니다. v2는 구형 DB에 빠진 하천 인접·시설 유형·침수지도 컬럼을 추가합니다. v4는 기존 행을 현재 스키마로 옮기면서 `roof_type`과 구형 침수심 컬럼을 제거하고 시설 유형 제약을 갱신합니다. 각 단계는 이관이 필요할 때 변경 전 DB를 `backups/`에 백업합니다. 현재 스키마의 DB로 API를 실행하는 경우 별도 이관 명령은 필요하지 않습니다.
+### 테스트
 
-테스트는 API 의존성과 GIS 패키지를 설치한 환경에서 `backend` 기준으로 실행합니다.
+테스트는 `backend` 기준으로 실행합니다. 실제 시설 조회에는 `DB_real.db`를 읽기 전용으로 사용하고, 조건을 바꿔 가며 평가하는 단위 테스트는 메모리의 후보 데이터를 사용합니다. API 통합 테스트는 카카오·기상청 응답을 모의 처리합니다.
 
 ```bash
 python -m pip install -r api/requirements.txt
-python -m pip install pyshp pyproj "Shapely>=2.1,<3"
 python -m unittest discover -s tests -v
 ```
 
@@ -372,4 +374,3 @@ python -m unittest discover -s tests -v
 | `score_candidates.py` | 후보 제한, DB 매칭, 동일 시설 입구 통합, 점수 정렬 |
 | `evaluate_risk.py` · `risk_rules.py` | 호우특보 필터, 강수 임계값, 침수지도 사용과 판정 근거 |
 | `database.py` · `schema.sql` | SQLite 연결과 조회, CSV 검증·적재, 저장 제약 |
-| `import_flood_maps.py` · `data/map_manifest.json` | 대표점 공간 분석과 사용한 지도 자료 기록 |

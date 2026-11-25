@@ -9,6 +9,8 @@ class Settings(BaseSettings):
 
     # 카카오 REST API 키 (서버에서만 사용, 프론트에 노출 금지)
     kakao_rest_api_key: str = ""
+    # 카카오맵 JavaScript 키 (ChatGPT 위젯 지도용. 브라우저에 노출되므로 카카오 콘솔에서 도메인을 제한한다)
+    kakao_js_key: str = ""
 
     # 프론트(Next.js) 개발 서버 주소. 배포 후 Vercel 주소를 여기에 추가한다.
     cors_origins: list[str] = ["http://localhost:3000"]

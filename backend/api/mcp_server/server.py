@@ -9,15 +9,19 @@
 외부 접속(ChatGPT Apps)은 HTTPS 주소가 필요하다. 배포 방법은 루트 README.md 참고.
 """
 import os
+from pathlib import Path
+from typing import Any
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 try:  # mcp 1.10 이상
     from mcp.server.transport_security import TransportSecuritySettings
 except ImportError:  # 오래된 버전이면 호스트 검사가 없으므로 아래 설정을 쓰지 않는다
     TransportSecuritySettings = None
 
+from app.core.config import settings
 from mcp_server.shape import DISCLAIMER, shape_response
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -60,9 +64,12 @@ if TransportSecuritySettings is not None:
 mcp = FastMCP(
     "parutparut-parking",
     instructions=(
-        "수원시 주차장을 침수 위험을 반영해 추천한다. 결과를 전달할 때는 추천된 주차장뿐 아니라 "
-        "제외된 주차장과 그 사유, 호우특보 상태, notes의 임시 가정과 disclaimer를 함께 알려준다. "
+        "수원시 주차장을 침수 위험을 반영해 추천한다. 결과를 전달할 때는 추천된 주차장, "
+        "침수 위험 판정으로 제외된 주차장과 그 사유, 호우특보 상태, notes의 임시 가정과 disclaimer를 함께 알려준다. "
         "'안전하다'고 단정하지 않는다. "
+        "neutral 같은 내부 등급 값이나 영어 필드 이름은 말하지 않는다. "
+        "DB에 없어 평가하지 못한 주차장은 개수만 말하고 이름을 나열하지 않으며, 위험하다는 뜻이 아니라고 덧붙인다. "
+        "그 이유를 검색 한도 때문이라는 식으로 추측해서 말하지 않는다. "
         "운전시간은 현재 위치에서 주차장까지의 시간이므로, 사용자의 현재 위치를 모르면 추측하지 말고 "
         "먼저 현재 위치를 물어본 뒤 origin_lat, origin_lng에 넣는다."
     ),
@@ -74,7 +81,27 @@ mcp = FastMCP(
 )
 
 
-@mcp.tool()
+# ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
+WIDGET_URI = "ui://widget/parking-v3.html"
+
+
+@mcp.resource(
+    WIDGET_URI,
+    mime_type="text/html+skybridge",
+    # 지도에서 비교 화면이 Leaflet(unpkg.com)과 OSM 타일을 불러온다
+    meta={"openai/widgetCSP": {"connect_domains": [],
+                               "resource_domains": ["https://dapi.kakao.com", "https://*.daumcdn.net"]}},
+)
+def parking_widget() -> str:
+    html = (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
+    return html.replace("__KAKAO_JS_KEY__", settings.kakao_js_key)
+
+
+# 조회만 하고 데이터를 바꾸지 않는 도구라는 표시(없으면 ChatGPT가 매번 승인 확인을 띄울 수 있다)
+_READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True)
+
+
+@mcp.tool(meta={"openai/outputTemplate": WIDGET_URI}, structured_output=True, annotations=_READ_ONLY)
 async def recommend_parking(
     destination_lat: float,
     destination_lng: float,
@@ -84,7 +111,8 @@ async def recommend_parking(
     max_drive_min: int | None = None,
     max_walk_m: int | None = None,
     simulate_rain: bool = False,
-) -> dict:
+    destination_name: str | None = None,
+) -> dict[str, Any]:
     """목적지 주변 주차장을 침수 위험을 반영해 최대 5곳 추천한다(제외된 주차장과 사유 포함).
 
     Args:
@@ -96,6 +124,7 @@ async def recommend_parking(
         max_drive_min: 현재 위치→주차장 운전시간 상한(분)
         max_walk_m: 주차장→목적지 도보거리 상한(m)
         simulate_rain: 시연용. true면 호우 상황을 가정한다(실제 기상 아님).
+        destination_name: 목적지 이름(예: 화서시장). 위젯 제목에 쓴다.
     """
     body = {
         "origin": {"lat": origin_lat if origin_lat is not None else destination_lat,
@@ -114,14 +143,17 @@ async def recommend_parking(
         except httpx.HTTPError as e:
             return {"error": f"추천 API 호출에 실패했습니다({type(e).__name__}).", "disclaimer": DISCLAIMER}
     result = shape_response(r.json())
+    result["destination"] = {"name": destination_name, "lat": destination_lat, "lng": destination_lng}
+    result["simulated_rain"] = simulate_rain
     if origin_lat is None or origin_lng is None:
         result.setdefault("notes", []).append(
             "현재 위치를 입력하지 않아 운전시간은 목적지를 기준으로 계산한 값입니다.")
     return result
 
 
-@mcp.tool()
-async def get_parking(parking_id: int) -> dict:
+# 위젯의 추천 상세 화면이 callTool로 부른다
+@mcp.tool(meta={"openai/widgetAccessible": True}, structured_output=True, annotations=_READ_ONLY)
+async def get_parking(parking_id: int) -> dict[str, Any]:
     """주차장 1곳의 기본 정보(이름, 주소, 요금, 용량, 지상/지하, 시설 형태)를 조회한다."""
     async with _api_client() as client:
         try:
