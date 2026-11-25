@@ -123,6 +123,24 @@ test("지도 비교: 지도 영역과 이전 화면 버튼", () => {
   assert.match(out, /이전 화면/);
 });
 
+test("비 애니메이션: 특보나 시연용 호우면 지도 위에, 아니면 없음", () => {
+  const map = ui({ mode: "map" });
+  assert.doesNotMatch(view(base(), map), /class="rain/);
+  assert.doesNotMatch(view(base({ rain_warning: { level: "unknown", text: "확인 못함" } }), map), /class="rain/);
+  assert.match(view(base({ simulated_rain: true }), map), /class="rain heavy"/);
+  assert.match(view(base({ rain_warning: { level: "warning", text: "경보" } }), map), /class="rain heavy"/);
+  assert.match(view(base({ rain_warning: { level: "advisory", text: "주의보" } }), map), /class="rain light"/);
+});
+
+test("비 애니메이션은 지도 화면에서만, 지도 조작을 막지 않음", () => {
+  assert.doesNotMatch(view(base({ simulated_rain: true }), ui()), /class="rain/);
+  assert.match(html, /\.rain\s*\{[^}]*pointer-events:\s*none/);
+});
+
+test("움직임 줄이기 설정이면 빗줄기 애니메이션을 끈다", () => {
+  assert.match(html, /prefers-reduced-motion:\s*reduce[\s\S]*\.rain i/);
+});
+
 test("지도는 카카오맵 SDK, 키는 서버가 채운다", () => {
   assert.match(script, /dapi\.kakao\.com\/v2\/maps\/sdk\.js/);
   assert.match(script, /__KAKAO_JS_KEY__/);

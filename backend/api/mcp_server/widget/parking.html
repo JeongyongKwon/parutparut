@@ -15,6 +15,7 @@
         --ex-bg: #fdf0ef;
         --ex: #c2332b;
         --map: #e0e8e5;
+        --drop: rgba(70, 110, 170, 0.75);
       }
       [data-theme="dark"] {
         --bg: #212121;
@@ -26,6 +27,7 @@
         --ex-bg: #3a2322;
         --ex: #f28b82;
         --map: #2b3330;
+        --drop: rgba(190, 210, 240, 0.7);
       }
       body {
         margin: 0;
@@ -152,9 +154,46 @@
         gap: 16px;
         height: 640px;
       }
+      .mapwrap {
+        position: relative;
+      }
       #map {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
         border-radius: 12px;
         background: var(--map);
+      }
+      /* 비 애니메이션: 지도 위에 겹치되 클릭·드래그는 지도로 통과시킨다 */
+      .rain {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        pointer-events: none;
+        border-radius: 12px;
+        background: rgba(30, 50, 80, 0.1);
+      }
+      .rain i {
+        position: absolute;
+        top: -20%;
+        width: 1.5px;
+        height: 16%;
+        background: linear-gradient(transparent, var(--drop));
+        animation: fall linear infinite;
+      }
+      .rain.light i {
+        opacity: 0.6;
+      }
+      @keyframes fall {
+        to {
+          transform: translate3d(-12px, 800%, 0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rain i {
+          display: none;
+        }
       }
       .side {
         overflow-y: auto;
@@ -184,7 +223,7 @@
           grid-template-columns: 1fr;
           height: auto;
         }
-        #map {
+        .mapwrap {
           height: 320px;
         }
       }
@@ -407,6 +446,33 @@
         );
       }
 
+      // 지도 위 비 애니메이션. 호우특보(주의보·경보)나 시연용 호우일 때만 그린다.
+      // 빗줄기 위치·속도는 순번으로 정해 매번 같은 화면이 나오게 한다.
+      function rain(d) {
+        var level = (d.rain_warning || {}).level;
+        var heavy = d.simulated_rain || level === "warning";
+        if (!heavy && level !== "advisory") return "";
+        var n = heavy ? 90 : 40,
+          drops = "";
+        for (var i = 0; i < n; i++) {
+          drops +=
+            '<i style="left:' +
+            (((i * 61) % 100) + (i % 7) / 7).toFixed(1) +
+            "%;animation-duration:" +
+            (0.5 + ((i * 13) % 10) / 25).toFixed(2) +
+            "s;animation-delay:-" +
+            (((i * 29) % 100) / 100).toFixed(2) +
+            's"></i>';
+        }
+        return (
+          '<div class="rain ' +
+          (heavy ? "heavy" : "light") +
+          '" aria-hidden="true">' +
+          drops +
+          "</div>"
+        );
+      }
+
       // data: recommend_parking 결과, ui: 화면 상태. HTML 문자열을 돌려준다.
       function view(d, ui) {
         if (d.error)
@@ -428,7 +494,9 @@
               "주차장 비교",
               '<button class="pill" data-act="list">이전 화면</button>',
             ) +
-            '<div class="fs"><div id="map"></div><div class="side">' +
+            '<div class="fs"><div class="mapwrap"><div id="map"></div>' +
+            rain(d) +
+            '</div><div class="side">' +
             recList(d, ui) +
             excluded(d, ui) +
             notEvaluated(d, ui) +
