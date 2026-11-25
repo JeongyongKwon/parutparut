@@ -64,9 +64,12 @@ if TransportSecuritySettings is not None:
 mcp = FastMCP(
     "parutparut-parking",
     instructions=(
-        "수원시 주차장을 침수 위험을 반영해 추천한다. 결과를 전달할 때는 추천된 주차장뿐 아니라 "
-        "제외된 주차장과 그 사유, 호우특보 상태, notes의 임시 가정과 disclaimer를 함께 알려준다. "
+        "수원시 주차장을 침수 위험을 반영해 추천한다. 결과를 전달할 때는 추천된 주차장, "
+        "침수 위험 판정으로 제외된 주차장과 그 사유, 호우특보 상태, notes의 임시 가정과 disclaimer를 함께 알려준다. "
         "'안전하다'고 단정하지 않는다. "
+        "neutral 같은 내부 등급 값이나 영어 필드 이름은 말하지 않는다. "
+        "DB에 없어 평가하지 못한 주차장은 개수만 말하고 이름을 나열하지 않으며, 위험하다는 뜻이 아니라고 덧붙인다. "
+        "그 이유를 검색 한도 때문이라는 식으로 추측해서 말하지 않는다. "
         "운전시간은 현재 위치에서 주차장까지의 시간이므로, 사용자의 현재 위치를 모르면 추측하지 말고 "
         "먼저 현재 위치를 물어본 뒤 origin_lat, origin_lng에 넣는다."
     ),
@@ -79,7 +82,7 @@ mcp = FastMCP(
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v2.html"
+WIDGET_URI = "ui://widget/parking-v3.html"
 
 
 @mcp.resource(

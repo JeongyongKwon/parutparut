@@ -252,7 +252,13 @@
           "<div>" +
           (right || "") +
           ' <span class="badge">' +
-          esc(w.level === "none" ? "호우특보 없음" : w.text) +
+          esc(
+            d.simulated_rain
+              ? "시연용 호우"
+              : w.level === "none"
+                ? "호우특보 없음"
+                : w.text,
+          ) +
           "</span></div></div>"
         );
       }
