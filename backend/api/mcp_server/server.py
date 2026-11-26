@@ -21,7 +21,6 @@ try:  # mcp 1.10 이상
 except ImportError:  # 오래된 버전이면 호스트 검사가 없으므로 아래 설정을 쓰지 않는다
     TransportSecuritySettings = None
 
-from app.core.config import settings
 from mcp_server.shape import DISCLAIMER, shape_response
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -82,19 +81,22 @@ mcp = FastMCP(
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v4.html"
+WIDGET_URI = "ui://widget/parking-v5.html"
+
+# 지도는 카카오에 등록된 고정 주소(배포 주소)의 /map-embed 페이지를 iframe으로 띄워 그린다.
+# ChatGPT 위젯 자체의 주소는 앱마다 달라 카카오에 등록할 수 없기 때문이다. (map_page.py 참고)
+MAP_ORIGIN = os.environ.get("MAP_ORIGIN", "https://parutparut-api.vercel.app").rstrip("/")
 
 
 @mcp.resource(
     WIDGET_URI,
     mime_type="text/html+skybridge",
-    # 지도에서 비교 화면이 Leaflet(unpkg.com)과 OSM 타일을 불러온다
-    meta={"openai/widgetCSP": {"connect_domains": [],
-                               "resource_domains": ["https://dapi.kakao.com", "https://*.daumcdn.net"]}},
+    # 지도에서 비교 화면이 MAP_ORIGIN의 /map-embed 페이지를 iframe으로 불러온다
+    meta={"openai/widgetCSP": {"connect_domains": [], "resource_domains": [], "frame_domains": [MAP_ORIGIN]}},
 )
 def parking_widget() -> str:
     html = (Path(__file__).parent / "widget" / "parking.html").read_text(encoding="utf-8")
-    return html.replace("__KAKAO_JS_KEY__", settings.kakao_js_key)
+    return html.replace("__MAP_ORIGIN__", MAP_ORIGIN)
 
 
 # 조회만 하고 데이터를 바꾸지 않는 도구라는 표시(없으면 ChatGPT가 매번 승인 확인을 띄울 수 있다)

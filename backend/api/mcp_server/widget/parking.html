@@ -165,6 +165,14 @@
         background: var(--map);
       }
       /* 비 애니메이션: 지도 위에 겹치되 클릭·드래그는 지도로 통과시킨다 */
+      #map iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 12px;
+      }
       .rain {
         position: absolute;
         inset: 0;
@@ -473,6 +481,31 @@
         );
       }
 
+      // 지도 iframe 주소. 서버가 MAP_ORIGIN(카카오에 등록된 고정 주소)을 채운다(server.py).
+      // 핀 좌표를 주소 뒤에 실어 보내면 지도 페이지(map.html)가 읽어서 그린다.
+      var MAP_ORIGIN = "__MAP_ORIGIN__";
+      function mapSrc(d, ui) {
+        function pt(a) {
+          return a.filter(function (v) {
+            return v != null;
+          });
+        }
+        var p = [],
+          x = [];
+        (d.recommendations || [])
+          .slice(0, ui.showAll ? 5 : 3)
+          .forEach(function (r) {
+            if (r.lat != null && r.lng != null) p.push([r.lat, r.lng, r.rank]);
+          });
+        (d.excluded || []).forEach(function (e) {
+          if (e.lat != null && e.lng != null) x.push([e.lat, e.lng]);
+        });
+        var q = { p: p, x: x };
+        if (d.destination && d.destination.lat != null)
+          q.d = [d.destination.lat, d.destination.lng];
+        return MAP_ORIGIN + "/map-embed?q=" + encodeURIComponent(JSON.stringify(q));
+      }
+
       // data: recommend_parking 결과, ui: 화면 상태. HTML 문자열을 돌려준다.
       function view(d, ui) {
         if (d.error)
@@ -494,7 +527,9 @@
               "주차장 비교",
               '<button class="pill" data-act="list">이전 화면</button>',
             ) +
-            '<div class="fs"><div class="mapwrap"><div id="map"></div>' +
+            '<div class="fs"><div class="mapwrap"><div id="map"><iframe title="주차장 지도" src="' +
+            esc(mapSrc(d, ui)) +
+            '"></iframe></div>' +
             rain(d) +
             '</div><div class="side">' +
             recList(d, ui) +
@@ -540,62 +575,6 @@
           root.innerHTML = d
             ? view(d, ui)
             : '<div class="panel">불러오는 중…</div>';
-          if (d && ui.mode === "map") drawMap(d);
-        }
-
-        // 카카오맵 JavaScript 키. 서버가 리소스를 내보낼 때 채운다(server.py).
-        var KAKAO_KEY = "__KAKAO_JS_KEY__";
-
-        function drawMap(d) {
-          function draw() {
-            var km = kakao.maps,
-              pts = [];
-            (d.recommendations || [])
-              .slice(0, ui.showAll ? 5 : 3)
-              .forEach(function (r) {
-                pts.push([r.lat, r.lng, "", r.rank]);
-              });
-            (d.excluded || []).forEach(function (e) {
-              pts.push([e.lat, e.lng, "x", "×"]);
-            });
-            pts = pts.filter(function (p) {
-              return p[0] != null && p[1] != null;
-            });
-            if (!pts.length) return;
-            var map = new km.Map(document.getElementById("map"), {
-              center: new km.LatLng(pts[0][0], pts[0][1]),
-            });
-            var bounds = new km.LatLngBounds();
-            pts.forEach(function (p) {
-              var pos = new km.LatLng(p[0], p[1]);
-              new km.CustomOverlay({
-                map: map,
-                position: pos,
-                content: '<div class="pin ' + p[2] + '">' + p[3] + "</div>",
-              });
-              bounds.extend(pos);
-            });
-            if (d.destination)
-              bounds.extend(
-                new km.LatLng(d.destination.lat, d.destination.lng),
-              );
-            map.setBounds(bounds);
-          }
-          if (window.kakao && kakao.maps) return kakao.maps.load(draw);
-          var s = document.createElement("script");
-          s.src =
-            "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=" +
-            encodeURIComponent(KAKAO_KEY);
-          s.onload = function () {
-            kakao.maps.load(draw);
-          };
-          s.onerror = function () {
-            var m = document.getElementById("map");
-            if (m)
-              m.textContent =
-                "지도를 불러오지 못했습니다 (" + location.origin + ")";
-          };
-          document.head.appendChild(s);
         }
 
         root.addEventListener("click", function (ev) {

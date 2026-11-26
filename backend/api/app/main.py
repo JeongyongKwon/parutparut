@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import parkings, recommend
 from app.core.config import settings
 from mcp_server.server import mcp, set_asgi_app
+from mcp_server.map_page import router as map_router
 
 
 @asynccontextmanager
@@ -31,6 +32,7 @@ app.add_middleware(
 
 app.include_router(recommend.router)
 app.include_router(parkings.router)
+app.include_router(map_router)
 
 
 @app.get("/health")
