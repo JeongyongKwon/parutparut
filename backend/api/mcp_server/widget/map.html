@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- ChatGPT 위젯(parking.html)이 iframe으로 불러오는 카카오 지도 페이지. 주소 ?q= 에 핀 좌표가 JSON으로 들어온다. -->
+    <style>
+      html, body { margin: 0; height: 100%; font: 13px/1.4 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+      #map { position: absolute; inset: 0; background: #e0e8e5; display: grid; place-items: center; color: #6b7280; }
+      .pin { width: 24px; height: 24px; border-radius: 50%; background: #3b4352; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+      .pin.x { background: #fff; color: #c2332b; border: 2px solid #c2332b; box-sizing: border-box; }
+      .pin.d { background: #2563eb; }
+    </style>
+  </head>
+  <body>
+    <div id="map">지도를 불러오는 중…</div>
+    <script>
+      var KAKAO_KEY = "__KAKAO_JS_KEY__";
+      var q = {};
+      try { q = JSON.parse(new URLSearchParams(location.search).get("q") || "{}"); } catch (e) {}
+
+      function fail() {
+        var m = document.getElementById("map");
+        m.textContent = "지도를 불러오지 못했습니다 (" + location.origin + ")";
+      }
+
+      function pin(map, lat, lng, cls, text) {
+        var el = document.createElement("div");
+        el.className = "pin " + cls;
+        el.textContent = text;
+        new kakao.maps.CustomOverlay({ map: map, position: new kakao.maps.LatLng(lat, lng), content: el });
+      }
+
+      function draw() {
+        var km = kakao.maps, rec = q.p || [], ex = q.x || [], dest = q.d;
+        var first = rec[0] || ex[0] || dest;
+        if (!first) return fail();
+        var el = document.getElementById("map");
+        el.textContent = "";
+        el.style.display = "block";
+        var map = new km.Map(el, { center: new km.LatLng(first[0], first[1]) });
+        var bounds = new km.LatLngBounds();
+        rec.forEach(function (r) { pin(map, r[0], r[1], "", String(r[2])); bounds.extend(new km.LatLng(r[0], r[1])); });
+        ex.forEach(function (e) { pin(map, e[0], e[1], "x", "×"); bounds.extend(new km.LatLng(e[0], e[1])); });
+        if (dest) { pin(map, dest[0], dest[1], "d", "★"); bounds.extend(new km.LatLng(dest[0], dest[1])); }
+        map.setBounds(bounds);
+      }
+
+      var s = document.createElement("script");
+      s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=" + encodeURIComponent(KAKAO_KEY);
+      s.onload = function () { kakao.maps.load(draw); };
+      s.onerror = fail;
+      document.head.appendChild(s);
+    </script>
+  </body>
+</html>
