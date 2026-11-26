@@ -82,7 +82,7 @@ mcp = FastMCP(
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v3.html"
+WIDGET_URI = "ui://widget/parking-v4.html"
 
 
 @mcp.resource(
