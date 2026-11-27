@@ -184,23 +184,28 @@
       }
       .rain i {
         position: absolute;
-        top: -20%;
-        width: 1.5px;
-        height: 16%;
+        top: -12%;
+        width: 1px;
+        height: 7%;
         background: linear-gradient(transparent, var(--drop));
+        transform: rotate(8deg);
         animation: fall linear infinite;
       }
       .rain.light i {
         opacity: 0.6;
       }
       @keyframes fall {
+        from {
+          transform: translate3d(0, 0, 0) rotate(8deg);
+        }
         to {
-          transform: translate3d(-12px, 800%, 0);
+          transform: translate3d(-110px, 1800%, 0) rotate(8deg);
         }
       }
+      /* 움직임을 줄이는 설정이어도 비는 멈춘 모습으로 보여 준다 */
       @media (prefers-reduced-motion: reduce) {
         .rain i {
-          display: none;
+          animation-play-state: paused;
         }
       }
       .side {
