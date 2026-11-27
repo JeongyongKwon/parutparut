@@ -10,6 +10,7 @@
       .pin { width: 24px; height: 24px; border-radius: 50%; background: #3b4352; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
       .pin.x { background: #fff; color: #c2332b; border: 2px solid #c2332b; box-sizing: border-box; }
       .pin.d { background: #2563eb; }
+      .pin.on { background: #2563eb; transform: scale(1.25); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); }
     </style>
   </head>
   <body>
@@ -24,12 +25,31 @@
         m.textContent = "지도를 불러오지 못했습니다 (" + location.origin + ")";
       }
 
+      // 추천 핀(순위 → 요소·좌표). 위젯이 주차장을 고르면 postMessage로 순위를 보내 그 핀을 강조한다
+      var MAP = null, PINS = {}, SEL = null;
+
       function pin(map, lat, lng, cls, text) {
         var el = document.createElement("div");
         el.className = "pin " + cls;
         el.textContent = text;
         new kakao.maps.CustomOverlay({ map: map, position: new kakao.maps.LatLng(lat, lng), content: el });
+        return el;
       }
+
+      function highlight() {
+        Object.keys(PINS).forEach(function (k) {
+          PINS[k].el.classList.toggle("on", String(SEL) === k);
+        });
+        var p = PINS[String(SEL)];
+        if (MAP && p) MAP.panTo(new kakao.maps.LatLng(p.lat, p.lng));
+      }
+
+      window.addEventListener("message", function (ev) {
+        var m = ev.data;
+        if (ev.source !== window.parent || !m || typeof m !== "object" || !("sel" in m)) return;
+        SEL = typeof m.sel === "number" ? m.sel : null;
+        highlight();
+      });
 
       function draw() {
         var km = kakao.maps, rec = q.p || [], ex = q.x || [], dest = q.d;
@@ -40,10 +60,15 @@
         el.style.display = "block";
         var map = new km.Map(el, { center: new km.LatLng(first[0], first[1]) });
         var bounds = new km.LatLngBounds();
-        rec.forEach(function (r) { pin(map, r[0], r[1], "", String(r[2])); bounds.extend(new km.LatLng(r[0], r[1])); });
+        rec.forEach(function (r) {
+          PINS[String(r[2])] = { el: pin(map, r[0], r[1], "", String(r[2])), lat: r[0], lng: r[1] };
+          bounds.extend(new km.LatLng(r[0], r[1]));
+        });
         ex.forEach(function (e) { pin(map, e[0], e[1], "x", "×"); bounds.extend(new km.LatLng(e[0], e[1])); });
         if (dest) { pin(map, dest[0], dest[1], "d", "★"); bounds.extend(new km.LatLng(dest[0], dest[1])); }
         map.setBounds(bounds);
+        MAP = map;
+        if (SEL != null) highlight();
       }
 
       var s = document.createElement("script");

@@ -34,17 +34,23 @@ def run(coro_fn):
 
 
 class WidgetTests(unittest.TestCase):
-    def test_widget_resource_serves_html_with_kakao_key(self):
+    def test_widget_resource_serves_html_with_map_origin(self):
+        # 지도는 MAP_ORIGIN의 /map-embed 페이지를 iframe으로 띄운다. 위젯에는 그 주소만 채우고 키는 넣지 않는다.
         async def f(s):
             res = (await s.list_resources()).resources
             r = next(r for r in res if str(r.uri) == server.WIDGET_URI)
             body = await s.read_resource(r.uri)
             return r.mimeType, body.contents[0].text, (r.meta or {}).get("openai/widgetCSP")
-        with patch.object(server.settings, "kakao_js_key", "TESTKEY", create=True):
-            mime, text, csp = run(f)
+        mime, text, csp = run(f)
         self.assertEqual(mime, "text/html+skybridge")
-        self.assertEqual(text, WIDGET_FILE.read_text(encoding="utf-8").replace("__KAKAO_JS_KEY__", "TESTKEY"))
-        self.assertIn("https://dapi.kakao.com", csp["resource_domains"])
+        self.assertEqual(text, WIDGET_FILE.read_text(encoding="utf-8").replace("__MAP_ORIGIN__", server.MAP_ORIGIN))
+        self.assertNotIn("__KAKAO_JS_KEY__", text)
+        self.assertIn(server.MAP_ORIGIN, csp["frame_domains"])
+
+    def test_server_info_has_app_icon(self):
+        icons = server.mcp._mcp_server.create_initialization_options().icons
+        self.assertEqual(icons[0].src, f"{server.MAP_ORIGIN}/icon.png")
+        self.assertEqual(icons[0].mimeType, "image/png")
 
     def test_tools_are_linked_to_widget(self):
         async def f(s):

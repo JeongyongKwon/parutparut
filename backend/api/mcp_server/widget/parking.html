@@ -148,14 +148,16 @@
         border-radius: 12px;
         background: var(--soft);
       }
+      /* 지도 칸은 오른쪽 글 높이에 맞춘다(그리드 행 높이 = 오른쪽 내용). 글이 짧아도 최소 360px */
       .fs {
         display: grid;
         grid-template-columns: 1fr 360px;
         gap: 16px;
-        height: 640px;
+        align-items: stretch;
       }
       .mapwrap {
         position: relative;
+        min-height: 360px;
       }
       #map {
         position: absolute;
@@ -209,7 +211,6 @@
         }
       }
       .side {
-        overflow-y: auto;
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -224,6 +225,9 @@
         place-items: center;
         font-size: 12px;
         font-weight: 700;
+      }
+      .item.on {
+        border-color: #2563eb;
       }
       .pin.x {
         background: #fff;
@@ -429,33 +433,36 @@
         return '<div class="disclaimer">' + esc(d.disclaimer) + "</div>";
       }
 
+      // 지도 화면 오른쪽 칸에 넣는 상세. 지도는 그대로 두고 오른쪽만 바뀐다
       function detail(d, ui) {
         var r =
           (d.recommendations || []).filter(function (x) {
             return x.parking_id === ui.selected;
           })[0] || {};
-        var p = ui.detail || {};
+        var p = ui.detail;
         function val(v) {
           return v == null ? "정보 없음" : esc(v);
         }
         return (
-          '<div class="panel">' +
-          header(d, "추천 주차장 상세") +
-          '<div class="name">' +
+          '<div class="sub">추천 주차장 상세</div>' +
+          '<div class="item on"><span class="rank">' +
+          esc(r.rank) +
+          '</span><span class="name">' +
           esc(r.name) +
-          "</div>" +
-          '<div class="box">주소: ' +
-          val(p.address) +
-          "<br>시설 형태: " +
-          val(FACILITY[p.facility_type]) +
-          "<br>수용 대수: " +
-          val(p.capacity == null ? null : p.capacity + "대") +
-          "</div>" +
+          "</span></div>" +
+          (p
+            ? '<div class="box">주소: ' +
+              val(p.address) +
+              "<br>시설 형태: " +
+              val(FACILITY[p.facility_type]) +
+              "<br>수용 대수: " +
+              val(p.capacity == null ? null : p.capacity + "대") +
+              "</div>"
+            : '<div class="box">불러오는 중…</div>') +
           '<div class="meta">' +
           esc(metaLine(r)) +
-          '</div><button class="pill" data-act="back">이전 화면으로</button>' +
-          disclaimer(d) +
-          "</div>"
+          '</div><button class="pill" data-act="back">목록으로</button>' +
+          disclaimer(d)
         );
       }
 
@@ -519,7 +526,6 @@
             esc(d.error) +
             "</div></div>"
           );
-        if (ui.mode === "detail") return detail(d, ui);
         var name =
           (d.destination && d.destination.name
             ? d.destination.name
@@ -537,10 +543,12 @@
             '"></iframe></div>' +
             rain(d) +
             '</div><div class="side">' +
-            recList(d, ui) +
-            excluded(d, ui) +
-            notEvaluated(d, ui) +
-            disclaimer(d) +
+            (ui.selected != null
+              ? detail(d, ui)
+              : recList(d, ui) +
+                excluded(d, ui) +
+                notEvaluated(d, ui) +
+                disclaimer(d)) +
             "</div></div></div>"
           );
         }
@@ -573,13 +581,42 @@
           return (window.openai && window.openai.toolOutput) || null;
         }
 
+        // 지도 iframe에 선택한 주차장 순위를 알려 핀을 강조한다(map.html이 받는다)
+        function selectedRank() {
+          var d = data() || {};
+          var r = (d.recommendations || []).filter(function (x) {
+            return x.parking_id === ui.selected;
+          })[0];
+          return r ? r.rank : null;
+        }
+        function sendSelection(frame) {
+          if (frame && frame.contentWindow)
+            frame.contentWindow.postMessage({ sel: selectedRank() }, MAP_ORIGIN);
+        }
+
         function render() {
           if (window.openai)
             document.documentElement.dataset.theme = window.openai.theme;
           var d = data();
-          root.innerHTML = d
-            ? view(d, ui)
-            : '<div class="panel">불러오는 중…</div>';
+          var html = d ? view(d, ui) : '<div class="panel">불러오는 중…</div>';
+          // 지도 주소(핀)가 그대로면 iframe을 다시 만들지 않고 오른쪽 칸만 바꾼다(지도 새로고침 방지)
+          var frame = root.querySelector("#map iframe");
+          if (frame) {
+            var tmp = document.createElement("div");
+            tmp.innerHTML = html;
+            var next = tmp.querySelector("#map iframe");
+            if (next && next.getAttribute("src") === frame.getAttribute("src")) {
+              root.querySelector(".side").innerHTML =
+                tmp.querySelector(".side").innerHTML;
+              return sendSelection(frame);
+            }
+          }
+          root.innerHTML = html;
+          frame = root.querySelector("#map iframe");
+          if (frame)
+            frame.addEventListener("load", function () {
+              sendSelection(frame);
+            });
         }
 
         root.addEventListener("click", function (ev) {
@@ -592,18 +629,25 @@
             return render();
           }
           if (act === "detail") {
-            ui.mode = "detail";
-            ui.selected = Number(t.getAttribute("data-id"));
+            // 새 화면으로 넘어가지 않고, 지도 화면 오른쪽 칸에 상세를 띄운다
+            if (ui.mode !== "map") {
+              ui.mode = "map";
+              window.openai.requestDisplayMode({ mode: "fullscreen" });
+            }
+            var id = Number(t.getAttribute("data-id"));
+            ui.selected = id;
             ui.detail = null;
             render();
             window.openai
-              .callTool("get_parking", { parking_id: ui.selected })
+              .callTool("get_parking", { parking_id: id })
               .then(function (res) {
+                // 그 사이 다른 주차장을 눌렀거나 목록으로 돌아갔으면 늦게 온 응답은 버린다
+                if (ui.selected !== id) return;
                 ui.detail = res.structuredContent;
                 render();
               });
           } else if (act === "back") {
-            ui.mode = "list";
+            ui.selected = null;
             render();
           } else if (act === "map") {
             ui.mode = "map";
@@ -611,6 +655,7 @@
             render();
           } else if (act === "list") {
             ui.mode = "list";
+            ui.selected = null;
             window.openai.requestDisplayMode({ mode: "inline" });
             render();
           }
