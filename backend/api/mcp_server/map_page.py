@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from fastapi import APIRouter
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 
 from app.core.config import settings
 
@@ -14,3 +14,17 @@ router = APIRouter()
 def map_embed() -> HTMLResponse:
     html = (Path(__file__).parent / "widget" / "map.html").read_text(encoding="utf-8")
     return HTMLResponse(html.replace("__KAKAO_JS_KEY__", settings.kakao_js_key), headers={"Cache-Control": "no-store"})
+
+
+# 앱 아이콘. MCP 서버 정보(icons)와 브라우저 탭(favicon)이 이 주소를 쓴다.
+_STATIC = Path(__file__).parent / "static"
+
+
+@router.get("/icon.png", include_in_schema=False)
+def icon() -> FileResponse:
+    return FileResponse(_STATIC / "icon.png", media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+
+@router.get("/favicon.ico", include_in_schema=False)
+def favicon() -> FileResponse:
+    return FileResponse(_STATIC / "favicon.png", media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})

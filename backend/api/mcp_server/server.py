@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 from mcp.server.fastmcp import FastMCP
-from mcp.types import ToolAnnotations
+from mcp.types import Icon, ToolAnnotations
 
 try:  # mcp 1.10 이상
     from mcp.server.transport_security import TransportSecuritySettings
@@ -61,8 +61,15 @@ if TransportSecuritySettings is not None:
                          *[o if o.startswith("http") else f"https://{o}" for o in _extra_hosts], *_extra_origins],
     )
 
+# 배포 주소. 지도는 카카오에 등록된 이 고정 주소의 /map-embed 페이지를 iframe으로 띄워 그린다.
+# ChatGPT 위젯 자체의 주소는 앱마다 달라 카카오에 등록할 수 없기 때문이다. (map_page.py 참고)
+# 앱 아이콘(/icon.png)도 이 주소에서 내려준다.
+MAP_ORIGIN = os.environ.get("MAP_ORIGIN", "https://parutparut-api.vercel.app").rstrip("/")
+
 mcp = FastMCP(
     "parutparut-parking",
+    website_url=MAP_ORIGIN,
+    icons=[Icon(src=f"{MAP_ORIGIN}/icon.png", mimeType="image/png", sizes=["512x512"])],
     instructions=(
         "수원시 주차장을 침수 위험을 반영해 추천한다. 결과를 전달할 때는 추천된 주차장, "
         "침수 위험 판정으로 제외된 주차장과 그 사유, 호우특보 상태, notes의 임시 가정과 disclaimer를 함께 알려준다. "
@@ -115,11 +122,6 @@ async def _geocode(query: str | None) -> tuple[float, float, str] | None:
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
 WIDGET_URI = "ui://widget/parking-v7.html"
-
-# 지도는 카카오에 등록된 고정 주소(배포 주소)의 /map-embed 페이지를 iframe으로 띄워 그린다.
-# ChatGPT 위젯 자체의 주소는 앱마다 달라 카카오에 등록할 수 없기 때문이다. (map_page.py 참고)
-MAP_ORIGIN = os.environ.get("MAP_ORIGIN", "https://parutparut-api.vercel.app").rstrip("/")
-
 
 @mcp.resource(
     WIDGET_URI,
