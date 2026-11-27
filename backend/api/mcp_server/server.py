@@ -21,6 +21,7 @@ try:  # mcp 1.10 이상
 except ImportError:  # 오래된 버전이면 호스트 검사가 없으므로 아래 설정을 쓰지 않는다
     TransportSecuritySettings = None
 
+from app.core.config import settings
 from mcp_server.shape import DISCLAIMER, shape_response
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -70,7 +71,10 @@ mcp = FastMCP(
         "DB에 없어 평가하지 못한 주차장은 개수만 말하고 이름을 나열하지 않으며, 위험하다는 뜻이 아니라고 덧붙인다. "
         "그 이유를 검색 한도 때문이라는 식으로 추측해서 말하지 않는다. "
         "운전시간은 현재 위치에서 주차장까지의 시간이므로, 사용자의 현재 위치를 모르면 추측하지 말고 "
-        "먼저 현재 위치를 물어본 뒤 origin_lat, origin_lng에 넣는다."
+        "먼저 현재 위치를 물어본 뒤 origin_query(장소 이름) 또는 origin_lat, origin_lng에 넣는다. "
+        "장소는 사용자가 말한 이름 그대로 destination_query, origin_query에 넣는다(좌표를 추측해서 넣지 않는다). "
+        "추천 순위는 도구 결과의 rank 순서 그대로 전달한다. 순위를 바꾸거나 '개인적으로 추천', '목적별 추천' 같은 "
+        "별도의 1순위를 만들지 않는다. 요금·운전시간·도보거리는 도구 결과의 값만 쓰고 직접 계산하거나 바꾸지 않는다."
     ),
     host=os.environ.get("MCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("MCP_PORT", "8001")),
@@ -78,6 +82,32 @@ mcp = FastMCP(
     json_response=True,
     **_security_kwargs,
 )
+
+
+# 장소 이름 → 좌표. GPT가 좌표를 기억으로 추측하면 실행마다 달라지므로 카카오 로컬(키워드 검색)로 서버가 직접 구한다.
+# 실패하면 None을 돌려주고, 이때는 GPT가 넘긴 좌표를 그대로 쓴다.
+_SUWON = (127.0286, 37.2636)  # 수원시청 부근(경도, 위도). 수원 안의 결과가 먼저 나오게 한다.
+
+
+async def _geocode(query: str | None) -> tuple[float, float, str] | None:
+    key = getattr(settings, "kakao_rest_api_key", "") or ""
+    if not query or not query.strip() or not key or getattr(settings, "use_mock_kakao", False):
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=5) as c:
+            r = await c.get(
+                "https://dapi.kakao.com/v2/local/search/keyword.json",
+                headers={"Authorization": f"KakaoAK {key}"},
+                params={"query": query.strip(), "x": _SUWON[0], "y": _SUWON[1], "radius": 20000, "size": 1},
+            )
+            r.raise_for_status()
+            docs = r.json().get("documents") or []
+        if not docs:
+            return None
+        d = docs[0]
+        return float(d["y"]), float(d["x"]), d.get("place_name") or query
+    except Exception:
+        return None
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
@@ -105,8 +135,10 @@ _READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorld
 
 @mcp.tool(meta={"openai/outputTemplate": WIDGET_URI}, structured_output=True, annotations=_READ_ONLY)
 async def recommend_parking(
-    destination_lat: float,
-    destination_lng: float,
+    destination_query: str | None = None,
+    origin_query: str | None = None,
+    destination_lat: float | None = None,
+    destination_lng: float | None = None,
     origin_lat: float | None = None,
     origin_lng: float | None = None,
     max_fee_per_hour: int | None = None,
@@ -118,16 +150,27 @@ async def recommend_parking(
     """목적지 주변 주차장을 침수 위험을 반영해 최대 5곳 추천한다(제외된 주차장과 사유 포함).
 
     Args:
-        destination_lat: 목적지 위도(WGS84)
-        destination_lng: 목적지 경도(WGS84)
-        origin_lat: 현재 위치 위도. 사용자에게 현재 위치를 물어보고 넣는다. 비우면 목적지를 대신 쓰며, 이때 운전시간은 목적지 기준 값이 된다.
+        destination_query: 목적지 장소 이름(예: 화서역, 화서시장). 사용자가 말한 이름 그대로 넣는다. 서버가 좌표로 바꾼다.
+        origin_query: 출발지(현재 위치) 장소 이름(예: 수원역). 사용자에게 물어보고 넣는다. 서버가 좌표로 바꾼다.
+        destination_lat: 목적지 위도(WGS84). 장소 이름을 넣었으면 생략한다.
+        destination_lng: 목적지 경도(WGS84). 장소 이름을 넣었으면 생략한다.
+        origin_lat: 현재 위치 위도. 출발지 이름을 넣었으면 생략한다. 비우면 목적지를 대신 쓰며, 이때 운전시간은 목적지 기준 값이 된다.
         origin_lng: 현재 위치 경도. origin_lat과 함께 넣는다.
         max_fee_per_hour: 시간당 요금 상한(원)
         max_drive_min: 현재 위치→주차장 운전시간 상한(분)
         max_walk_m: 주차장→목적지 도보거리 상한(m)
         simulate_rain: 시연용. true면 호우 상황을 가정한다(실제 기상 아님).
-        destination_name: 목적지 이름(예: 화서시장). 위젯 제목에 쓴다.
+        destination_name: 목적지 이름(예: 화서시장). 위젯 제목에 쓴다. 비우면 destination_query를 쓴다.
     """
+    dest = await _geocode(destination_query)
+    if dest:
+        destination_lat, destination_lng = dest[0], dest[1]
+        destination_name = destination_name or destination_query
+    if destination_lat is None or destination_lng is None:
+        return {"error": "목적지를 찾지 못했습니다. 장소 이름을 다시 알려주세요.", "disclaimer": DISCLAIMER}
+    org = await _geocode(origin_query)
+    if org:
+        origin_lat, origin_lng = org[0], org[1]
     body = {
         "origin": {"lat": origin_lat if origin_lat is not None else destination_lat,
                    "lng": origin_lng if origin_lng is not None else destination_lng},
