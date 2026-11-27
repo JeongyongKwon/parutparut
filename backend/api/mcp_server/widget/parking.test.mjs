@@ -108,12 +108,34 @@ test("오류 응답이면 오류 문구", () => {
 });
 
 test("상세: 시설 형태 변환, 주차타워는 지상건물, 없는 값은 정보 없음", () => {
-  const out = view(base(), ui({ mode: "detail", selected: 1, detail: { address: "수원시 팔달구", capacity: 153, facility_type: "parking_tower" } }));
+  const out = view(base(), ui({ mode: "map", selected: 1, detail: { address: "수원시 팔달구", capacity: 153, facility_type: "parking_tower" } }));
   assert.match(out, /추천 주차장 상세/);
   assert.match(out, /수원시 팔달구/);
   assert.match(out, /지상건물/);
   assert.match(out, /153대/);
-  assert.match(view(base(), ui({ mode: "detail", selected: 1, detail: {} })), /정보 없음/);
+  assert.match(view(base(), ui({ mode: "map", selected: 1, detail: {} })), /정보 없음/);
+  assert.match(view(base(), ui({ mode: "map", selected: 1, detail: null })), /불러오는 중/);
+});
+
+test("상세는 새 화면이 아니라 지도 화면 오른쪽 칸에 뜬다", () => {
+  const out = view(base(), ui({ mode: "map", selected: 2, detail: {} }));
+  assert.match(out, /id="map"/);
+  assert.match(out, /class="side">[\s\S]*추천 주차장 상세[\s\S]*주차장2/);
+  assert.doesNotMatch(out, /data-act="detail"/);
+  assert.match(out, /data-act="back">목록으로/);
+  assert.doesNotMatch(view(base(), ui({ mode: "map" })), /추천 주차장 상세/);
+});
+
+test("주차장을 골라도 지도 주소는 그대로(지도를 다시 불러오지 않음)", () => {
+  const src = (o) => view(base(), ui({ mode: "map", ...o })).match(/<iframe[^>]*src="([^"]*)"/)[1];
+  assert.equal(src({ selected: 2 }), src({}));
+});
+
+test("지도 높이는 오른쪽 글 높이를 따른다(고정 높이 없음)", () => {
+  const fs = html.match(/\.fs \{([^}]*)\}/)[1];
+  assert.doesNotMatch(fs, /height:\s*\d/);
+  assert.match(html, /\.mapwrap \{[^}]*min-height:\s*360px/);
+  assert.doesNotMatch(html.match(/\.side \{([^}]*)\}/)[1], /overflow/);
 });
 
 test("지도 비교: 지도 영역과 이전 화면 버튼", () => {
@@ -141,10 +163,19 @@ test("움직임 줄이기 설정이면 빗줄기 애니메이션을 끈다", () 
   assert.match(html, /prefers-reduced-motion:\s*reduce[\s\S]*\.rain i/);
 });
 
-test("지도는 카카오맵 SDK, 키는 서버가 채운다", () => {
-  assert.match(script, /dapi\.kakao\.com\/v2\/maps\/sdk\.js/);
-  assert.match(script, /__KAKAO_JS_KEY__/);
-  assert.doesNotMatch(html, /leaflet|openstreetmap/i);
+test("지도는 iframe(map.html)의 카카오맵 SDK, 키는 서버가 채운다", () => {
+  const map = readFileSync(new URL("./map.html", import.meta.url), "utf8");
+  assert.match(map, /dapi\.kakao\.com\/v2\/maps\/sdk\.js/);
+  assert.match(map, /__KAKAO_JS_KEY__/);
+  assert.match(script, /\/map-embed\?q=/);
+  assert.doesNotMatch(html + map, /leaflet|openstreetmap/i);
+});
+
+test("고른 주차장은 지도 iframe에 순위를 보내 핀을 강조한다", () => {
+  const map = readFileSync(new URL("./map.html", import.meta.url), "utf8");
+  assert.match(script, /postMessage\(\{ sel:/);
+  assert.match(map, /addEventListener\("message"/);
+  assert.match(map, /\.pin\.on/);
 });
 
 test("다크 모드 색상이 있고, ChatGPT의 theme 값을 따른다", () => {

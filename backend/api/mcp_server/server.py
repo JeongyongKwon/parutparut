@@ -114,7 +114,7 @@ async def _geocode(query: str | None) -> tuple[float, float, str] | None:
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v6.html"
+WIDGET_URI = "ui://widget/parking-v7.html"
 
 # 지도는 카카오에 등록된 고정 주소(배포 주소)의 /map-embed 페이지를 iframe으로 띄워 그린다.
 # ChatGPT 위젯 자체의 주소는 앱마다 달라 카카오에 등록할 수 없기 때문이다. (map_page.py 참고)
