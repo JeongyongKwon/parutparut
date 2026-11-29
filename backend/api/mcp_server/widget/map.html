@@ -7,10 +7,17 @@
     <style>
       html, body { margin: 0; height: 100%; font: 13px/1.4 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
       #map { position: absolute; inset: 0; background: #e0e8e5; display: grid; place-items: center; color: #6b7280; }
-      .pin { width: 24px; height: 24px; border-radius: 50%; background: #3b4352; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-      .pin.x { background: #fff; color: #c2332b; border: 2px solid #c2332b; box-sizing: border-box; }
+      /* 추천 핀: 평시는 초록, 호우 가정/특보 시는 보라 */
+      .pin { --pc: #16a34a; width: 24px; height: 24px; border-radius: 50%; background: var(--pc); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+      body.rain .pin { --pc: #7c3aed; }
+      /* 제외(위험) 주차장: 물웅덩이 모양, 테두리 색은 제외 사유별 */
+      .pin.x { --c: #6b7280; width: 32px; height: 20px; border-radius: 50%; background: rgba(96, 165, 250, 0.38); color: var(--c); border: 2px solid var(--c); box-sizing: border-box; box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22); font-size: 13px; line-height: 1; }
       .pin.d { background: #2563eb; }
-      .pin.on { background: #2563eb; transform: scale(1.25); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); }
+      .pin.on { transform: scale(1.25); box-shadow: 0 0 0 3px var(--pc); }
+      #legend { position: absolute; top: 8px; left: 8px; z-index: 10; background: rgba(255, 255, 255, 0.92); border-radius: 8px; padding: 6px 8px; font-size: 11px; line-height: 1.6; color: #17191c; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); max-width: 190px; }
+      #legend i { display: inline-block; vertical-align: middle; margin-right: 5px; }
+      #legend .rd { width: 10px; height: 10px; border-radius: 50%; }
+      #legend .pd { width: 16px; height: 10px; border-radius: 50%; background: rgba(96, 165, 250, 0.38); border: 2px solid; box-sizing: border-box; }
     </style>
   </head>
   <body>
@@ -34,6 +41,28 @@
         el.textContent = text;
         new kakao.maps.CustomOverlay({ map: map, position: new kakao.maps.LatLng(lat, lng), content: el });
         return el;
+      }
+
+      // 제외 사유 분류(위젯 parking.html의 EX_CAT과 같은 값)
+      var EX_CAT = {
+        u: ["도시침수지도 포함", "#d97706"],
+        l: ["지방하천 침수지도 포함", "#c2332b"],
+        n: ["국가하천 침수지도 포함", "#7f1d1d"],
+        g: ["호우특보 시 지하·주차타워", "#374151"],
+        o: ["기타 제외 사유", "#6b7280"]
+      };
+
+      function legend(rain, cats) {
+        var h = '<div><i class="rd" style="background:' + (rain ? "#7c3aed" : "#16a34a") + '"></i>' + (rain ? "추천(호우 가정)" : "추천(평시)") + "</div>";
+        h += '<div><i class="rd" style="background:#2563eb"></i>목적지 ★</div>';
+        Object.keys(cats).forEach(function (k) {
+          var c = EX_CAT[k] || EX_CAT.o;
+          h += '<div><i class="pd" style="border-color:' + c[1] + '"></i>' + c[0] + " " + cats[k] + "곳</div>";
+        });
+        var el = document.createElement("div");
+        el.id = "legend";
+        el.innerHTML = h;
+        document.body.appendChild(el);
       }
 
       function highlight() {
@@ -64,7 +93,16 @@
           PINS[String(r[2])] = { el: pin(map, r[0], r[1], "", String(r[2])), lat: r[0], lng: r[1] };
           bounds.extend(new km.LatLng(r[0], r[1]));
         });
-        ex.forEach(function (e) { pin(map, e[0], e[1], "x", "×"); bounds.extend(new km.LatLng(e[0], e[1])); });
+        var cats = {};
+        if (q.r) document.body.classList.add("rain");
+        ex.forEach(function (e) {
+          var k = EX_CAT[e[2]] ? e[2] : "o";
+          cats[k] = (cats[k] || 0) + 1;
+          var el2 = pin(map, e[0], e[1], "x", "×");
+          el2.style.setProperty("--c", EX_CAT[k][1]);
+          bounds.extend(new km.LatLng(e[0], e[1]));
+        });
+        legend(!!q.r, cats);
         if (dest) { pin(map, dest[0], dest[1], "d", "★"); bounds.extend(new km.LatLng(dest[0], dest[1])); }
         map.setBounds(bounds);
         MAP = map;

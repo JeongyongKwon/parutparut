@@ -122,7 +122,7 @@ async def _geocode(query: str | None) -> tuple[float, float, str] | None:
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v7.html"
+WIDGET_URI = "ui://widget/parking-v8.html"
 
 @mcp.resource(
     WIDGET_URI,
@@ -156,6 +156,7 @@ async def recommend_parking(
     """목적지 주변 주차장을 침수 위험을 반영해 최대 5곳 추천한다(제외된 주차장과 사유 포함).
 
     화면 규칙: 결과 화면(위젯)에 지도·순위 목록·제외 목록이 이미 표시된다. 웹검색이나 ChatGPT 자체 지도·위치 카드, 표를 따로 만들지 않고, 결과를 요약하는 1~3문장만 덧붙인다. '주차' 추천 요청(예: 서울역 근처 주차장)은 웹검색 대신 반드시 이 도구를 먼저 호출한다.
+    답변 규칙: 답변은 "파릇파릇 침수 위험 반영 추천 결과입니다."로 시작한다. ChatGPT 자체 지식이나 웹에서 찾은 다른 주차장·추천을 섞지 않는다. 호우 가정(simulate_rain)을 켰더라도 "호우 시로 가정하겠습니다" 같은 안내 문장은 채팅에 쓰지 않는다(위젯 배지가 이미 표시한다).
     사용 규칙: 출발지를 말하지 않았어도 되묻지 말고 목적지만으로 바로 호출한다. 결과는 recommendations의 rank 순서
     그대로 전달하고, '개인적으로 추천', '목적별 추천'처럼 별도의 추천을 만들지 않는다.
     요금·운전시간·도보거리 상한, simulate_rain 같은 선택 인자는 사용자가 말하지 않았으면 묻지 말고 비워 둔다.
@@ -204,6 +205,8 @@ async def recommend_parking(
     result["simulated_rain"] = simulate_rain
     result["assistant_guidance"] = (
         "지도·순위 목록·제외 목록은 위젯이 이미 보여준다. ChatGPT 자체 지도, 위치 카드, 표, 목록을 새로 만들지 않고 웹검색도 하지 않는다. 답변은 핵심 요약 1~3문장과 주의사항 한 줄로 끝낸다. "
+        "답변은 '파릇파릇 침수 위험 반영 추천 결과입니다.'로 시작하고, ChatGPT 자체 지식이나 웹에서 찾은 다른 주차장·추천을 섞지 않는다. "
+        "호우 가정을 켰더라도 '호우 시로 가정하겠습니다' 같은 안내 문장은 채팅에 쓰지 않는다(위젯 배지가 표시한다). "
         "추천은 recommendations의 rank 순서 그대로 전달한다. '개인적으로 추천', '목적별 추천' 같은 별도 추천을 만들지 않는다. "
         "요금·운전시간·도보거리는 이 결과의 값만 쓴다. 출발지나 선택 조건을 모르면 되묻지 말고, 현재 위치를 알려주면 다시 계산해 주겠다고만 안내한다.")
     if origin_lat is None or origin_lng is None:
