@@ -297,8 +297,8 @@
           text: "호우특보 상태를 확인하지 못함",
         };
         var sub = d.simulated_rain
-          ? "시연용 호우 · 실제 기상 아님"
-          : "이번 규칙의 제외 조건에 해당하지 않음";
+          ? "파릇파릇 침수 위험 반영 추천 · 시연용 호우 · 실제 기상 아님"
+          : "파릇파릇 침수 위험 반영 추천 · 이번 규칙의 제외 조건에 해당하지 않음";
         return (
           '<div class="head"><div><div class="title">' +
           esc(title) +
@@ -347,11 +347,43 @@
         return h;
       }
 
+      // 제외 사유 분류(지도 핀 색·범례와 목록 점 색에 같이 쓴다)
+      var EX_CAT = {
+        u: { label: "도시침수지도 포함", color: "#d97706" },
+        l: { label: "지방하천 침수지도 포함", color: "#c2332b" },
+        n: { label: "국가하천 침수지도 포함", color: "#7f1d1d" },
+        g: { label: "호우특보 시 지하·주차타워", color: "#374151" },
+        o: { label: "기타 제외 사유", color: "#6b7280" },
+      };
+      function exCat(e) {
+        var t = String((e && e.reason_code) || "") + " " + String((e && e.reason) || "");
+        if (/underground|tower|지하|주차타워/.test(t)) return "g";
+        if (/national|국가하천/.test(t)) return "n";
+        if (/local|지방하천|하천/.test(t)) return "l";
+        if (/urban|도시/.test(t)) return "u";
+        return "o";
+      }
+      function dot(e) {
+        return (
+          '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:' +
+          EX_CAT[exCat(e)].color +
+          '"></span>'
+        );
+      }
+      // 처음 보는 사람도 이해하도록 상황에 맞는 제목을 쓴다
+      function exTitle(d, n) {
+        var lv = (d.rain_warning || {}).level;
+        var rainy = d.simulated_rain || lv === "advisory" || lv === "warning";
+        return (rainy ? "호우 위험 지역 내 위험 주차장 " : "침수 위험 지역 내 위험 주차장 ") + n + "곳";
+      }
+
       function excluded(d, ui) {
         var ex = d.excluded || [];
         if (ex.length === 1)
           return (
-            '<div class="ex"><b>제외 1곳 · ' +
+            '<div class="ex"><b>' +
+            esc(exTitle(d, 1)) +
+            " · " +
             esc(ex[0].name) +
             "</b><div>" +
             esc(ex[0].reason) +
@@ -362,15 +394,15 @@
           ? ex
               .map(function (e) {
                 return (
-                  "<div><b>" + esc(e.name) + "</b> " + esc(e.reason) + "</div>"
+                  "<div>" + dot(e) + "<b>" + esc(e.name) + "</b> " + esc(e.reason) + "</div>"
                 );
               })
               .join("")
           : "";
         return (
-          '<div class="ex"><b>제외 ' +
-          ex.length +
-          '곳</b><button data-toggle="exOpen">' +
+          '<div class="ex"><b>' +
+          esc(exTitle(d, ex.length)) +
+          '</b><button data-toggle="exOpen">' +
           (ui.exOpen ? "접기" : "전체 보기") +
           "</button>" +
           list +
@@ -510,9 +542,10 @@
             if (r.lat != null && r.lng != null) p.push([r.lat, r.lng, r.rank]);
           });
         (d.excluded || []).forEach(function (e) {
-          if (e.lat != null && e.lng != null) x.push([e.lat, e.lng]);
+          if (e.lat != null && e.lng != null) x.push([e.lat, e.lng, exCat(e)]);
         });
-        var q = { p: p, x: x };
+        var lv = (d.rain_warning || {}).level;
+        var q = { p: p, x: x, r: d.simulated_rain || lv === "advisory" || lv === "warning" ? 1 : 0 };
         if (d.destination && d.destination.lat != null)
           q.d = [d.destination.lat, d.destination.lng];
         return MAP_ORIGIN + "/map-embed?q=" + encodeURIComponent(JSON.stringify(q));
