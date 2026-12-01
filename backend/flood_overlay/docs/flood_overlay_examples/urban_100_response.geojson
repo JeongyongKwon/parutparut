@@ -1,0 +1,178 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "urban_41115_100:r1:p1",
+      "bbox": [
+        126.9890602,
+        37.2855697,
+        126.9890715,
+        37.2855787
+      ],
+      "properties": {
+        "layer_id": "urban_41115_100",
+        "flood_type": "urban",
+        "return_period_years": 100,
+        "district_code": "41115",
+        "depth_code": "N334",
+        "source_record": 1,
+        "source_attributes": {
+          "SEG_CODE": "N334",
+          "FLDLV_FREQ": "100",
+          "SGG_CD": "41115"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              126.9890715,
+              37.2855787
+            ],
+            [
+              126.9890602,
+              37.2855787
+            ],
+            [
+              126.9890602,
+              37.2855697
+            ],
+            [
+              126.9890715,
+              37.2855787
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "urban_41115_100:r1:p2",
+      "bbox": [
+        126.9890609,
+        37.2855787,
+        126.9891327,
+        37.2856276
+      ],
+      "properties": {
+        "layer_id": "urban_41115_100",
+        "flood_type": "urban",
+        "return_period_years": 100,
+        "district_code": "41115",
+        "depth_code": "N334",
+        "source_record": 1,
+        "source_attributes": {
+          "SEG_CODE": "N334",
+          "FLDLV_FREQ": "100",
+          "SGG_CD": "41115"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              126.9890715,
+              37.2855787
+            ],
+            [
+              126.9891199,
+              37.2855833
+            ],
+            [
+              126.9891327,
+              37.2856168
+            ],
+            [
+              126.9890609,
+              37.2856276
+            ],
+            [
+              126.9890715,
+              37.2855787
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "urban_41115_100:r1:p3",
+      "bbox": [
+        126.9889992,
+        37.2857104,
+        126.9890453,
+        37.2857356
+      ],
+      "properties": {
+        "layer_id": "urban_41115_100",
+        "flood_type": "urban",
+        "return_period_years": 100,
+        "district_code": "41115",
+        "depth_code": "N334",
+        "source_record": 1,
+        "source_attributes": {
+          "SEG_CODE": "N334",
+          "FLDLV_FREQ": "100",
+          "SGG_CD": "41115"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              126.9890453,
+              37.2857278
+            ],
+            [
+              126.9890256,
+              37.2857356
+            ],
+            [
+              126.9889992,
+              37.2857104
+            ],
+            [
+              126.9890453,
+              37.2857278
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "numberMatched": 628,
+  "numberReturned": 3,
+  "meta": {
+    "schema_version": "1.1",
+    "dataset_version": "2e101ab42f6fcc8503e6",
+    "view_mode": "layers",
+    "label": "침수예상 영역(선택 시나리오)",
+    "source_layer_count": 1,
+    "purpose": "map_display_only",
+    "coordinate_order": "longitude,latitude",
+    "bbox_filter": [
+      126.97,
+      37.25,
+      127.03,
+      37.31
+    ],
+    "spatial_filter": "bbox_intersection",
+    "selected_layer_ids": [
+      "urban_41115_100"
+    ],
+    "offset": 0,
+    "next_offset": 3,
+    "has_more": true,
+    "page_reason": "limit"
+  },
+  "bbox": [
+    126.9889992,
+    37.2855697,
+    126.9891327,
+    37.2857356
+  ]
+}
