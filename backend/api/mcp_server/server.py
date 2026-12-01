@@ -121,8 +121,35 @@ async def _geocode(query: str | None) -> tuple[float, float, str] | None:
         return None
 
 
+# ── 입력 검사 (수원 밖 · 이상 좌표 · 잘못된 조건은 API를 부르기 전에 막는다) ──
+# 서비스 범위: 수원시(영통·광교 포함). 경계에 여유를 조금 둔 직사각형이다.
+_SUWON_BOX = {"lat": (37.19, 37.34), "lng": (126.91, 127.11)}
+_KOREA_BOX = {"lat": (33.0, 39.0), "lng": (124.0, 132.0)}
+OUT_OF_AREA_MSG = "현재 수원 지역 주차장만 지원합니다. 수원 안의 목적지를 알려주세요."
+_NO_FALLBACK = ("이 안내만 전달한다. 웹검색이나 ChatGPT 자체 지식으로 다른 주차장을 찾아 추천하지 않는다. "
+                "수원 안의 장소 이름으로 다시 물어봐 달라고 한 줄로 안내한다.")
+
+
+def _in_box(lat, lng, box) -> bool:
+    return lat is not None and lng is not None and box["lat"][0] <= lat <= box["lat"][1] and box["lng"][0] <= lng <= box["lng"][1]
+
+
+def _error(msg: str) -> dict[str, Any]:
+    return {"error": msg, "disclaimer": DISCLAIMER, "assistant_guidance": f"{msg} {_NO_FALLBACK}"}
+
+
+def _check_preferences(max_fee_per_hour, max_drive_min, max_walk_m) -> str | None:
+    if max_fee_per_hour is not None and max_fee_per_hour < 0:
+        return "시간당 요금 상한은 0원 이상으로 입력해 주세요."
+    if max_drive_min is not None and max_drive_min < 1:
+        return "운전시간 상한은 1분 이상으로 입력해 주세요."
+    if max_walk_m is not None and max_walk_m < 50:
+        return "도보거리 상한은 50m 이상으로 입력해 주세요."
+    return None
+
+
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v8.html"
+WIDGET_URI = "ui://widget/parking-v10.html"
 
 @mcp.resource(
     WIDGET_URI,
@@ -180,10 +207,20 @@ async def recommend_parking(
         destination_lat, destination_lng = dest[0], dest[1]
         destination_name = destination_name or destination_query
     if destination_lat is None or destination_lng is None:
-        return {"error": "목적지를 찾지 못했습니다. 장소 이름을 다시 알려주세요.", "disclaimer": DISCLAIMER}
+        return _error("수원 지역에서 목적지를 찾지 못했습니다. 수원 안의 장소 이름을 다시 알려주세요. (현재 수원 지역 주차장만 지원합니다.)")
+    if not _in_box(destination_lat, destination_lng, _KOREA_BOX):
+        return _error("목적지 위치가 올바르지 않습니다. 수원 안의 장소 이름을 다시 알려주세요.")
+    if not _in_box(destination_lat, destination_lng, _SUWON_BOX):
+        return _error(OUT_OF_AREA_MSG)
+    bad = _check_preferences(max_fee_per_hour, max_drive_min, max_walk_m)
+    if bad:
+        return _error(bad)
     org = await _geocode(origin_query)
     if org:
         origin_lat, origin_lng = org[0], org[1]
+    # 출발지 좌표가 이상하면(0,0 등) 목적지로 대신한다. 수원 밖 출발지는 정상이므로 막지 않는다.
+    if origin_lat is not None and origin_lng is not None and not _in_box(origin_lat, origin_lng, _KOREA_BOX):
+        origin_lat = origin_lng = None
     body = {
         "origin": {"lat": origin_lat if origin_lat is not None else destination_lat,
                    "lng": origin_lng if origin_lng is not None else destination_lng},
@@ -198,8 +235,12 @@ async def recommend_parking(
         try:
             r = await client.post("/api/recommend", json=body)
             r.raise_for_status()
+        except httpx.HTTPStatusError as e:
+            if e.response.status_code == 422:
+                return _error("입력한 조건을 확인해 주세요. 요금은 0원 이상, 운전시간은 1분 이상, 도보거리는 50m 이상이어야 합니다.")
+            return _error(f"추천 API 호출에 실패했습니다(HTTP {e.response.status_code}). 잠시 후 다시 시도해 주세요.")
         except httpx.HTTPError as e:
-            return {"error": f"추천 API 호출에 실패했습니다({type(e).__name__}).", "disclaimer": DISCLAIMER}
+            return _error(f"추천 API 호출에 실패했습니다({type(e).__name__}). 잠시 후 다시 시도해 주세요.")
     result = shape_response(r.json())
     result["destination"] = {"name": destination_name, "lat": destination_lat, "lng": destination_lng}
     result["simulated_rain"] = simulate_rain
@@ -209,6 +250,10 @@ async def recommend_parking(
         "호우 가정을 켰더라도 '호우 시로 가정하겠습니다' 같은 안내 문장은 채팅에 쓰지 않는다(위젯 배지가 표시한다). "
         "추천은 recommendations의 rank 순서 그대로 전달한다. '개인적으로 추천', '목적별 추천' 같은 별도 추천을 만들지 않는다. "
         "요금·운전시간·도보거리는 이 결과의 값만 쓴다. 출발지나 선택 조건을 모르면 되묻지 말고, 현재 위치를 알려주면 다시 계산해 주겠다고만 안내한다.")
+    if not result.get("recommendations"):
+        result["assistant_guidance"] += (
+            " 추천 가능한 주차장이 0곳이다. 웹검색이나 ChatGPT 자체 지식으로 다른 주차장을 추천하지 않는다. "
+            "조건(요금·운전시간·도보거리 상한)을 완화하거나 다른 장소로 다시 검색해 보라고 한 줄로 안내한다.")
     if origin_lat is None or origin_lng is None:
         result.setdefault("notes", []).append(
             "현재 위치를 입력하지 않아 운전시간은 목적지를 기준으로 계산한 값입니다.")
