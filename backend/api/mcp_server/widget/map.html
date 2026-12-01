@@ -53,7 +53,7 @@
       };
 
       function legend(rain, cats) {
-        var h = '<div><i class="rd" style="background:' + (rain ? "#7c3aed" : "#16a34a") + '"></i>' + (rain ? "추천(호우 가정)" : "추천(평시)") + "</div>";
+        var h = '<div><i class="rd" style="background:' + (rain ? "#7c3aed" : "#16a34a") + '"></i>' + (rain ? "추천(호우경보)" : "추천(평시)") + "</div>";
         h += '<div><i class="rd" style="background:#2563eb"></i>목적지 ★</div>';
         Object.keys(cats).forEach(function (k) {
           var c = EX_CAT[k] || EX_CAT.o;

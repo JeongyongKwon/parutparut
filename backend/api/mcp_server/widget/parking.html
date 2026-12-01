@@ -297,7 +297,7 @@
           text: "호우특보 상태를 확인하지 못함",
         };
         var sub = d.simulated_rain
-          ? "파릇파릇 침수 위험 반영 추천 · 시연용 호우 · 실제 기상 아님"
+          ? "시연을 위해 호우경보 상황을 가정해 추천했어요"
           : "파릇파릇 침수 위험 반영 추천 · 이번 규칙의 제외 조건에 해당하지 않음";
         return (
           '<div class="head"><div><div class="title">' +
@@ -310,7 +310,7 @@
           ' <span class="badge">' +
           esc(
             d.simulated_rain
-              ? "시연용 호우"
+              ? "호우경보"
               : w.level === "none"
                 ? "호우특보 없음"
                 : w.text,

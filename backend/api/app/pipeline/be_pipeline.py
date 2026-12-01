@@ -64,7 +64,9 @@ async def _warning_status(client: httpx.AsyncClient, simulate: bool, warnings: l
     """수원 호우특보 상태와 BE에 넘길 warning_metadata. 조회 실패는 unknown(none으로 바꾸지 않는다)."""
     meta = {"area": settings.warning_area_name, "source": "기상청 기상특보 조회서비스(getPwnStatus)"}
     if simulate:
-        return "none", {**meta, "source": "시연용(실제 특보 아님)"}
+        # 시연: 기상청에서 호우경보가 발령된 상황과 똑같이 처리한다(특보 필터 포함)
+        warnings.append(f"{settings.warning_area_name}에 호우경보가 발효 중입니다. (시연 가정)")
+        return "warning", {**meta, "source": "시연 가정(호우경보)", "detail": "시연을 위해 호우경보 발효를 가정"}
     if settings.use_mock_kma or not settings.kma_service_key:
         return "unknown", {**meta, "detail": "기상청 키 없음 또는 mock"}
     st = await fetch_warning(client)
@@ -99,7 +101,8 @@ async def _weather_rows(
             rows.append({"nx": nx, "ny": ny, "weather": {
                 "current_mm_h": SIM_CURRENT, "forecast_mm_h": list(SIM_FORECAST),
                 "recent_cum_mm": None, "window_h": None, "degraded": False,
-                "warning_level": "none", "source": "시연용 가상 강수량"}})
+                "warning_level": warning_level, "warning_metadata": dict(warning_metadata or {}),
+                "source": "시연용 가상 강수량"}})
         return rows, False
     if settings.use_mock_kma or not settings.kma_service_key:
         warnings.append("기상청 연동이 꺼져 있어 필요한 기상이 없어 후보가 제외됩니다.")
