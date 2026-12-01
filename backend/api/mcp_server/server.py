@@ -78,12 +78,16 @@ mcp = FastMCP(
         "neutral 같은 내부 등급 값이나 영어 필드 이름은 말하지 않는다. "
         "DB에 없어 평가하지 못한 주차장은 개수만 말하고 이름을 나열하지 않으며, 위험하다는 뜻이 아니라고 덧붙인다. "
         "그 이유를 검색 한도 때문이라는 식으로 추측해서 말하지 않는다. "
-        "운전시간은 현재 위치에서 주차장까지의 시간이다. 사용자가 출발지를 말했으면 origin_query에 넣는다. "
-        "출발지를 말하지 않았으면 되묻지 말고 목적지만으로 먼저 호출한 뒤, 결과 끝에 현재 위치를 알려주면 "
-        "운전시간을 다시 계산해 주겠다고 한 줄로 안내한다. "
-        "요금·운전시간·도보거리 상한과 호우 가정(simulate_rain)은 사용자가 말하지 않았으면 묻지 말고 비워 둔다. "
-        "호우 가정은 사용자가 비·호우를 가정해 달라고 분명히 말했을 때만 켠다. "
-        "장소는 사용자가 말한 이름 그대로 destination_query, origin_query에 넣는다(좌표를 추측해서 넣지 않는다). "
+        "이 서비스는 사용자의 GPS 위치를 알 수 없다. 사용자가 출발지(현재 위치)를 직접 말했을 때만 그 장소 이름을 origin_query에 넣어 "
+        "길찾기 기준 운전시간을 계산한다. 출발지를 추측해서 넣지 않는다. "
+        "출발지를 말하지 않았으면 되묻지 말고 목적지만으로 호출하고, 이때 운전시간은 출발지 기준이 아니라는 점과 "
+        "출발지를 알려주면 그 기준으로 다시 계산해 주겠다는 점을 한 줄로 안내한다. "
+        "요금·운전시간·도보거리 상한은 사용자가 말하지 않았으면 묻지 말고 비워 둔다. "
+        "simulate_rain은 시연 전용이다. 사용자가 '시연', '호우를 가정해서', '호우경보가 떴다고 치고'처럼 호우 상황을 가정해 달라고 "
+        "분명히 요청했을 때만 켠다. '비가 온다', '비가 장난 아니다', '폭우', '장마'처럼 비를 언급하거나 날씨를 묻는 말만으로는 절대 켜지 않는다. "
+        "destination_query와 origin_query에는 장소 이름만 넣는다(좌표를 추측해서 넣지 않는다). "
+        "'근처', '쪽', '앞', '2천원 이하' 같은 말이나 문장 전체를 넣지 않고, 요금·거리 조건은 해당 인자에 넣는다. "
+        "도구가 error(입력 안내)를 돌려주면 사용자가 말한 값을 바꾸거나 보정해서 다시 호출하지 말고, 그 안내 문구를 그대로 사용자에게 전달한다. "
         "추천 순위는 도구 결과의 rank 순서 그대로 전달한다. 순위를 바꾸거나 '개인적으로 추천', '목적별 추천' 같은 "
         "별도의 1순위를 만들지 않는다. 요금·운전시간·도보거리는 도구 결과의 값만 쓰고 직접 계산하거나 바꾸지 않는다."
     ),
@@ -100,23 +104,108 @@ mcp = FastMCP(
 _SUWON = (127.0286, 37.2636)  # 수원시청 부근(경도, 위도). 수원 안의 결과가 먼저 나오게 한다.
 
 
+# 질문에 붙은 수식어("쪽·앞·근처·외래")를 떼고 검색한다. 장소 이름이 아닌 말이 섞이면 카카오가 못 찾는다.
+_MODIFIERS = ("근처", "인근", "주변", "부근", "일대", "방면", "건너편", "외래", "입구", "정문", "후문", "쪽", "앞", "옆")
+
+
+def _clean_place(q: str) -> str:
+    q = q.strip()
+    changed = True
+    while changed:
+        changed = False
+        for m in _MODIFIERS:
+            if q.endswith(m) and len(q) - len(m) >= 2:
+                q = q[: -len(m)].strip()
+                changed = True
+    return q
+
+
+def _norm(t: str) -> str:
+    return "".join(ch for ch in (t or "") if ch.isalnum()).lower()
+
+
+# DB에 등록된 주차장 이름으로 물으면 카카오가 아니라 DB 좌표를 먼저 쓴다. 처음 한 번만 불러 와 보관한다.
+_PARKING_CACHE: list[tuple[str, float, float, str]] | None = None
+
+
+async def _db_parkings() -> list[tuple[str, float, float, str]]:
+    global _PARKING_CACHE
+    if _PARKING_CACHE is not None:
+        return _PARKING_CACHE
+    rows: list[tuple[str, float, float, str]] = []
+    try:
+        async with _api_client() as c:
+            for off in (0, 100, 200):
+                r = await c.get("/api/parkings", params={"limit": 100, "offset": off})
+                if r.status_code != 200:
+                    break
+                data = r.json()
+                items = data if isinstance(data, list) else (data.get("items") or data.get("parkings") or [])
+                for it in items:
+                    lat, lng, name = it.get("latitude"), it.get("longitude"), it.get("name")
+                    if name and lat is not None and lng is not None:
+                        rows.append((_norm(name), float(lat), float(lng), name))
+                if len(items) < 100:
+                    break
+    except Exception:
+        return []
+    if rows:
+        _PARKING_CACHE = rows
+    return rows
+
+
+async def _match_db_parking(query: str) -> tuple[float, float, str] | None:
+    q = _norm(query)
+    if len(q) < 4:
+        return None
+    for n, lat, lng, name in await _db_parkings():
+        if q == n or (len(n) >= 6 and n in q):
+            return lat, lng, name
+    return None
+
+
+async def _kakao_docs(c: httpx.AsyncClient, key: str, q: str, with_radius: bool) -> list[dict]:
+    params: dict[str, Any] = {"query": q, "x": _SUWON[0], "y": _SUWON[1], "size": 15}
+    if with_radius:
+        params["radius"] = 20000
+    r = await c.get("https://dapi.kakao.com/v2/local/search/keyword.json",
+                    headers={"Authorization": f"KakaoAK {key}"}, params=params)
+    r.raise_for_status()
+    return r.json().get("documents") or []
+
+
+def _pick_in_suwon(docs: list[dict], q: str) -> tuple[float, float, str] | None:
+    # 결과가 여러 개일 때 수원 안에 있는 곳을 먼저 고른다("시청역"이 서울 시청역으로 잡히는 문제 방지)
+    for d in docs:
+        lat, lng = float(d["y"]), float(d["x"])
+        if _in_box(lat, lng, _SUWON_BOX):
+            return lat, lng, d.get("place_name") or q
+    return None
+
+
 async def _geocode(query: str | None) -> tuple[float, float, str] | None:
     key = getattr(settings, "kakao_rest_api_key", "") or ""
     if not query or not query.strip() or not key or getattr(settings, "use_mock_kakao", False):
         return None
     try:
+        hit = await _match_db_parking(query)
+        if hit:
+            return hit
+        cleaned = _clean_place(query)
+        cands = [cleaned] + ([query.strip()] if cleaned != query.strip() else [])
+        fallback = None
         async with httpx.AsyncClient(timeout=5) as c:
-            r = await c.get(
-                "https://dapi.kakao.com/v2/local/search/keyword.json",
-                headers={"Authorization": f"KakaoAK {key}"},
-                params={"query": query.strip(), "x": _SUWON[0], "y": _SUWON[1], "radius": 20000, "size": 1},
-            )
-            r.raise_for_status()
-            docs = r.json().get("documents") or []
-        if not docs:
-            return None
-        d = docs[0]
-        return float(d["y"]), float(d["x"]), d.get("place_name") or query
+            for q in cands:
+                for with_radius in (True, False):
+                    docs = await _kakao_docs(c, key, q, with_radius)
+                    hit = _pick_in_suwon(docs, q)
+                    if hit:
+                        return hit
+                    if docs and fallback is None and not with_radius:
+                        d = docs[0]
+                        fallback = float(d["y"]), float(d["x"]), d.get("place_name") or q
+        # 수원 안에는 없지만 장소는 찾았다: 수원 밖 좌표를 돌려줘 "수원 지역만 지원" 안내가 나오게 한다
+        return fallback
     except Exception:
         return None
 
@@ -126,8 +215,8 @@ async def _geocode(query: str | None) -> tuple[float, float, str] | None:
 _SUWON_BOX = {"lat": (37.19, 37.34), "lng": (126.91, 127.11)}
 _KOREA_BOX = {"lat": (33.0, 39.0), "lng": (124.0, 132.0)}
 OUT_OF_AREA_MSG = "현재 수원 지역 주차장만 지원합니다. 수원 안의 목적지를 알려주세요."
-_NO_FALLBACK = ("이 안내만 전달한다. 웹검색이나 ChatGPT 자체 지식으로 다른 주차장을 찾아 추천하지 않는다. "
-                "수원 안의 장소 이름으로 다시 물어봐 달라고 한 줄로 안내한다.")
+_NO_FALLBACK = ("이 안내 문구를 그대로 사용자에게 전달한다. 사용자가 말한 값을 바꾸거나 보정해서 도구를 다시 호출하지 않는다. "
+                "웹검색이나 ChatGPT 자체 지식으로 다른 주차장을 찾아 추천하지 않는다.")
 
 
 def _in_box(lat, lng, box) -> bool:
@@ -187,11 +276,12 @@ async def recommend_parking(
     사용 규칙: 출발지를 말하지 않았어도 되묻지 말고 목적지만으로 바로 호출한다. 결과는 recommendations의 rank 순서
     그대로 전달하고, '개인적으로 추천', '목적별 추천'처럼 별도의 추천을 만들지 않는다.
     요금·운전시간·도보거리 상한, simulate_rain 같은 선택 인자는 사용자가 말하지 않았으면 묻지 말고 비워 둔다.
-    simulate_rain은 사용자가 비·호우를 가정해 달라고 분명히 말했을 때만 true로 넣고, 호우를 가정할지 되묻지 않는다.
+    simulate_rain은 시연 전용이다. 사용자가 '시연', '호우를 가정해서'처럼 호우 상황을 가정해 달라고 분명히 요청했을 때만 true로 넣는다. 비가 온다·비가 장난 아니다·폭우·장마처럼 비를 언급하거나 날씨를 묻는 말만으로는 절대 true로 넣지 않는다. 호우를 가정할지 되묻지 않는다.
+    입력 오류: 결과에 error가 있으면 사용자가 말한 값(예: 도보 30m)을 바꾸거나 보정해서 다시 호출하지 말고, error 문구를 그대로 사용자에게 전달한다.
 
     Args:
-        destination_query: 목적지 장소 이름(예: 화서역, 화서시장). 사용자가 말한 이름 그대로 넣는다. 서버가 좌표로 바꾼다.
-        origin_query: 출발지(현재 위치) 장소 이름(예: 수원역). 사용자가 말했을 때만 넣는다. 말하지 않았으면 되묻지 말고 비워 둔다. 서버가 좌표로 바꾼다.
+        destination_query: 목적지 장소 이름만(예: 화서역, 화서시장, 월드컵경기장). "근처", "쪽", "앞", 요금·거리 조건, 문장 전체는 넣지 않는다(조건은 아래 해당 인자에 넣는다). 서버가 좌표로 바꾼다.
+        origin_query: 출발지(현재 위치) 장소 이름만(예: 수원역). 사용자가 직접 말했을 때만 넣는다(GPS를 알 수 없으므로 추측하지 않는다). 말하지 않았으면 되묻지 말고 비워 둔다. 서버가 좌표로 바꾼다.
         destination_lat: 목적지 위도(WGS84). 장소 이름을 넣었으면 생략한다.
         destination_lng: 목적지 경도(WGS84). 장소 이름을 넣었으면 생략한다.
         origin_lat: 현재 위치 위도. 출발지 이름을 넣었으면 생략한다. 비우면 목적지를 대신 쓰며, 이때 운전시간은 목적지 기준 값이 된다.
@@ -199,7 +289,7 @@ async def recommend_parking(
         max_fee_per_hour: 시간당 요금 상한(원). 사용자가 말했을 때만 넣고, 묻지 않는다.
         max_drive_min: 현재 위치→주차장 운전시간 상한(분). 사용자가 말했을 때만 넣고, 묻지 않는다.
         max_walk_m: 주차장→목적지 도보거리 상한(m). 사용자가 말했을 때만 넣고, 묻지 않는다.
-        simulate_rain: 시연용. 사용자가 비·호우를 가정해 달라고 분명히 말했을 때만 true(실제 기상 아님). 말하지 않았으면 비워 두고 되묻지 않는다.
+        simulate_rain: 시연 전용(실제 기상 아님). 사용자가 "시연", "호우를 가정해서"라고 분명히 요청했을 때만 true. 비·폭우·장마를 언급하거나 날씨를 묻는 말만으로는 켜지 않는다. 기본은 비워 두고 되묻지 않는다.
         destination_name: 목적지 이름(예: 화서시장). 위젯 제목에 쓴다. 비우면 destination_query를 쓴다.
     """
     dest = await _geocode(destination_query)
