@@ -1,0 +1,4 @@
+# Only needed when converting SHP again. Serving uses the Python standard library.
+pyshp==2.3.1
+pyproj==3.7.2
+shapely==2.1.2

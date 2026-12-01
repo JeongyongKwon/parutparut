@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "national_river_41113_100:r1:p1",
+      "bbox": [
+        127.0213089,
+        37.2247801,
+        127.0219604,
+        37.2251898
+      ],
+      "properties": {
+        "layer_id": "national_river_41113_100",
+        "flood_type": "national_river",
+        "return_period_years": 100,
+        "district_code": "41113",
+        "depth_code": "N333",
+        "source_record": 1,
+        "source_attributes": {
+          "SEG_CODE": "N333",
+          "FLDLV_FREQ": "100",
+          "SGG_CD": "41113"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              127.0218371,
+              37.2251898
+            ],
+            [
+              127.0213089,
+              37.22504
+            ],
+            [
+              127.0214467,
+              37.2247801
+            ],
+            [
+              127.0217399,
+              37.2248891
+            ],
+            [
+              127.0219604,
+              37.2250572
+            ],
+            [
+              127.0218371,
+              37.2251898
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "numberMatched": 1,
+  "numberReturned": 1,
+  "meta": {
+    "schema_version": "1.1",
+    "dataset_version": "2e101ab42f6fcc8503e6",
+    "view_mode": "layers",
+    "label": "침수예상 영역(선택 시나리오)",
+    "source_layer_count": 1,
+    "purpose": "map_display_only",
+    "coordinate_order": "longitude,latitude",
+    "bbox_filter": [
+      126.9,
+      37.15,
+      127.2,
+      37.4
+    ],
+    "spatial_filter": "bbox_intersection",
+    "selected_layer_ids": [
+      "national_river_41113_100"
+    ],
+    "offset": 0,
+    "next_offset": null,
+    "has_more": false,
+    "page_reason": null
+  },
+  "bbox": [
+    127.0213089,
+    37.2247801,
+    127.0219604,
+    37.2251898
+  ]
+}

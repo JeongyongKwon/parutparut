@@ -1,0 +1,19 @@
+{
+  "bbox": [
+    126.97,
+    37.25,
+    127.03,
+    37.31
+  ],
+  "flood_types": [
+    "urban"
+  ],
+  "return_periods": [
+    200
+  ],
+  "district_codes": [
+    "41115"
+  ],
+  "limit": 3,
+  "offset": 0
+}
