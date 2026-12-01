@@ -1,0 +1,6 @@
+# Deploy only generated weather views and metadata.
+*.sqlite*
+full/
+display/
+merged/
+build_state/

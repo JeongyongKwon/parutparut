@@ -1,180 +1,234 @@
-"""Read-only overlay queries; no FastAPI, GIS package, network or DB mutations."""
+"""Read precompiled weather maps using only the Python standard library."""
 
 from __future__ import annotations
 
+import copy
+import gzip
+import hashlib
 import json
 import math
-import sqlite3
-import zlib
-from contextlib import closing
+from functools import lru_cache
 from pathlib import Path
-from typing import Iterable, Sequence
+
+from .files import json_bytes
+from .rules import rule_signature, select_weather
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "flood_overlay_data"
-KINDS = {"urban", "local_river", "national_river"}
+_UNSET = object()
 
 
 class OverlayQueryError(ValueError):
-    """Invalid filters; an API adapter should map this to HTTP 422."""
+    """Invalid input. An HTTP adapter should return 422."""
 
 
 class OverlayTooLargeError(OverlayQueryError):
-    """One polygon exceeds the page budget. Map to HTTP 413 and ask to zoom/filter."""
+    """A feature or response exceeds the page budget. Return 413."""
 
 
-def _integers(values: Iterable[int] | None, label: str) -> list[int] | None:
-    if values is None:
-        return None
-    result = list(values)
-    if not result or any(type(x) is not int or x <= 0 for x in result):
-        raise OverlayQueryError(f"{label} must contain positive integers")
-    return sorted(set(result))
-
-
-def validate_bbox(bbox: Sequence[float] | None) -> tuple[float, ...] | None:
+def validate_bbox(bbox):
     if bbox is None:
         return None
-    if len(bbox) != 4 or any(isinstance(x, bool) for x in bbox):
-        raise OverlayQueryError("bbox must be [west, south, east, north]")
+    if not isinstance(bbox, (tuple, list)) or len(bbox) != 4 or any(isinstance(x, bool) for x in bbox):
+        raise OverlayQueryError("bbox must be [west,south,east,north]")
     try:
-        w, s, e, n = (float(x) for x in bbox)
+        w, s, e, n = map(float, bbox)
     except (TypeError, ValueError) as exc:
-        raise OverlayQueryError("bbox must contain four finite numbers") from exc
-    if not all(math.isfinite(x) for x in (w, s, e, n)):
-        raise OverlayQueryError("bbox must contain four finite numbers")
-    if not (-180 <= w < e <= 180 and -90 <= s < n <= 90):
-        raise OverlayQueryError("bbox must be ordered WGS84 bounds; no antimeridian crossing")
+        raise OverlayQueryError("bbox must contain finite numbers") from exc
+    if not all(math.isfinite(x) for x in (w, s, e, n)) or not (-180 <= w < e <= 180 and -90 <= s < n <= 90):
+        raise OverlayQueryError("bbox must contain ordered WGS84 bounds")
     return w, s, e, n
 
 
+def intersects(a, b):
+    return a is None or b is not None and a[0] <= b[2] and a[2] >= b[0] and a[1] <= b[3] and a[3] >= b[1]
+
+
+def _ring_location(ring, x, y):
+    inside = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+        cross = (x - x1) * (y2 - y1) - (y - y1) * (x2 - x1)
+        if abs(cross) <= 1e-14 and min(x1, x2) <= x <= max(x1, x2) and min(y1, y2) <= y <= max(y1, y2):
+            return 0  # Boundary is included, including a hole's boundary.
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return 1 if inside else -1
+
+
+def covers_point(feature, lon, lat):
+    if not intersects((lon, lat, lon, lat), feature["bbox"]):
+        return False
+    geometry = feature["geometry"]
+    polygons = [geometry["coordinates"]] if geometry["type"] == "Polygon" else geometry["coordinates"]
+    for rings in polygons:
+        outer = _ring_location(rings[0], lon, lat)
+        if outer == 0:
+            return True
+        if outer == 1:
+            holes = [_ring_location(ring, lon, lat) for ring in rings[1:]]
+            if 0 in holes or 1 not in holes:
+                return True
+    return False
+
+
 class FloodOverlayStore:
-    """Create once per process; each query opens a short-lived read-only connection.
+    """Immutable data, bounded four-chunk cache, no writes or GIS imports."""
 
-    The generated data directory is immutable while a process is serving it.
-    Replace the directory and restart the process for a new dataset.
-    """
-
-    def __init__(self, data_dir: str | Path = DEFAULT_DATA_DIR):
+    def __init__(self, data_dir=DEFAULT_DATA_DIR):
         self.data_dir = Path(data_dir).resolve()
-        self.index_path = self.data_dir / "overlay.sqlite"
         self._catalog = json.loads((self.data_dir / "catalog.json").read_text(encoding="utf-8"))
-        if self._catalog.get("schema_version") != "1.1":
-            raise RuntimeError("Unsupported flood overlay schema")
-        if not self.index_path.is_file():
-            raise FileNotFoundError(self.index_path)
-        with self._connect() as conn:
-            version = conn.execute("SELECT value FROM metadata WHERE key='dataset_version'").fetchone()
-            encoding = conn.execute("SELECT value FROM metadata WHERE key='feature_encoding'").fetchone()
-        if version is None or version[0] != self._catalog["dataset_version"]:
-            raise RuntimeError("catalog.json and overlay.sqlite must come from the same build")
-        if encoding is None or encoding[0] != "zlib_utf8":
-            raise RuntimeError("Unsupported flood overlay index encoding; rebuild the index")
+        if self._catalog.get("schema_version") != "2.0":
+            raise RuntimeError("Use the schema 2.0 weather dataset and matching flood_overlay code")
+        if self._catalog["policy"]["signature"] != rule_signature():
+            raise RuntimeError("Parking rules changed; rebuild weather overlay maps before serving")
+        self._grids = {(g["nx"], g["ny"]) for g in self._catalog["grids"]}
+        self._chunks = {c["file"]: c for view in self._catalog["views"].values() for c in view["chunks"]}
+        self._load = lru_cache(maxsize=4)(self._load_uncached)
 
-    def _connect(self):
-        return closing(sqlite3.connect(self.index_path.as_uri() + "?mode=ro", uri=True))
+    def catalog(self):
+        return copy.deepcopy(self._catalog)
 
-    def catalog(self) -> dict:
-        """Available layers, source coverage, file sizes and version (no geometry)."""
-        # Return a defensive copy: a caller must not mutate a shared catalog.
-        return json.loads(json.dumps(self._catalog, ensure_ascii=False))
+    def select(self, weather):
+        try:
+            return select_weather(weather)
+        except ValueError as exc:
+            raise OverlayQueryError(str(exc)) from exc
 
-    def query(
-        self, *, bbox: Sequence[float] | None = None, mode: str = 'auto',
-        flood_types: Iterable[str] | None = None,
-        return_periods: Iterable[int] | None = None,
-        district_codes: Iterable[str] | None = None,
-        limit: int = 2000, offset: int = 0,
-        max_bytes: int = 5 * 1024 * 1024,
-    ) -> dict:
-        """GeoJSON page, filtered by bounding-box overlap (not polygon clipping).
+    def _load_uncached(self, relative):
+        metadata = self._chunks[relative]
+        path = (self.data_dir / relative).resolve()
+        if not path.is_relative_to(self.data_dir):
+            raise RuntimeError("Unsafe catalog path")
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != metadata["sha256"]:
+            raise RuntimeError("Overlay chunk checksum mismatch: " + relative)
+        with gzip.open(path, "rb") as stream:
+            raw = stream.read(metadata["json_bytes"] + 1)
+        if len(raw) != metadata["json_bytes"]:
+            raise RuntimeError("Overlay chunk size mismatch: " + relative)
+        collection = json.loads(raw)
+        if len(collection["features"]) != metadata["feature_count"]:
+            raise RuntimeError("Overlay chunk feature count mismatch")
+        return collection
 
-        Continue with meta.next_offset until null. Filters and dataset_version must
-        stay fixed across pages. Default auto selects the dissolved merged area
-        unless explicit layer filters are provided. mode='layers' without filters
-        returns all separate layers. [] is invalid.
-        Absent source combinations are not evidence of no flood risk.
-        """
+    def _plan(self, weather, weather_by_grid, selected_view):
+        if sum(x is not _UNSET for x in (weather, weather_by_grid, selected_view)) != 1:
+            raise OverlayQueryError("Provide exactly one of weather, weather_by_grid or view_id; no all-scenarios default")
+        selections, plan, unknown, extra = [], {}, [], []
+        if selected_view is not _UNSET:
+            if not isinstance(selected_view, str) or selected_view not in self._catalog["views"]:
+                raise OverlayQueryError("Unknown precompiled view_id")
+            plan = dict.fromkeys(self._grids, selected_view)
+            selections = [{"status": "explicit_view", "view_id": selected_view}]
+        elif weather is not _UNSET:
+            selection = self.select(weather)
+            selections = [selection]
+            if selection["view_id"] is None:
+                unknown = sorted(self._grids)
+            else:
+                plan = dict.fromkeys(self._grids, selection["view_id"])
+        else:
+            if isinstance(weather_by_grid, dict):
+                entries = [{"nx": grid[0], "ny": grid[1], "weather": value}
+                           for grid, value in weather_by_grid.items()
+                           if isinstance(grid, tuple) and len(grid) == 2]
+                if len(entries) != len(weather_by_grid):
+                    raise OverlayQueryError("weather_by_grid keys must be (nx,ny) tuples")
+            elif isinstance(weather_by_grid, list):
+                entries = weather_by_grid
+            else:
+                raise OverlayQueryError("weather_by_grid must be a list or tuple-keyed dictionary")
+            seen = set()
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    raise OverlayQueryError("Each weather row must be a dictionary")
+                grid = (entry.get("nx"), entry.get("ny"))
+                if any(type(x) is not int or x <= 0 for x in grid) or grid in seen:
+                    raise OverlayQueryError("Weather grid coordinates must be positive, unique integers")
+                seen.add(grid)
+                selection = dict(self.select(entry.get("weather")), nx=grid[0], ny=grid[1])
+                selections.append(selection)
+                if grid not in self._grids:
+                    extra.append(grid)
+                elif selection["view_id"] is not None:
+                    plan[grid] = selection["view_id"]
+            unknown = sorted(self._grids - set(plan))
+        return selections, plan, unknown, extra
+
+    def query(self, *, weather=_UNSET, weather_by_grid=_UNSET, view_id=_UNSET,
+              bbox=None, limit=2000, offset=0, max_bytes=5 * 1024 * 1024):
         bounds = validate_bbox(bbox)
-        if mode not in {'auto', 'merged', 'layers'}:
-            raise OverlayQueryError('mode must be auto, merged or layers')
-        has_filters = any(x is not None for x in (flood_types, return_periods, district_codes))
-        if mode == 'auto':
-            mode = 'layers' if has_filters else 'merged'
-        if mode == 'merged' and has_filters:
-            raise OverlayQueryError('merged mode includes all scenarios; use layers mode for filters')
         if type(limit) is not int or not 1 <= limit <= 10000:
             raise OverlayQueryError("limit must be an integer between 1 and 10000")
         if type(offset) is not int or offset < 0:
             raise OverlayQueryError("offset must be a non-negative integer")
         if type(max_bytes) is not int or not 4096 <= max_bytes <= 20 * 1024 * 1024:
             raise OverlayQueryError("max_bytes must be between 4096 and 20971520")
-        types = None if flood_types is None else sorted(set(flood_types))
-        if types is not None and (not types or not set(types) <= KINDS):
-            raise OverlayQueryError("flood_types: urban, local_river, national_river")
-        periods = _integers(return_periods, "return_periods")
-        if periods is not None and not set(periods) <= {30, 50, 80, 100, 200, 500}:
-            raise OverlayQueryError("return_periods: 30, 50, 80, 100, 200, 500")
-        districts = None if district_codes is None else sorted(set(district_codes))
-        if districts is not None and (not districts or not set(districts) <= {"41111", "41113", "41115", "41117"}):
-            raise OverlayQueryError("district_codes: 41111, 41113, 41115, 41117")
-        clauses, args = [], []
-        for column, values in (("f.flood_type", types), ("f.return_period", periods), ("f.district_code", districts)):
-            if values is not None:
-                clauses.append(column + " IN (" + ",".join("?" for _ in values) + ")")
-                args.extend(values)
-        from_sql = 'merged_features f' if mode == 'merged' else 'features f'
-        if bounds:
-            w, s, e, n = bounds
-            bounds_table = 'merged_bounds' if mode == 'merged' else 'feature_bounds'
-            from_sql += f' JOIN {bounds_table} b ON f.fid=b.fid'
-            # RTree uses float32 outward rounding. Recheck original double bounds.
-            clauses += ["b.minx<=?", "b.maxx>=?", "b.miny<=?", "b.maxy>=?",
-                        "f.minx<=?", "f.maxx>=?", "f.miny<=?", "f.maxy>=?"]
-            args += [e, w, n, s, e, w, n, s]
-        where = " WHERE " + " AND ".join(clauses) if clauses else ""
-        selected = [x["layer_id"] for x in self._catalog["layers"]
-                    if (types is None or x["flood_type"] in types)
-                    and (periods is None or x["return_period_years"] in periods)
-                    and (districts is None or x["district_code"] in districts)]
-        if mode == 'merged':
-            selected = [self._catalog['merged']['layer_id']]
-        result = {
-            "type": "FeatureCollection", "features": [], "numberMatched": 0, "numberReturned": 0,
-            "meta": {"schema_version": "1.1", "dataset_version": self._catalog["dataset_version"],
-                     "view_mode": mode,
-                     "label": '침수예상 영역(전체 시나리오 통합)' if mode == 'merged' else '침수예상 영역(선택 시나리오)',
-                     "source_layer_count": self._catalog['merged']['source_layer_count'] if mode == 'merged' else len(selected),
-                     "purpose": "map_display_only", "coordinate_order": "longitude,latitude",
-                     "bbox_filter": list(bounds) if bounds else None, "spatial_filter": "bbox_intersection",
-                     "selected_layer_ids": selected, "offset": offset, "next_offset": None,
-                     "has_more": False, "page_reason": None},
-        }
-        # Reserve space for the envelope; enforce the final serialized byte budget too.
-        used = len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 512
-        with self._connect() as conn:
-            total = conn.execute("SELECT count(*) FROM " + from_sql + where, args).fetchone()[0]
-            rows = conn.execute("SELECT f.geojson,f.json_bytes FROM " + from_sql + where + " ORDER BY f.fid LIMIT ? OFFSET ?",
-                                [*args, limit, offset])
-            for encoded, json_bytes in rows:
-                size = json_bytes + 1
-                if used + size > max_bytes:
-                    if not result["features"]:
-                        raise OverlayTooLargeError("A single polygon exceeds max_bytes; increase the server page budget")
-                    result["meta"]["page_reason"] = "max_bytes"
-                    break
-                result["features"].append(json.loads(zlib.decompress(encoded)))
-                used += size
+        selections, plan, unknown, extra = self._plan(weather, weather_by_grid, view_id)
+        token = hashlib.sha256(json_bytes([self._catalog["dataset_version"], sorted(plan.items()), selections])).hexdigest()[:24]
+        result = {"type": "FeatureCollection", "features": [], "numberMatched": 0, "numberReturned": 0,
+            "meta": {"schema_version": "2.0", "dataset_version": self._catalog["dataset_version"],
+                "selection_token": token, "view_mode": "weather", "label": "기상 조건에 따른 침수 시나리오 영역",
+                "status": "weather_unavailable" if not plan and unknown else "partial_weather" if unknown else "ready",
+                "weather_scope": "by_grid" if weather_by_grid is not _UNSET else "uniform" if weather is not _UNSET else "explicit_view",
+                "selections": selections, "unknown_weather_grids": [list(g) for g in unknown],
+                "outside_dataset_grids": [list(g) for g in extra],
+                "purpose": "map_display_only", "coordinate_order": "longitude,latitude",
+                "bbox_filter": list(bounds) if bounds else None, "spatial_filter": "bbox_intersection",
+                "offset": offset, "next_offset": None, "has_more": False, "page_reason": None,
+                "non_map_exclusions": "Show separate parking markers for warnings, missing data and other rejection reasons."}}
+        used = len(json_bytes(result)) + 512
+        total, stopped = 0, False
+        for grid, identifier in sorted(plan.items()):
+            for chunk in self._catalog["views"][identifier]["chunks"]:
+                if (chunk["nx"], chunk["ny"]) != grid or not intersects(bounds, chunk["bbox"]):
+                    continue
+                for item in self._load(chunk["file"])["features"]:
+                    if not intersects(bounds, item["bbox"]):
+                        continue
+                    position = total
+                    total += 1
+                    if position < offset or stopped:
+                        continue
+                    size = len(json_bytes(item)) + 1
+                    if len(result["features"]) >= limit or used + size > max_bytes:
+                        if not result["features"] and used + size > max_bytes:
+                            raise OverlayTooLargeError("One feature exceeds the response budget; increase max_bytes or zoom in")
+                        stopped = True
+                        result["meta"]["page_reason"] = "limit" if len(result["features"]) >= limit else "max_bytes"
+                        continue
+                    result["features"].append(copy.deepcopy(item))
+                    used += size
         count = len(result["features"])
         more = offset + count < total
         result.update(numberMatched=total, numberReturned=count)
         result["meta"].update(has_more=more, next_offset=offset + count if more else None)
-        if more and result["meta"]["page_reason"] is None:
-            result["meta"]["page_reason"] = "limit"
-        # Bbox is the extent of returned geometry, never the requested viewport.
         if count:
             boxes = [f["bbox"] for f in result["features"]]
             result["bbox"] = [min(b[0] for b in boxes), min(b[1] for b in boxes),
                               max(b[2] for b in boxes), max(b[3] for b in boxes)]
-        if len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > max_bytes:
-            raise OverlayTooLargeError("Response envelope exceeds max_bytes")
+        if len(json_bytes(result)) > max_bytes:
+            raise OverlayTooLargeError("Response metadata exceeds max_bytes")
         return result
+
+    def parking_alignment(self, parking, weather):
+        """Expose inconsistencies; do not alter polygons to force DB agreement."""
+        from evaluate_risk import evaluate_risk
+
+        selection = self.select(weather)
+        risk = evaluate_risk(parking, weather)
+        included = None
+        if selection["view_id"] is not None:
+            grid = (parking["kma_nx"], parking["kma_ny"])
+            view = self._catalog["views"][selection["view_id"]]
+            if grid in self._grids:
+                included = any(covers_point(item, parking["longitude"], parking["latitude"])
+                    for chunk in view["chunks"] if (chunk["nx"], chunk["ny"]) == grid
+                    for item in self._load(chunk["file"])["features"])
+        map_excluded = any(x.endswith("_flood_map") for x in risk["reason_codes"])
+        checked = risk["map_evaluations"]
+        expected = True if any(x["included"] == 1 for x in checked) else (
+            None if not risk["timeline"] or any(x["included"] is None for x in checked) else False)
+        return {"parking_id": parking["parking_id"], "risk": risk, "view_id": selection["view_id"],
+                "display_included": included, "db_map_included": expected,
+                "alignment": "not_comparable" if included is None or expected is None else "matched" if included == expected else "source_db_mismatch",
+                "requires_separate_marker": risk["excluded"] and (not map_excluded or not included)}
