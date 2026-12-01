@@ -174,12 +174,20 @@ async def _kakao_docs(c: httpx.AsyncClient, key: str, q: str, with_radius: bool)
     return r.json().get("documents") or []
 
 
+# 다른 지역 이름이 앞에 붙은 장소("서울역")는 수원 안의 같은 이름 장소로 바꾸지 않는다.
+_OTHER_REGIONS = ("서울", "부산", "인천", "대구", "대전", "울산", "세종", "제주", "강릉", "속초", "전주", "여수")
+
+
 def _pick_in_suwon(docs: list[dict], q: str) -> tuple[float, float, str] | None:
     # 결과가 여러 개일 때 수원 안에 있는 곳을 먼저 고른다("시청역"이 서울 시청역으로 잡히는 문제 방지)
-    for d in docs:
-        lat, lng = float(d["y"]), float(d["x"])
-        if _in_box(lat, lng, _SUWON_BOX):
-            return lat, lng, d.get("place_name") or q
+    if q.startswith(_OTHER_REGIONS) and "수원" not in q:
+        return None
+    inside = [d for d in docs if _in_box(float(d["y"]), float(d["x"]), _SUWON_BOX)]
+    # 정류장 같은 분류 없는 장소보다 역·건물처럼 분류가 있는 장소를 먼저 고른다
+    inside.sort(key=lambda d: 0 if d.get("category_group_code") else 1)
+    if inside:
+        d = inside[0]
+        return float(d["y"]), float(d["x"]), d.get("place_name") or q
     return None
 
 
