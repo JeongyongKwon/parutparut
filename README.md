@@ -197,7 +197,7 @@ curl -X POST https://parutparut-api.vercel.app/api/recommend \
 | 권정용 (팀장) | PM · 문제 정의·기획 · 유저·전문가 인터뷰 · QA 총괄 | 010-8486-4880 / jyg02@kaist.ac.kr |
 | 송재윤 | UI/UX · 와이어프레임·디자인 · 유저 인터뷰 | 010-8585-0474 / barcarm@kaist.ac.kr |
 | 송희 | API 서버 · ChatGPT 플러그인(MCP) 개발·배포 · 외부 API 연동 | 010-8957-8205 / shee030818@kaist.ac.kr |
-| 유동우 | 백엔드 · 침수 위험 판정 규칙 · 주차장 DB 구축 | 010-9125-5871 / ydw1229@kaist.ac.kr |
+| 유동우 | GIS·데이터 분석 · 침수 위험 판정 규칙 설계 · 주차장 DB 구축 | 010-9125-5871 / ydw1229@kaist.ac.kr |
 
 
 | 구분 | 이름 | 소속 |
