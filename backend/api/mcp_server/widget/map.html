@@ -10,14 +10,15 @@
       /* 추천 핀: 평시는 초록, 호우 가정/특보 시는 보라 */
       .pin { --pc: #16a34a; width: 24px; height: 24px; border-radius: 50%; background: var(--pc); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
       body.rain .pin { --pc: #7c3aed; }
-      /* 제외(위험) 주차장: 물웅덩이 모양, 테두리 색은 제외 사유별 */
-      .pin.x { --c: #6b7280; width: 32px; height: 20px; border-radius: 50%; background: rgba(96, 165, 250, 0.38); color: var(--c); border: 2px solid var(--c); box-sizing: border-box; box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22); font-size: 13px; line-height: 1; }
+      /* 제외 주차장은 사유별 색의 ×로 표시한다. */
+      .pin.x { --c: #6b7280; background: transparent; color: var(--c); font-size: 20px; line-height: 1; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff; }
       .pin.d { background: #2563eb; }
       .pin.on { transform: scale(1.25); box-shadow: 0 0 0 3px var(--pc); }
       #legend { position: absolute; top: 8px; left: 8px; z-index: 10; background: rgba(255, 255, 255, 0.92); border-radius: 8px; padding: 6px 8px; font-size: 11px; line-height: 1.6; color: #17191c; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); max-width: 190px; }
       #legend i { display: inline-block; vertical-align: middle; margin-right: 5px; }
       #legend .rd { width: 10px; height: 10px; border-radius: 50%; }
-      #legend .pd { width: 16px; height: 10px; border-radius: 50%; background: rgba(96, 165, 250, 0.38); border: 2px solid; box-sizing: border-box; }
+      #legend .xd { width: 10px; text-align: center; font: 700 15px/1 sans-serif; }
+      #legend .flood { width: 10px; height: 10px; border-radius: 2px; background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(37, 99, 235, 0.45); box-sizing: border-box; }
     </style>
   </head>
   <body>
@@ -39,7 +40,7 @@
         var el = document.createElement("div");
         el.className = "pin " + cls;
         el.textContent = text;
-        new kakao.maps.CustomOverlay({ map: map, position: new kakao.maps.LatLng(lat, lng), content: el });
+        new kakao.maps.CustomOverlay({ map: map, position: new kakao.maps.LatLng(lat, lng), content: el, zIndex: 1 });
         return el;
       }
 
@@ -57,12 +58,136 @@
         h += '<div><i class="rd" style="background:#2563eb"></i>목적지 ★</div>';
         Object.keys(cats).forEach(function (k) {
           var c = EX_CAT[k] || EX_CAT.o;
-          h += '<div><i class="pd" style="border-color:' + c[1] + '"></i>' + c[0] + " " + cats[k] + "곳</div>";
+          h += '<div><i class="xd" aria-hidden="true" style="color:' + c[1] + '">×</i>' + c[0] + " " + cats[k] + "곳</div>";
         });
         var el = document.createElement("div");
         el.id = "legend";
         el.innerHTML = h;
+        var floodKey = document.createElement("div");
+        floodKey.innerHTML = '<i class="flood" aria-hidden="true"></i>침수 시나리오 영역';
+        floodKey.hidden = true;
+        el.appendChild(floodKey);
+        var floodStatus = document.createElement("div");
+        floodStatus.setAttribute("role", "status");
+        el.appendChild(floodStatus);
         document.body.appendChild(el);
+        return { key: floodKey, status: floodStatus };
+      }
+
+      function floodPaths(geometry, km) {
+        if (!geometry || !Array.isArray(geometry.coordinates)) return [];
+        var polygons = geometry.type === "Polygon" ? [geometry.coordinates] :
+          geometry.type === "MultiPolygon" ? geometry.coordinates : [];
+        return polygons.filter(function (rings) {
+          return Array.isArray(rings) && rings.length && rings.every(function (ring) {
+            return Array.isArray(ring) && ring.length >= 4 && ring.every(function (point) {
+              return Array.isArray(point) && Number.isFinite(point[0]) && Number.isFinite(point[1]);
+            });
+          });
+        }).map(function (rings) {
+          return rings.map(function (ring) {
+            return ring.map(function (point) {
+              // GeoJSON은 경도·위도, 카카오맵 LatLng는 위도·경도 순서다.
+              return new km.LatLng(point[1], point[0]);
+            });
+          });
+        });
+      }
+
+      function showFloodOverlay(map, km, legend) {
+        var polygons = [];
+        var currentRequest = null;
+        var loadedBounds = "";
+        var loadedStatus = "";
+
+        function replacePolygons(next) {
+          polygons.forEach(function (polygon) { polygon.setMap(null); });
+          polygons = next;
+          polygons.forEach(function (polygon) { polygon.setMap(map); });
+          legend.key.hidden = polygons.length === 0;
+        }
+
+        async function update() {
+          var bounds = map.getBounds();
+          var sw = bounds.getSouthWest(), ne = bounds.getNorthEast();
+          var bbox = [sw.getLng(), sw.getLat(), ne.getLng(), ne.getLat()];
+          if (!bbox.every(Number.isFinite) || bbox[0] >= bbox[2] || bbox[1] >= bbox[3]) return;
+          var key = bbox.join(",");
+          if (currentRequest && currentRequest.key === key) return;
+          if (currentRequest) {
+            currentRequest.controller.abort();
+            currentRequest = null;
+          }
+          if (key === loadedBounds) {
+            legend.status.textContent = loadedStatus;
+            return;
+          }
+
+          var request = { key: key, controller: new AbortController() };
+          currentRequest = request;
+          legend.status.textContent = "침수지도를 불러오는 중…";
+          try {
+            var paths = [];
+            var offset = 0;
+            var selectionToken;
+            var status;
+            do {
+              var response = await fetch("/api/flood-overlays/geojson", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ bbox: bbox, simulate_rain: q.simulate_rain === true, limit: 2000, offset: offset }),
+                signal: request.controller.signal
+              });
+              if (currentRequest !== request) return;
+              if (!response.ok) throw new Error("Flood overlay request failed");
+              var data = await response.json();
+              if (currentRequest !== request) return;
+              if (data.type !== "FeatureCollection" || !Array.isArray(data.features) || !data.meta) {
+                throw new Error("Invalid flood overlay response");
+              }
+              if (offset === 0) {
+                selectionToken = data.meta.selection_token;
+                status = data.meta.status;
+              } else if (selectionToken !== data.meta.selection_token) {
+                throw new Error("Flood overlay selection changed during pagination");
+              }
+              data.features.forEach(function (feature) {
+                floodPaths(feature.geometry, km).forEach(function (path) { paths.push(path); });
+              });
+              var nextOffset = data.meta.next_offset;
+              if (nextOffset !== null && (!Number.isSafeInteger(nextOffset) || nextOffset <= offset)) {
+                throw new Error("Invalid flood overlay offset");
+              }
+              offset = nextOffset;
+            } while (offset !== null);
+
+            replacePolygons(paths.map(function (path) {
+              return new km.Polygon({
+                path: path,
+                fillColor: "#3b82f6",
+                fillOpacity: 0.22,
+                strokeColor: "#2563eb",
+                strokeOpacity: 0.45,
+                strokeWeight: 1,
+                zIndex: 0
+              });
+            }));
+            loadedBounds = key;
+            loadedStatus = status === "weather_unavailable" ? "기상 자료가 없어 침수지도를 표시할 수 없어요." :
+              status === "partial_weather" ? "일부 지역의 기상 자료가 없어요." : "";
+            legend.status.textContent = loadedStatus;
+          } catch (e) {
+            if (currentRequest !== request) return;
+            replacePolygons([]);
+            loadedBounds = "";
+            legend.status.textContent = "침수지도를 불러오지 못했어요.";
+          } finally {
+            if (currentRequest === request) currentRequest = null;
+          }
+        }
+
+        km.event.addListener(map, "idle", update);
+        update();
       }
 
       function highlight() {
@@ -102,11 +227,12 @@
           el2.style.setProperty("--c", EX_CAT[k][1]);
           bounds.extend(new km.LatLng(e[0], e[1]));
         });
-        legend(!!q.r, cats);
+        var mapLegend = legend(!!q.r, cats);
         if (dest) { pin(map, dest[0], dest[1], "d", "★"); bounds.extend(new km.LatLng(dest[0], dest[1])); }
         map.setBounds(bounds);
         MAP = map;
         if (SEL != null) highlight();
+        showFloodOverlay(map, km, mapLegend);
       }
 
       var s = document.createElement("script");
