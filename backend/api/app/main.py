@@ -34,6 +34,14 @@ app.include_router(recommend.router)
 app.include_router(parkings.router)
 app.include_router(map_router)
 
+# 침수지도 조회 API. 이 라우터를 못 불러와도 추천·MCP 서비스는 그대로 동작하도록 따로 등록한다.
+try:
+    from app.api import flood_overlays
+    app.include_router(flood_overlays.router)
+except Exception:
+    import logging
+    logging.getLogger(__name__).exception("flood_overlays router not registered")
+
 
 @app.get("/health")
 async def health():
