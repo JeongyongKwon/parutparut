@@ -545,7 +545,12 @@
           if (e.lat != null && e.lng != null) x.push([e.lat, e.lng, exCat(e)]);
         });
         var lv = (d.rain_warning || {}).level;
-        var q = { p: p, x: x, r: d.simulated_rain || lv === "advisory" || lv === "warning" ? 1 : 0 };
+        var q = {
+          p: p,
+          x: x,
+          r: d.simulated_rain || lv === "advisory" || lv === "warning" ? 1 : 0,
+          simulate_rain: d.simulated_rain === true
+        };
         if (d.destination && d.destination.lat != null)
           q.d = [d.destination.lat, d.destination.lng];
         return MAP_ORIGIN + "/map-embed?q=" + encodeURIComponent(JSON.stringify(q));
