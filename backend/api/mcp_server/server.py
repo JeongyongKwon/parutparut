@@ -392,6 +392,9 @@ async def recommend_parking(
     if origin_lat is None or origin_lng is None:
         result.setdefault("notes", []).append(
             "현재 위치를 입력하지 않아 운전시간은 목적지를 기준으로 계산한 값입니다.")
+        result["assistant_guidance"] += (
+            " 이번 결과의 운전시간은 사용자의 출발지 기준이 아니다. 답변의 마지막 줄에 다음 문장을 그대로 덧붙인다: "
+            "'출발지를 알려주시면 그 기준으로 운전시간을 다시 계산해 드릴게요.'")
     return result
 
 
