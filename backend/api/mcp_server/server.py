@@ -278,7 +278,7 @@ def _check_preferences(max_fee_per_hour, max_drive_min, max_walk_m) -> str | Non
 
 
 # ChatGPT Apps 위젯. HTML을 고치면 ChatGPT 캐시 때문에 URI의 버전을 올린다.
-WIDGET_URI = "ui://widget/parking-v11.html"
+WIDGET_URI = "ui://widget/parking-v12.html"
 
 @mcp.resource(
     WIDGET_URI,
