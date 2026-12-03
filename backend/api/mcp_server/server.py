@@ -78,7 +78,7 @@ mcp = FastMCP(
         "답변 끝(출발지 안내 문장이 있으면 그 바로 앞)에는 다음 안내를 그대로 한 번 덧붙인다: '예보와 침수 위험도를 반영한 추천이에요. \'평가 불가\'는 정보가 부족한 곳이에요. 실제 상황은 다를 수 있으니 주차 전 현장을 확인해 주세요.' "
         "'안전하다'고 단정하지 않는다. "
         "neutral 같은 내부 등급 값이나 영어 필드 이름은 말하지 않는다. "
-        "DB에 없어 평가 불가인 주차장은 개수만 말하고 이름을 나열하지 않는다. "
+        "DB에 없어 평가 불가인 주차장은 개수만 말하고 이름을 나열하지 않는다. 이 주차장을 '평가하지 못한'이라고 쓰지 말고 항상 '평가 불가'라고 쓴다(예: '평가 불가 6곳'). "
         "그 이유를 검색 한도 때문이라는 식으로 추측해서 말하지 않는다. "
         "이 서비스는 사용자의 GPS 위치를 알 수 없다. 사용자가 출발지(현재 위치)를 직접 말했을 때만 그 장소 이름을 origin_query에 넣어 "
         "길찾기 기준 운전시간을 계산한다. 출발지를 추측해서 넣지 않는다. "
@@ -297,7 +297,12 @@ def parking_widget() -> str:
 _READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=True)
 
 
-@mcp.tool(meta={"openai/outputTemplate": WIDGET_URI}, structured_output=True, annotations=_READ_ONLY)
+@mcp.tool(
+    title="침수 위험 반영 주차장 추천",
+    meta={"openai/outputTemplate": WIDGET_URI,
+          "openai/toolInvocation/invoking": "침수 위험을 확인하는 중…",
+          "openai/toolInvocation/invoked": "침수 위험을 반영해 추천했어요"},
+    structured_output=True, annotations=_READ_ONLY)
 async def recommend_parking(
     destination_query: str | None = None,
     origin_query: str | None = None,
@@ -384,6 +389,7 @@ async def recommend_parking(
     result["assistant_guidance"] = (
         "지도·순위 목록·제외 목록은 위젯이 이미 보여준다. ChatGPT 자체 지도, 위치 카드, 표, 목록을 새로 만들지 않고 웹검색도 하지 않는다. 답변은 핵심 요약 1~3문장과 다음 안내 한 번으로 끝낸다: '예보와 침수 위험도를 반영한 추천이에요. \'평가 불가\'는 정보가 부족한 곳이에요. 실제 상황은 다를 수 있으니 주차 전 현장을 확인해 주세요.' "
         "제외된 주차장은 '제외 n곳'이라 하지 말고 호우특보(주의보·경보)가 있으면 '호우 위험 지역 내 위험 주차장 n곳', 없으면 '침수 위험 지역 내 위험 주차장 n곳'이라고 부른다. "
+        "평가 불가인 주차장은 '평가 불가 n곳'이라고만 쓰고 '평가하지 못한'이라는 표현은 쓰지 않는다. "
         "호우특보 상태는 '호우주의보' 또는 '호우경보'라고만 말하고 '시연', '가정'이라는 표현은 쓰지 않는다. "
         "답변은 '파릇파릇 침수 위험 반영 추천 결과입니다.'로 시작하고, ChatGPT 자체 지식이나 웹에서 찾은 다른 주차장·추천을 섞지 않는다. "
         "호우 가정을 켰더라도 '호우 시로 가정하겠습니다' 같은 안내 문장은 채팅에 쓰지 않는다(위젯 배지가 표시한다). "
