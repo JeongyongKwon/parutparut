@@ -296,9 +296,12 @@
           level: "unknown",
           text: "호우특보 상태를 확인하지 못함",
         };
-        var sub = d.simulated_rain
-          ? "시연을 위해 호우경보 상황을 가정해 추천했어요"
-          : "파릇파릇 침수 위험 반영 추천 · 이번 규칙의 제외 조건에 해당하지 않음";
+        var sub =
+          d.simulated_rain || w.level === "warning"
+            ? "현재 수원에 호우경보가 내려져 있어요. 이 특보를 반영해 주차장을 추천했어요."
+            : w.level === "advisory"
+              ? "현재 수원에 호우주의보가 내려져 있어요. 이 특보를 반영해 주차장을 추천했어요."
+              : "파릇파릇 침수 위험 반영 추천 · 이번 규칙의 제외 조건에 해당하지 않음";
         return (
           '<div class="head"><div><div class="title">' +
           esc(title) +
@@ -434,9 +437,9 @@
 
       function notEvaluated(d, ui) {
         var ne = d.not_evaluated || { count: 0, names: [] };
-        if (!ne.count) return '<div class="row">평가하지 못함 0곳</div>';
+        if (!ne.count) return '<div class="row">평가 불가 0곳</div>';
         return drawer(
-          "평가하지 못함 " + ne.count + "곳",
+          "평가 불가 " + ne.count + "곳",
           "neOpen",
           ui.neOpen,
           ne.names || [],
@@ -461,8 +464,9 @@
         );
       }
 
+      // 안내 문구는 ChatGPT 답변(첫 추천 목록)에만 넣는다. 앱 화면에는 표시하지 않는다.
       function disclaimer(d) {
-        return '<div class="disclaimer">' + esc(d.disclaimer) + "</div>";
+        return "";
       }
 
       // 지도 화면 오른쪽 칸에 넣는 상세. 지도는 그대로 두고 오른쪽만 바뀐다
@@ -574,7 +578,7 @@
             header(
               d,
               "주차장 비교",
-              '<button class="pill" data-act="list">이전 화면</button>',
+              '<button class="pill" data-act="list">추천 목록으로</button>',
             ) +
             '<div class="fs"><div class="mapwrap"><div id="map"><iframe title="주차장 지도" src="' +
             esc(mapSrc(d, ui)) +
